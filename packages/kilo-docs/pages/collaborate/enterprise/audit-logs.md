@@ -1,11 +1,11 @@
----
+﻿---
 title: "Audit Logs"
 description: "Track and audit team activity"
 ---
 
 # Audit Logs
 
-Audit Logs record key actions that occur in the management of your Kilo seats, including user logins, adding or removing models, providers, and modes, and role changes.
+Audit Logs record key actions that occur in the management of your Teklrn seats, including user logins, adding or removing models, providers, and modes, and role changes.
 
 Owners and Admins can search and filter logs to review access patterns and ensure compliance.
 
@@ -13,7 +13,7 @@ Owners and Admins can search and filter logs to review access patterns and ensur
 
 Only **Owners** can view and filter through logs.
 
-Go to **Enterprise Dashboard → Audit Logs** to view a searchable history of all organization events.
+Go to **Enterprise Dashboard â†’ Audit Logs** to view a searchable history of all organization events.
 Use filters to narrow down results by action, user, or date range.
 
 You can also read the log in the [mobile app](/docs/code-with-ai/platforms/mobile#organization-management), which lists events read-only with the same role gate.
@@ -43,7 +43,7 @@ Each event includes:
 
 ## Logged Events
 
-Here is the list of all events included in the Kilo Code audit logs:
+Here is the list of all events included in the Teklrn AI audit logs:
 
 - Organization: Create, Settings Change (including renames, with the old and new name), Purchase Credits
 - Organization Member: Remove, Change Role

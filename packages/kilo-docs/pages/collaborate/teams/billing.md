@@ -1,17 +1,17 @@
----
+﻿---
 title: "Billing"
 description: "Manage billing and subscriptions for your team"
 ---
 
 # Billing
 
-Kilo seats use a transparent, two-part billing system: a monthly subscription per seat, plus pay-as-you-go Kilo credits. Model inference is charged at provider rates with no markup. Kilo is not currently charging a payment-processing fee on credit purchases (including automatic top-ups) or on Kilo Pass purchases; purchases made while the 5% fee was in effect keep that charge.
+Teklrn seats use a transparent, two-part billing system: a monthly subscription per seat, plus pay-as-you-go Teklrn credits. Model inference is charged at provider rates with no markup. Teklrn is not currently charging a payment-processing fee on credit purchases (including automatic top-ups) or on Teklrn Pass purchases; purchases made while the 5% fee was in effect keep that charge.
 
 {% callout type="note" %}
 
-Kilo Code seats purchases of Teams or Enterprise are separate from Kilo credits.
+Teklrn AI seats purchases of Teams or Enterprise are separate from Teklrn credits.
 
-No Kilo credits are included with a Teams or Enterprise purchase.
+No Teklrn credits are included with a Teams or Enterprise purchase.
 
 $1 of purchased credits funds $1 of usage. A payment-processing fee, when one is charged, is billed separately and does not increase the organization's credit balance.
 
@@ -19,9 +19,9 @@ $1 of purchased credits funds $1 of usage. A payment-processing fee, when one is
 
 ## Organization Credits
 
-Organization Owners can purchase Kilo credits on the [Organization dashboard](https://app.kilo.ai).
+Organization Owners can purchase Teklrn credits on the [Organization dashboard](https://app.kilo.ai).
 
-Organization credits are purchased on behalf of all users in the organization. Every member of the organization can use the credits in the organization's balance with the Kilo Code model provider.
+Organization credits are purchased on behalf of all users in the organization. Every member of the organization can use the credits in the organization's balance with the Teklrn AI model provider.
 
 Using organization credits works exactly like spending [individual credits](/docs/getting-started/adding-credits), except that the credits come from the organization's credit balance, rather than the individuals.
 
@@ -35,13 +35,13 @@ Using organization credits works exactly like spending [individual credits](/doc
 
 ### Using Organization Credits
 
-Organization members can use organization credits by choosing the correct organization profile in the dropdown in the Profiles tab of the Kilo Code extension.
+Organization members can use organization credits by choosing the correct organization profile in the dropdown in the Profiles tab of the Teklrn AI extension.
 
 {% image src="/docs/img/teams/org_credits.png" alt="Dropdown showing different organizations available" width="600" caption="Dropdown showing different organizations available" /%}
 
 ## Managing Seats Subscriptions
 
-In order to add Members to your Kilo Code Organization, you must have seat(s) available for them.
+In order to add Members to your Teklrn AI Organization, you must have seat(s) available for them.
 
 You can purchase more seats at any time during your billing cycle and will pay a pro-rated amount for the number of days left in your billing cycle.
 
@@ -68,43 +68,43 @@ To fill empty seats or remove members ahead of seat deletion, see the [team mana
 
 To fill empty seats or remove members ahead of seat deletion, see the [team management](/docs/collaborate/teams/team-management) page.
 
-## Kilo Pass for Organizations
+## Teklrn Pass for Organizations
 
-Organizations can subscribe to [Kilo Pass](https://kilo.ai/pricing/kilo-pass) at the organization level, pooling the subscription's credit capacity across the team instead of each member holding a personal Kilo Pass. Personal Kilo Pass subscriptions stay separate and are not affected.
+Organizations can subscribe to [Teklrn Pass](https://teklrn.ai/pricing/teklrn-pass) at the organization level, pooling the subscription's credit capacity across the team instead of each member holding a personal Teklrn Pass. Personal Teklrn Pass subscriptions stay separate and are not affected.
 
-Kilo is not currently charging a payment-processing fee on Kilo Pass purchases, including recurring billing. A fee, when one is charged, is billed separately and does not increase the credits the pass provides.
+Teklrn is not currently charging a payment-processing fee on Teklrn Pass purchases, including recurring billing. A fee, when one is charged, is billed separately and does not increase the credits the pass provides.
 
-- **One pass per seat** — purchased capacity always matches your paid seat count and adjusts automatically as seats are added or removed.
-- **Pooled credits** — each service window's Kilo Pass credits are issued to the organization's pool rather than to individuals.
-- **Child organizations** — if your organization has direct child organizations, you can allocate part of the pooled capacity to each child. Anything not allocated stays with the parent organization.
+- **One pass per seat** â€” purchased capacity always matches your paid seat count and adjusts automatically as seats are added or removed.
+- **Pooled credits** â€” each service window's Teklrn Pass credits are issued to the organization's pool rather than to individuals.
+- **Child organizations** â€” if your organization has direct child organizations, you can allocate part of the pooled capacity to each child. Anything not allocated stays with the parent organization.
 
-Organization owners and billing managers can purchase Kilo Pass, manage allocations, and cancel from your organization's **Subscriptions** page on the [Organization dashboard](https://app.kilo.ai). Cancellation takes effect at the end of the current paid period. Regular members do not see these controls.
+Organization owners and billing managers can purchase Teklrn Pass, manage allocations, and cancel from your organization's **Subscriptions** page on the [Organization dashboard](https://app.kilo.ai). Cancellation takes effect at the end of the current paid period. Regular members do not see these controls.
 
 If a seat reduction leaves your allocations larger than the remaining capacity, the subscription becomes overallocated and the Subscriptions page walks you through reconciling it.
 
 ## Automatic Top-Up
 
-Ensure your team has uninterrupted access to Kilo Code by enabling [Automatic Top-Up](https://kilo.ai/features/auto-top-ups). This feature keeps your organization's balance funded so you never have to worry about manual recharges. Auto top-up is also available for individual accounts — see [Adding Credits](/docs/getting-started/adding-credits) for details.
+Ensure your team has uninterrupted access to Teklrn AI by enabling [Automatic Top-Up](https://teklrn.ai/features/auto-top-ups). This feature keeps your organization's balance funded so you never have to worry about manual recharges. Auto top-up is also available for individual accounts â€” see [Adding Credits](/docs/getting-started/adding-credits) for details.
 
 ### How It Works
 
-- **Initial Verification** — To verify your payment method, a one-time charge for your selected top-up amount will be processed immediately upon enabling this feature.
-- **Automatic Thresholds** — Once enabled, usage or a requested credit-funded service can trigger a recharge when your balance falls below your trigger balance. Choose **$50** (the default), **$100**, or **$500**. Viewing the balance or credit expiration alone never triggers a charge.
+- **Initial Verification** â€” To verify your payment method, a one-time charge for your selected top-up amount will be processed immediately upon enabling this feature.
+- **Automatic Thresholds** â€” Once enabled, usage or a requested credit-funded service can trigger a recharge when your balance falls below your trigger balance. Choose **$50** (the default), **$100**, or **$500**. Viewing the balance or credit expiration alone never triggers a charge.
 
 {% callout type="warning" title="Payment Failure" %}
 If a payment fails, we will notify you via email and automatically pause auto-top-ups to prevent repeated billing attempts. You can resume this feature at any time from your settings.
 {% /callout %}
 
-- **Flexibility** — You can disable automatic top-ups at any time.
-- **Credit terms** — Paid purchases expire one calendar year after purchase, and each organization Pass paid allotment expires one calendar year after issuance, including allotments under annual plans. Existing balances and previously disclosed purchase terms are preserved; prepaid annual terms keep their terms until renewal. Promotional and bonus deadlines are unchanged. Credits are spent earliest-expiring first, with nonexpiring credits last. See [credit expiration and spending order](/docs/getting-started/adding-credits#credit-expiration-and-spending-order).
+- **Flexibility** â€” You can disable automatic top-ups at any time.
+- **Credit terms** â€” Paid purchases expire one calendar year after purchase, and each organization Pass paid allotment expires one calendar year after issuance, including allotments under annual plans. Existing balances and previously disclosed purchase terms are preserved; prepaid annual terms keep their terms until renewal. Promotional and bonus deadlines are unchanged. Credits are spent earliest-expiring first, with nonexpiring credits last. See [credit expiration and spending order](/docs/getting-started/adding-credits#credit-expiration-and-spending-order).
 
 ### Configuring Automatic Top-Up
 
 1. Navigate to your **Organization Settings**
 2. Select **Billing & Credits**
 3. Locate the **Automatic Top-Up** section and toggle the feature **ON**
-4. Choose the balance that triggers a top up — **$50** (the default), **$100**, or **$500**
-5. Set your **Top-Up Amount** — the amount to add to your balance each time a recharge is triggered. Organization amounts are **$100**, **$500**, **$1,000**, or **$5,000**.
+4. Choose the balance that triggers a top up â€” **$50** (the default), **$100**, or **$500**
+5. Set your **Top-Up Amount** â€” the amount to add to your balance each time a recharge is triggered. Organization amounts are **$100**, **$500**, **$1,000**, or **$5,000**.
 
 {% callout type="note" %}
 The minimum top-up amount is **$100.00**. The top-up amount must be at least the trigger balance, so a **$500** trigger requires a top-up of **$500** or more. The dialog disables combinations that break this rule.
@@ -120,7 +120,7 @@ Owners can set spend alerts in the spend view, on the web or in the mobile app, 
 
 ## Invoices
 
-Invoices for any payment on the Kilo Code platform, for seats or credits, will be available in the Invoices tab.
+Invoices for any payment on the Teklrn AI platform, for seats or credits, will be available in the Invoices tab.
 
 ### Service Suspension
 

@@ -1,12 +1,12 @@
----
+﻿---
 title: "The Chat Interface"
-description: "Learn how to use the Kilo Code chat interface effectively"
+description: "Learn how to use the Teklrn AI chat interface effectively"
 ---
 
-# Chatting with Kilo Code
+# Chatting with Teklrn AI
 
 {% callout type="tip" %}
-**Bottom line:** Kilo Code is an AI coding assistant. You chat with it in plain English, and it writes, edits, and explains code for you.
+**Bottom line:** Teklrn AI is an AI coding assistant. You chat with it in plain English, and it writes, edits, and explains code for you.
 {% /callout %}
 
 {% callout type="note" title="Prefer quick completions?" %}
@@ -18,21 +18,21 @@ If you're typing code in the editor and want AI to finish your line or block, ch
 {% tabs %}
 {% tab label="VSCode" %}
 
-Click the Kilo Code icon ({% kiloCodeIcon /%}) in VS Code's Primary Side Bar to open the sidebar chat. You can also pop it out into an editor tab for a larger workspace.
+Click the Teklrn AI icon ({% teklrnCodeIcon /%}) in VS Code's Primary Side Bar to open the sidebar chat. You can also pop it out into an editor tab for a larger workspace.
 
 {% /tab %}
 {% tab label="CLI" %}
 
-Open your terminal and run `kilo` to launch the interactive terminal interface (TUI). You'll see a prompt where you can start typing requests immediately. The TUI is fully keyboard-driven — no mouse required.
+Open your terminal and run `teklrn` to launch the interactive terminal interface (TUI). You'll see a prompt where you can start typing requests immediately. The TUI is fully keyboard-driven â€” no mouse required.
 
 {% /tab %}
 {% /tabs %}
 
-## How to Talk to Kilo Code
+## How to Talk to Teklrn AI
 
 **The key insight:** Just type what you want in normal English. No special commands needed.
 
-{% image src="/docs/img/typing-your-requests/typing-your-requests.png" alt="Example of typing a request in Kilo Code" width="800" caption="Example of typing a request in Kilo Code" /%}
+{% image src="/docs/img/typing-your-requests/typing-your-requests.png" alt="Example of typing a request in Teklrn AI" width="800" caption="Example of typing a request in Teklrn AI" /%}
 
 **Good requests:**
 
@@ -73,7 +73,7 @@ The extension automatically passes context from your editor, including your open
 
 Run `/export` in chat, or open a local session's **History** context menu and choose **Export session transcript**. The save dialog lets you choose the Markdown (`.md`) destination.
 
-Kilo builds the export from the complete local session history, not only the messages currently loaded in the chat view.
+Teklrn builds the export from the complete local session history, not only the messages currently loaded in the chat view.
 
 **Renaming sessions:**
 
@@ -83,7 +83,7 @@ You can also rename local sessions from **History** using the edit button or the
 
 **Switching session tabs:**
 
-When more than one session is open, the sidebar and Kilo editor tabs show a session tab strip. Use these shortcuts while the chat has focus:
+When more than one session is open, the sidebar and Teklrn editor tabs show a session tab strip. Use these shortcuts while the chat has focus:
 
 | Shortcut (macOS) | Shortcut (Windows/Linux) | Action |
 |---|---|---|
@@ -116,48 +116,48 @@ Type `@` in the TUI to get file autocomplete suggestions, or mention file paths 
 
 **Click to act:**
 
-- File paths → Opens the file
-- URLs → Opens in browser
-- Messages → Expand/collapse details
-- Code blocks → Copy button appears
-- Mermaid code blocks → Fenced `mermaid` blocks render as diagrams after the message finishes streaming. The source remains copyable, invalid Mermaid syntax stays visible in a contained error state, and the Zoom action opens a fullscreen viewer with zoom and pan controls.
-- Charts → In VS Code, asking for a chart, graph, or plot renders an inline chart in the conversation. Supported types include bar, line, scatter, pie, doughnut, radar, bubble, and polar area. Diagrams and flowcharts still render as Mermaid.
+- File paths â†’ Opens the file
+- URLs â†’ Opens in browser
+- Messages â†’ Expand/collapse details
+- Code blocks â†’ Copy button appears
+- Mermaid code blocks â†’ Fenced `mermaid` blocks render as diagrams after the message finishes streaming. The source remains copyable, invalid Mermaid syntax stays visible in a contained error state, and the Zoom action opens a fullscreen viewer with zoom and pan controls.
+- Charts â†’ In VS Code, asking for a chart, graph, or plot renders an inline chart in the conversation. Supported types include bar, line, scatter, pie, doughnut, radar, bubble, and polar area. Diagrams and flowcharts still render as Mermaid.
 
 **Status signals:**
 
-- Spinning → Kilo is working
-- Red → Error occurred
-- Green → Success
+- Spinning â†’ Teklrn is working
+- Red â†’ Error occurred
+- Green â†’ Success
 
 ## Common Mistakes to Avoid
 
 | Instead of this... | Try this |
 |---|---|
 | "Fix the code" | "Fix the bug in `calculateTotal` that returns incorrect results" |
-| Assuming Kilo knows context | Use `@` to reference specific files |
+| Assuming Teklrn knows context | Use `@` to reference specific files |
 | Multiple unrelated tasks | Submit one focused request at a time |
 | Technical jargon overload | Clear, straightforward language works best |
 | Using chat for tiny code changes. | Use [autocomplete](/docs/code-with-ai/features/autocomplete) for inline completions |
 
-**Why it matters:** Kilo Code works best when you communicate like you're talking to a smart teammate who needs clear direction.
+**Why it matters:** Teklrn AI works best when you communicate like you're talking to a smart teammate who needs clear direction.
 
 ## Suggested Responses
 
-When Kilo Code needs more information to complete a task, it asks a follow-up question and often provides suggested answers to make responding faster.
+When Teklrn AI needs more information to complete a task, it asks a follow-up question and often provides suggested answers to make responding faster.
 
 **How it works:**
 
-1. **Question Appears** - Kilo Code asks a question using the `question` tool
+1. **Question Appears** - Teklrn AI asks a question using the `question` tool
 2. **Options Displayed** - Selectable options are presented that you can choose from
 3. **Selection** - Pick an option or type a custom response
 
 **Benefits:**
 
 - **Speed** - Quickly respond without typing full answers
-- **Clarity** - Suggestions often clarify the type of information Kilo Code needs
+- **Clarity** - Suggestions often clarify the type of information Teklrn AI needs
 - **Flexibility** - Edit suggestions to provide precise, customized answers when needed
 
-This feature streamlines the interaction when Kilo Code requires clarification, allowing you to guide the task effectively with minimal effort.
+This feature streamlines the interaction when Teklrn AI requires clarification, allowing you to guide the task effectively with minimal effort.
 
 ## Tips for Better Workflow
 
@@ -165,7 +165,7 @@ This feature streamlines the interaction when Kilo Code requires clarification, 
 {% tab label="VSCode" %}
 
 {% callout type="tip" %}
-**Switch agents for different tasks.** Use the agent dropdown, `/agents` slash command, or `Cmd+.` (`Ctrl+.` on Windows/Linux) to switch between agents like Code, Ask, and Plan. Each agent is tuned for a different type of task — see [Using Agents](/docs/code-with-ai/agents/using-agents) for details.
+**Switch agents for different tasks.** Use the agent dropdown, `/agents` slash command, or `Cmd+.` (`Ctrl+.` on Windows/Linux) to switch between agents like Code, Ask, and Plan. Each agent is tuned for a different type of task â€” see [Using Agents](/docs/code-with-ai/agents/using-agents) for details.
 {% /callout %}
 
 {% callout type="tip" %}
@@ -177,23 +177,23 @@ This feature streamlines the interaction when Kilo Code requires clarification, 
 {% /callout %}
 
 {% callout type="tip" %}
-**Move Kilo Code to the Secondary Side Bar** for a better layout. Right-click on the Kilo Code icon in the Activity Bar and select **Move To → Secondary Side Bar**. This lets you see the Explorer, Search, Source Control, etc. alongside Kilo Code.
+**Move Teklrn AI to the Secondary Side Bar** for a better layout. Right-click on the Teklrn AI icon in the Activity Bar and select **Move To â†’ Secondary Side Bar**. This lets you see the Explorer, Search, Source Control, etc. alongside Teklrn AI.
 
-{% image src="/docs/img/move-to-secondary.png" alt="Move to Secondary Side Bar" width="600" caption="Move Kilo Code to the Secondary Side Bar for better workspace organization" /%}
+{% image src="/docs/img/move-to-secondary.png" alt="Move to Secondary Side Bar" width="600" caption="Move Teklrn AI to the Secondary Side Bar for better workspace organization" /%}
 {% /callout %}
 
 {% /tab %}
 {% tab label="CLI" %}
 
 {% callout type="tip" %}
-**Switch agents for different tasks.** Use `/agents`, press `Tab` to cycle agents, or use `Ctrl+X a` to open the agent picker. Each agent is tuned for a different type of task — see [Using Agents](/docs/code-with-ai/agents/using-agents) for details.
+**Switch agents for different tasks.** Use `/agents`, press `Tab` to cycle agents, or use `Ctrl+X a` to open the agent picker. Each agent is tuned for a different type of task â€” see [Using Agents](/docs/code-with-ai/agents/using-agents) for details.
 {% /callout %}
 
 {% callout type="tip" %}
-**The TUI is keyboard-driven.** Navigate, approve changes, and switch agents entirely from the keyboard — no mouse needed.
+**The TUI is keyboard-driven.** Navigate, approve changes, and switch agents entirely from the keyboard â€” no mouse needed.
 {% /callout %}
 
 {% /tab %}
 {% /tabs %}
 
-Ready to start coding? Start a session in Kilo Code and describe what you want to build!
+Ready to start coding? Start a session in Teklrn AI and describe what you want to build!

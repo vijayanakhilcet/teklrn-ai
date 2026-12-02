@@ -1,4 +1,4 @@
----
+﻿---
 title: "Code Review"
 description: "How the refinery agent reviews and merges code"
 ---
@@ -13,15 +13,15 @@ When a polecat finishes a bead and pushes its branch, the work enters the review
 
 {% flowDiagram name="adversarial-loop" height="340px" /%}
 
-{% browserFrame url="app.kilo.ai/gastown/town/rigs/main" caption="A bead in review — the refinery is evaluating the polecat's work" %}
+{% browserFrame url="app.kilo.ai/gastown/town/rigs/main" caption="A bead in review â€” the refinery is evaluating the polecat's work" %}
 {% image src="/docs/img/gastown/gt-rig-page-convoy-bead-in-review.png" alt="Gas Town rig page showing a bead in review status" /%}
 {% /browserFrame %}
 
 The refinery evaluates:
-- **Correctness** — does the code do what the task asked?
-- **Style** — does it follow project conventions?
-- **Completeness** — are tests included? Are edge cases handled?
-- **Safety** — any security issues, data leaks, or breaking changes?
+- **Correctness** â€” does the code do what the task asked?
+- **Style** â€” does it follow project conventions?
+- **Completeness** â€” are tests included? Are edge cases handled?
+- **Safety** â€” any security issues, data leaks, or breaking changes?
 
 ## Micro-Adversarial Loops
 
@@ -30,8 +30,8 @@ The core insight behind Gas Town's review system is **adversarial iteration**. R
 {% flowDiagram name="adversarial-loop" height="340px" /%}
 
 This pattern is fundamentally different from having a single agent self-review:
-- Self-review has a **confirmation bias** — the same "mind" that wrote the code evaluates it
-- Adversarial review creates **genuine tension** — the refinery has different priorities than the polecat
+- Self-review has a **confirmation bias** â€” the same "mind" that wrote the code evaluates it
+- Adversarial review creates **genuine tension** â€” the refinery has different priorities than the polecat
 - Each revision cycle **measurably improves** the output because feedback is specific and actionable
 
 ### The Loop in Practice
@@ -43,7 +43,7 @@ A typical bead goes through 1-2 revision cycles:
 | **Write** | Polecat reads the task, writes code, runs tests, pushes |
 | **Review 1** | Refinery finds 2 issues: missing test case, inconsistent naming |
 | **Revise 1** | Polecat adds the test, fixes naming, pushes again |
-| **Review 2** | Refinery approves — code meets quality bar |
+| **Review 2** | Refinery approves â€” code meets quality bar |
 | **Merge** | Code lands on target branch |
 
 After 3 failed revision cycles, the bead escalates rather than looping forever.
@@ -75,7 +75,7 @@ Convoys add an additional review layer beyond per-bead review:
 
 {% flowDiagram name="convoy-execution" height="200px" /%}
 
-{% browserFrame url="app.kilo.ai/gastown/town/merges" caption="The merge queue — review detail showing refinery feedback" %}
+{% browserFrame url="app.kilo.ai/gastown/town/merges" caption="The merge queue â€” review detail showing refinery feedback" %}
 {% image src="/docs/img/gastown/gt-merge-queue-page-review-detail.png" alt="Gas Town merge queue with review detail" /%}
 {% /browserFrame %}
 
@@ -85,27 +85,27 @@ Convoys add an additional review layer beyond per-bead review:
 | Landing | Combined feature coherence | Refinery agent |
 | Human (optional) | Business logic, architecture | Your team |
 
-## Combining with Kilo Code Review
+## Combining with Teklrn AI Review
 
-Gas Town's refinery works independently, but combining it with [Kilo Code Review](/docs/code-with-ai/platforms/cloud-agent) creates an even stronger pipeline:
+Gas Town's refinery works independently, but combining it with [Teklrn AI Review](/docs/code-with-ai/platforms/cloud-agent) creates an even stronger pipeline:
 
-1. **Agent writes** → agent-level refinery reviews (fast, automated)
-2. **Code lands as PR** → Kilo Code Review provides human-readable review (deeper, contextual)
-3. **Human approves** → code ships
+1. **Agent writes** â†’ agent-level refinery reviews (fast, automated)
+2. **Code lands as PR** â†’ Teklrn AI Review provides human-readable review (deeper, contextual)
+3. **Human approves** â†’ code ships
 
-This gives you automated adversarial review for speed **plus** AI-assisted human review for judgment — the best of both approaches.
+This gives you automated adversarial review for speed **plus** AI-assisted human review for judgment â€” the best of both approaches.
 
 ## The Merge Queue
 
 The merge queue page shows all active and completed reviews in your town:
 
-{% browserFrame url="app.kilo.ai/gastown/town/merges" caption="The merge queue — all reviews at a glance" %}
+{% browserFrame url="app.kilo.ai/gastown/town/merges" caption="The merge queue â€” all reviews at a glance" %}
 {% image src="/docs/img/gastown/gt-merge-queue-page.png" alt="Gas Town merge queue page" /%}
 {% /browserFrame %}
 
 ## Review Configuration
 
-Customize the refinery's behavior in **Town Settings** → **Review**:
+Customize the refinery's behavior in **Town Settings** â†’ **Review**:
 
 | Setting | Options | Default |
 |---|---|---|
@@ -117,16 +117,16 @@ Customize the refinery's behavior in **Town Settings** → **Review**:
 
 ### Review Mode
 
-- **`always`** — every bead goes through refinery review (recommended)
-- **`never`** — skip review, merge directly on polecat completion (fast but risky)
-- **`pr_only`** — only review work that creates a PR
+- **`always`** â€” every bead goes through refinery review (recommended)
+- **`never`** â€” skip review, merge directly on polecat completion (fast but risky)
+- **`pr_only`** â€” only review work that creates a PR
 
 ### Review Gates
 
 Higher gate levels make the refinery stricter:
-- **Level 1** — basic sanity (compiles, doesn't break tests)
-- **Level 3** — standard (style, tests, correctness) — default
-- **Level 5** — strict (architecture review, performance, security)
+- **Level 1** â€” basic sanity (compiles, doesn't break tests)
+- **Level 3** â€” standard (style, tests, correctness) â€” default
+- **Level 5** â€” strict (architecture review, performance, security)
 
 ## Handling Review Feedback
 

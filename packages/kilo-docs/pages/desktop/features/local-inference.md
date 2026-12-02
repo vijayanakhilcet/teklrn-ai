@@ -1,6 +1,6 @@
----
+﻿---
 title: "Local inference"
-description: "Run models on your own machine with the local model server in Kilo Desktop."
+description: "Run models on your own machine with the local model server in Teklrn Desktop."
 ---
 
 # Local inference
@@ -8,15 +8,15 @@ description: "Run models on your own machine with the local model server in Kilo
 Run models on your own machine through a managed local model server, so you can work with a model without sending your prompts to a hosted provider.
 
 {% callout type="info" %}
-The local model server doesn't require a Kilo account. Downloading models from the catalog requires an [Anaconda account](/docs/desktop/settings/general#account).
+The local model server doesn't require a Teklrn account. Downloading models from the catalog requires an [Anaconda account](/docs/desktop/settings/general#account).
 {% /callout %}
 
 ## Set up a local model
 
 Turn the server on and add a model from the [Local Model Server](/docs/desktop/settings/ai#local-model-server) settings:
 
-- **Download one from the catalog.** Select **Add model → From catalog** to browse the Anaconda model catalog. Kilo Desktop recommends models that suit your hardware, estimates how well each one runs, and downloads the file for you.
-- **Import a GGUF file.** Select **Add model → Import GGUF** to add a `.gguf` file that's already on your disk.
+- **Download one from the catalog.** Select **Add model â†’ From catalog** to browse the Anaconda model catalog. Teklrn Desktop recommends models that suit your hardware, estimates how well each one runs, and downloads the file for you.
+- **Import a GGUF file.** Select **Add model â†’ Import GGUF** to add a `.gguf` file that's already on your disk.
 
 Eligible models downloaded with Anaconda Desktop may also be imported automatically. The settings cover the full set of server and per-model options.
 

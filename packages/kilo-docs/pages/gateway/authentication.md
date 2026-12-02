@@ -1,11 +1,11 @@
----
+﻿---
 title: "Authentication"
-description: "Learn how to authenticate with the Kilo AI Gateway using API keys, session tokens, and Bring Your Own Key (BYOK)."
+description: "Learn how to authenticate with the Teklrn AI Gateway using API keys, session tokens, and Bring Your Own Key (BYOK)."
 ---
 
 # Authentication
 
-The Kilo AI Gateway supports multiple authentication methods depending on your use case.
+The Teklrn AI Gateway supports multiple authentication methods depending on your use case.
 
 ## API key authentication
 
@@ -15,7 +15,7 @@ The primary authentication method is a Bearer token passed in the `Authorization
 Authorization: Bearer <your_api_key>
 ```
 
-API keys are JWT tokens tied to your Kilo account. See [how to get your API key](/docs/getting-started/setup-authentication#kilo-gateway-api-key) for step-by-step instructions.
+API keys are JWT tokens tied to your Teklrn account. See [how to get your API key](/docs/getting-started/setup-authentication#teklrn-gateway-api-key) for step-by-step instructions.
 
 ### Using your API key
 
@@ -25,7 +25,7 @@ API keys are JWT tokens tied to your Kilo account. See [how to get your API key]
 ```typescript
 import { createOpenAI } from "@ai-sdk/openai"
 
-const kilo = createOpenAI({
+const teklrn = createOpenAI({
   baseURL: "https://ai-gateway.kilo.ai/api/v1",
   apiKey: process.env.KILO_API_KEY,
 })
@@ -61,7 +61,7 @@ curl -X POST "https://ai-gateway.kilo.ai/api/v1/chat/completions" \
 When making requests on behalf of an organization, include the organization ID in the request header:
 
 ```
-X-KiloCode-OrganizationId: your_org_id
+X-TeklrnAI-OrganizationId: your_org_id
 ```
 
 Organization tokens are scoped with a 15-minute expiry and enforce the organization's policies, including model allow lists, provider restrictions, and per-user spending limits.
@@ -74,7 +74,7 @@ Free models include models tagged with `:free` in their model ID, such as `minim
 
 ## Bring Your Own Key (BYOK)
 
-BYOK lets you use your own provider API keys with the Kilo AI Gateway. When a BYOK key is configured, requests are sent to the provider using your key. You are billed directly by the provider -- Kilo does not add any markup.
+BYOK lets you use your own provider API keys with the Teklrn AI Gateway. When a BYOK key is configured, requests are sent to the provider using your key. You are billed directly by the provider -- Teklrn does not add any markup.
 
 ### Supported BYOK providers
 
@@ -107,11 +107,11 @@ BYOK lets you use your own provider API keys with the Kilo AI Gateway. When a BY
 
 ### How BYOK works
 
-1. Add your provider API key in the [Kilo dashboard](https://app.kilo.ai) or through your Kilo Code extension settings
+1. Add your provider API key in the [Teklrn dashboard](https://app.kilo.ai) or through your Teklrn AI extension settings
 2. Keys are encrypted at rest using AES-256 encryption
 3. When you make a request for a model from that provider, the gateway automatically uses your key
-4. Usage is tracked but not billed to your Kilo balance (cost is set to $0)
-5. If a BYOK key's provider answers with an error, the gateway retries with your next BYOK key that serves the model, in route order. It never falls back to Kilo's keys: when every BYOK key fails, the request returns the last key's failure
+4. Usage is tracked but not billed to your Teklrn balance (cost is set to $0)
+5. If a BYOK key's provider answers with an error, the gateway retries with your next BYOK key that serves the model, in route order. It never falls back to Teklrn's keys: when every BYOK key fails, the request returns the last key's failure
 
 BYOK keys can be configured at the personal level or at the organization level. Organization-level keys apply to all members of the organization and require owner or billing manager access to manage.
 
@@ -123,7 +123,7 @@ The gateway accepts the following headers:
 |---|---|---|
 | `Authorization` | Yes (unless free model) | `Bearer <api_key>` |
 | `Content-Type` | Yes | `application/json` |
-| `X-KiloCode-OrganizationId` | No | Organization context for org-scoped requests |
-| `X-KiloCode-TaskId` | No | Task identifier for prompt cache keying |
-| `X-KiloCode-Version` | No | Client version string |
-| `x-kilocode-mode` | No | Mode hint for `kilo-auto` model routing |
+| `X-TeklrnAI-OrganizationId` | No | Organization context for org-scoped requests |
+| `X-TeklrnAI-TaskId` | No | Task identifier for prompt cache keying |
+| `X-TeklrnAI-Version` | No | Client version string |
+| `x-kilocode-mode` | No | Mode hint for `teklrn-auto` model routing |

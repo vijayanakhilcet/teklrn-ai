@@ -1,11 +1,11 @@
----
+﻿---
 title: "SDKs & Frameworks"
-description: "Integrate with the Kilo AI Gateway using the Vercel AI SDK, OpenAI SDK, Python, cURL, or any OpenAI-compatible client."
+description: "Integrate with the Teklrn AI Gateway using the Vercel AI SDK, OpenAI SDK, Python, cURL, or any OpenAI-compatible client."
 ---
 
 # SDKs & Frameworks
 
-The Kilo AI Gateway is OpenAI-compatible, meaning any SDK or framework that works with the OpenAI API can work with the Kilo Gateway by changing the base URL.
+The Teklrn AI Gateway is OpenAI-compatible, meaning any SDK or framework that works with the OpenAI API can work with the Teklrn Gateway by changing the base URL.
 
 ## Vercel AI SDK (Recommended)
 
@@ -23,13 +23,13 @@ npm install ai @ai-sdk/openai
 import { streamText } from "ai"
 import { createOpenAI } from "@ai-sdk/openai"
 
-const kilo = createOpenAI({
+const teklrn = createOpenAI({
   baseURL: "https://ai-gateway.kilo.ai/api/v1",
   apiKey: process.env.KILO_API_KEY,
 })
 
 const result = streamText({
-  model: kilo.chat("anthropic/claude-sonnet-4.5"),
+  model: teklrn.chat("anthropic/claude-sonnet-4.5"),
   prompt: "Write a haiku about programming.",
 })
 
@@ -45,13 +45,13 @@ import { streamText, tool } from "ai"
 import { createOpenAI } from "@ai-sdk/openai"
 import { z } from "zod"
 
-const kilo = createOpenAI({
+const teklrn = createOpenAI({
   baseURL: "https://ai-gateway.kilo.ai/api/v1",
   apiKey: process.env.KILO_API_KEY,
 })
 
 const result = streamText({
-  model: kilo.chat("anthropic/claude-sonnet-4.5"),
+  model: teklrn.chat("anthropic/claude-sonnet-4.5"),
   prompt: "What is the weather in San Francisco?",
   tools: {
     getWeather: tool({
@@ -77,7 +77,7 @@ for await (const textPart of result.textStream) {
 import { streamText } from "ai"
 import { createOpenAI } from "@ai-sdk/openai"
 
-const kilo = createOpenAI({
+const teklrn = createOpenAI({
   baseURL: "https://ai-gateway.kilo.ai/api/v1",
   apiKey: process.env.KILO_API_KEY,
 })
@@ -86,7 +86,7 @@ export async function POST(request: Request) {
   const { messages } = await request.json()
 
   const result = streamText({
-    model: kilo.chat("anthropic/claude-sonnet-4.5"),
+    model: teklrn.chat("anthropic/claude-sonnet-4.5"),
     messages,
   })
 
@@ -96,7 +96,7 @@ export async function POST(request: Request) {
 
 ## OpenAI SDK
 
-The official OpenAI SDKs work with the Kilo Gateway by setting the base URL.
+The official OpenAI SDKs work with the Teklrn Gateway by setting the base URL.
 
 ### TypeScript / JavaScript
 
@@ -283,26 +283,26 @@ puts result['choices'][0]['message']['content']
 
 ## Framework integrations
 
-The Kilo AI Gateway works with any framework that supports OpenAI-compatible APIs:
+The Teklrn AI Gateway works with any framework that supports OpenAI-compatible APIs:
 
 | Framework | Integration |
 |---|---|
-| [Vercel AI SDK](https://ai-sdk.dev) | Use `createOpenAI` with Kilo base URL |
+| [Vercel AI SDK](https://ai-sdk.dev) | Use `createOpenAI` with Teklrn base URL |
 | [LangChain](https://langchain.com) | Use `ChatOpenAI` with custom base URL |
 | [LlamaIndex](https://www.llamaindex.ai) | Use OpenAI-compatible configuration |
 | [Haystack](https://haystack.deepset.ai) | Use OpenAI generator with custom URL |
 | [Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/) | Use OpenAI connector with custom endpoint |
-| [Pi](https://pi.dev) | Install the [Kilo provider extension](https://github.com/Kilo-Org/kilo-pi-provider) |
+| [Pi](https://pi.dev) | Install the [Teklrn provider extension](https://github.com/Teklrn-Org/teklrn-pi-provider) |
 
 ### Pi coding agent
 
-Use the Kilo-maintained [Pi provider extension](https://github.com/Kilo-Org/kilo-pi-provider) to access Kilo Gateway models from the [Pi coding agent](https://pi.dev).
+Use the Teklrn-maintained [Pi provider extension](https://github.com/Teklrn-Org/teklrn-pi-provider) to access Teklrn Gateway models from the [Pi coding agent](https://pi.dev).
 
 ```bash
-pi install git:github.com/Kilo-Org/kilo-pi-provider
+pi install git:github.com/Teklrn-Org/teklrn-pi-provider
 ```
 
-Run `/login kilo` in Pi to connect your account, or use supported free models without signing in. See the provider repository for organization configuration and model-specific behavior.
+Run `/login teklrn` in Pi to connect your account, or use supported free models without signing in. See the provider repository for organization configuration and model-specific behavior.
 
 ### LangChain example
 

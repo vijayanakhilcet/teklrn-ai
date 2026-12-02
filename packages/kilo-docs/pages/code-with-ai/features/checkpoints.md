@@ -1,11 +1,11 @@
----
+﻿---
 title: "Checkpoints"
 description: "Save and restore code states with checkpoints"
 ---
 
 # Checkpoints
 
-Checkpoints automatically version your workspace files during Kilo Code tasks, enabling non-destructive exploration of AI suggestions and easy recovery from unwanted changes.
+Checkpoints automatically version your workspace files during Teklrn AI tasks, enabling non-destructive exploration of AI suggestions and easy recovery from unwanted changes.
 
 Checkpoints let you:
 
@@ -19,7 +19,7 @@ Checkpoints let you:
 {% tabs %}
 {% tab label="VSCode" %}
 
-Checkpoints (called **snapshots** in the new extension) are enabled by default. They are configured via the `snapshot` key in your config file (`kilo.jsonc` or `~/.config/kilo/kilo.jsonc`):
+Checkpoints (called **snapshots** in the new extension) are enabled by default. They are configured via the `snapshot` key in your config file (`kilo.jsonc` or `~/.config/teklrn/kilo.jsonc`):
 
 ```json
 {
@@ -57,7 +57,7 @@ When enabled, the system automatically captures snapshots at each step of a task
 
 Session history grows over time, and a long list of old sessions gets hard to navigate. **Auto-Cleanup** removes old sessions on a schedule so you do not have to delete history by hand. It is off by default.
 
-Cleanup is a machine-wide policy, owned by the Kilo backend. When enabled, it applies to **all projects and every Kilo client on this machine** (the VS Code extension, the CLI, and JetBrains), not just the window where you turned it on.
+Cleanup is a machine-wide policy, owned by the Teklrn backend. When enabled, it applies to **all projects and every Teklrn client on this machine** (the VS Code extension, the CLI, and JetBrains), not just the window where you turned it on.
 
 ### Enabling Auto-Cleanup
 
@@ -71,7 +71,7 @@ The policy lives in `kilo.json` under the `retention` key, so it applies no matt
 
 Once enabled, the VS Code extension triggers cleanup about once a day while it is running. You can also run it immediately with the **Run Cleanup Now** button, which asks for confirmation first because deletion is permanent. A spinner and live status show the scanning or deleting phase and the number of sessions processed out of the total. During deletion, the status also shows deleted and failed counts. Reopening Settings shows the current progress. After each run, the **Last cleanup** line shows how many sessions were deleted, how many were skipped, and whether anything failed.
 
-A long pass can be halted with the **Stop cleanup** button while it runs. Stopping keeps what the pass already deleted and skips the rest; the **Last cleanup** line marks an interrupted run. After a pass frees a large share of the session database, Kilo also reclaims the disk space, so the storage file shrinks instead of keeping its old size.
+A long pass can be halted with the **Stop cleanup** button while it runs. Stopping keeps what the pass already deleted and skips the rest; the **Last cleanup** line marks an interrupted run. After a pass frees a large share of the session database, Teklrn also reclaims the disk space, so the storage file shrinks instead of keeping its old size.
 
 ### What Is Protected
 
@@ -89,7 +89,7 @@ Session cleanup does not delete checkpoint data directly. Snapshot storage has a
 
 ## How Checkpoints Work
 
-The new extension uses **git-based snapshots** to track your workspace state. A dedicated Git repository (with a detached work tree pointing at your project) is created outside your project directory to store snapshot data — your project's own `.git` history is never touched.
+The new extension uses **git-based snapshots** to track your workspace state. A dedicated Git repository (with a detached work tree pointing at your project) is created outside your project directory to store snapshot data â€” your project's own `.git` history is never touched.
 
 Snapshots are captured automatically at the boundaries of each model call within an agent turn:
 
@@ -98,7 +98,7 @@ Snapshots are captured automatically at the boundaries of each model call within
 
 A single user message can produce **multiple steps**. For example, if the agent edits a file, runs a command, sees the output, and then edits another file, each model call in that sequence gets its own snapshot pair. The system records which files changed in each step.
 
-However, while snapshots are taken at each step boundary, **the revert UI operates at the user message level**. You can only revert to the point just before a user message was sent — you cannot revert to an intermediate step within a single agent response.
+However, while snapshots are taken at each step boundary, **the revert UI operates at the user message level**. You can only revert to the point just before a user message was sent â€” you cannot revert to an intermediate step within a single agent response.
 
 {% callout type="warning" %}
 Revert granularity is **per user message**, not per individual step or file edit. If the agent makes changes across multiple steps within a single response, reverting will undo all of those changes at once.
@@ -125,7 +125,7 @@ Every user message in the chat that has a corresponding agent response shows a *
 
 {% image src="/docs/img/checkpoints/revert-to-here-button.png" alt="Revert to here button shown on hover over a user message" width="350" /%}
 
-The revert button appears on **user messages only** — these are the revert points in the conversation. You revert to the state your workspace was in just before a given user message was sent. There is no way to revert to a point partway through an agent response.
+The revert button appears on **user messages only** â€” these are the revert points in the conversation. You revert to the state your workspace was in just before a given user message was sent. There is no way to revert to a point partway through an agent response.
 
 Clicking **Revert to here** does two things:
 
@@ -135,7 +135,7 @@ Clicking **Revert to here** does two things:
 The button is only active when the agent is idle. While the agent is running, the button is disabled to prevent reverting mid-operation.
 
 {% callout type="note" %}
-Workspace restoration requires snapshots. If snapshots are disabled or the reverted range has no stored checkpoint, only the conversation is rewound — the agent's file changes remain on disk, and the revert banner warns you (see below).
+Workspace restoration requires snapshots. If snapshots are disabled or the reverted range has no stored checkpoint, only the conversation is rewound â€” the agent's file changes remain on disk, and the revert banner warns you (see below).
 {% /callout %}
 
 ### The Revert Banner
@@ -148,13 +148,13 @@ After reverting, a **Revert Banner** appears at the bottom of the chat. The bann
 
 The banner provides two actions:
 
-- **Redo** — Steps forward one message at a time, re-applying changes from the next reverted message
-- **Redo All** — Restores the workspace to the latest state and un-hides all messages (only shown when more than one message is reverted)
+- **Redo** â€” Steps forward one message at a time, re-applying changes from the next reverted message
+- **Redo All** â€” Restores the workspace to the latest state and un-hides all messages (only shown when more than one message is reverted)
 
 If a revert could not restore your workspace files, the banner warns you that only the conversation was rewound:
 
-- **Snapshots disabled** — the banner explains that file changes were not restored because snapshots are disabled, and offers an **Enable snapshots** button that opens **Settings → Checkpoints**.
-- **No checkpoint available** — the banner explains that no file checkpoint was available, so workspace changes remain on disk (for example, when reverting a range that predates checkpoints).
+- **Snapshots disabled** â€” the banner explains that file changes were not restored because snapshots are disabled, and offers an **Enable snapshots** button that opens **Settings â†’ Checkpoints**.
+- **No checkpoint available** â€” the banner explains that no file checkpoint was available, so workspace changes remain on disk (for example, when reverting a range that predates checkpoints).
 
 ### Making a Revert Permanent
 
@@ -183,7 +183,7 @@ Checkpoints are captured automatically at each step of a task. In the CLI termin
 
 ### Limitations and Considerations
 
-- **Scope**: Checkpoints only capture changes made during active Kilo Code tasks
+- **Scope**: Checkpoints only capture changes made during active Teklrn AI tasks
 - **External changes**: Modifications made outside of tasks (manual edits, other tools) aren't included
 - **Large files**: Very large binary files may impact performance
 - **Unsaved work**: Restoration will overwrite any unsaved changes in your workspace
@@ -194,7 +194,7 @@ Checkpoints are captured automatically at each step of a task. In the CLI termin
 
 The snapshot system consists of:
 
-1. **Snapshot Git Repository**: A dedicated Git repository created outside your project at `~/.local/share/kilo/snapshot/<project-id>/<worktree-hash>/`. This stores all snapshot tree objects without affecting your project's Git history. Each worktree gets its own snapshot repository, identified by a hash of the worktree path.
+1. **Snapshot Git Repository**: A dedicated Git repository created outside your project at `~/.local/share/teklrn/snapshot/<project-id>/<worktree-hash>/`. This stores all snapshot tree objects without affecting your project's Git history. Each worktree gets its own snapshot repository, identified by a hash of the worktree path.
 
 2. **Step-level Snapshots**: The agent runtime automatically runs `git write-tree` against your workspace before and after each agent step. The resulting tree hashes are stored alongside the conversation messages.
 
@@ -225,7 +225,7 @@ When using the Agent Manager with git worktrees, each worktree gets its own isol
 
 ## Git Installation
 
-Checkpoints require Git to be installed on your system. If Git is unavailable or the workspace is not a Git repository, Kilo skips checkpoints automatically; you do not need to disable them manually.
+Checkpoints require Git to be installed on your system. If Git is unavailable or the workspace is not a Git repository, Teklrn skips checkpoints automatically; you do not need to disable them manually.
 
 ### macOS
 

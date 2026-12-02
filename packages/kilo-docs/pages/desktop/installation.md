@@ -1,22 +1,22 @@
----
+﻿---
 title: "Installation"
-description: "Install and update Kilo Desktop, including optional dependencies for git and local model features."
+description: "Install and update Teklrn Desktop, including optional dependencies for git and local model features."
 ---
 
 # Installation
 
-Kilo Desktop is distributed as a native installer for your operating system. Download the installer, run it, and launch the app.
+Teklrn Desktop is distributed as a native installer for your operating system. Download the installer, run it, and launch the app.
 
 ## System requirements
 
 - **Operating system:** macOS (Apple Silicon), Windows (`x64` or `ARM64`), or Linux (`x64` or `ARM64`).
-- **Account (optional):** a [Kilo account](/docs/desktop/settings/ai#ai-providers) to use models through the Kilo Gateway, notebooks, and conda environments. Without one, you can use your own provider API keys or a [local model](/docs/desktop/features/local-inference).
+- **Account (optional):** a [Teklrn account](/docs/desktop/settings/ai#ai-providers) to use models through the Teklrn Gateway, notebooks, and conda environments. Without one, you can use your own provider API keys or a [local model](/docs/desktop/features/local-inference).
 
 ## Install the app
 
-1. Download the [Kilo Desktop installer](https://kilo.ai/install) for your platform.
+1. Download the [Teklrn Desktop installer](https://teklrn.ai/install) for your platform.
 2. Run the installer and follow the prompts.
-3. Launch Kilo Desktop.
+3. Launch Teklrn Desktop.
 
 ## Optional dependencies
 
@@ -28,10 +28,10 @@ Some capabilities rely on tools already installed on your system:
 
 ## Updates
 
-Kilo Desktop checks for updates on its own, and you can check anytime with **Check for updates** in [Settings → About](/docs/desktop/settings/general#about).
+Teklrn Desktop checks for updates on its own, and you can check anytime with **Check for updates** in [Settings â†’ About](/docs/desktop/settings/general#about).
 
-- **macOS and Windows** — updates download in the background. When one is ready, select **Restart to update** in the sidebar or in **About** to install it.
-- **Linux** — Kilo Desktop checks for updates but doesn't install them. When one is available, the sidebar shows **Update available** and **About** shows a **Download** button that opens the new `.deb` package in your browser. Install it with your package manager.
+- **macOS and Windows** â€” updates download in the background. When one is ready, select **Restart to update** in the sidebar or in **About** to install it.
+- **Linux** â€” Teklrn Desktop checks for updates but doesn't install them. When one is available, the sidebar shows **Update available** and **About** shows a **Download** button that opens the new `.deb` package in your browser. Install it with your package manager.
 
 ## After installing
 

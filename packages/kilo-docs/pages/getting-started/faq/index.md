@@ -1,6 +1,6 @@
----
+﻿---
 title: "FAQ"
-description: "Frequently Asked Questions about Kilo Code"
+description: "Frequently Asked Questions about Teklrn AI"
 ---
 
 # FAQ
@@ -9,11 +9,11 @@ This section contains the most frequently asked questions.
 
 ## General
 
-- [**General**](/docs/getting-started/faq/general) - General questions about Kilo Code
+- [**General**](/docs/getting-started/faq/general) - General questions about Teklrn AI
 
 ## Setup and Installation
 
-- [**Setup and Installation**](/docs/getting-started/faq/setup-and-installation) - Questions about setting up and installing Kilo Code
+- [**Setup and Installation**](/docs/getting-started/faq/setup-and-installation) - Questions about setting up and installing Teklrn AI
 
 ## Credits and Billing
 

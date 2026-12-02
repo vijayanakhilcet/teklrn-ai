@@ -1,8 +1,8 @@
-# Architecture Documentation
+﻿# Architecture Documentation
 
-Technical architecture documentation for the ContinueDev library within the Kilocode monorepo.
+Technical architecture documentation for the ContinueDev library within the Teklrncode monorepo.
 
-> **Note**: This library is a streamlined extraction from the [Continue](https://github.com/continuedev/continue) project, containing only autocomplete and NextEdit functionality. All GUI, chat, agents, and other features have been removed. It's integrated into Kilocode as a TypeScript service library at `src/services/continuedev/`.
+> **Note**: This library is a streamlined extraction from the [Continue](https://github.com/continuedev/continue) project, containing only autocomplete and NextEdit functionality. All GUI, chat, agents, and other features have been removed. It's integrated into Teklrncode as a TypeScript service library at `src/services/continuedev/`.
 
 ## Table of Contents
 
@@ -21,35 +21,35 @@ Technical architecture documentation for the ContinueDev library within the Kilo
 The library is architected as a layered system with clear separation of concerns:
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    IDE Integration Layer                     │
-│              (VSCode, JetBrains, Custom IDEs)                │
-└────────────────────────┬────────────────────────────────────┘
-                         │ IDE Interface
-                         │
-┌────────────────────────▼────────────────────────────────────┐
-│                   Provider Layer                             │
-│  ┌──────────────────────┐    ┌──────────────────────────┐  │
-│  │  CompletionProvider  │    │   NextEditProvider       │  │
-│  │  (Autocomplete)      │    │   (Edit Prediction)      │  │
-│  └──────────┬───────────┘    └───────────┬──────────────┘  │
-└─────────────┼────────────────────────────┼─────────────────┘
-              │                            │
-┌─────────────▼────────────────────────────▼─────────────────┐
-│                    Core Services Layer                       │
-│  ┌────────────────┐  ┌─────────────┐  ┌─────────────────┐ │
-│  │ Context        │  │ LLM         │  │ Configuration   │ │
-│  │ Retrieval      │  │ Integration │  │ Management      │ │
-│  └────────────────┘  └─────────────┘  └─────────────────┘ │
-└──────────────────────────────────────────────────────────────┘
-              │                            │
-┌─────────────▼────────────────────────────▼─────────────────┐
-│                  Utility & Infrastructure                    │
-│  ┌────────────┐  ┌──────────┐  ┌───────────┐  ┌─────────┐ │
-│  │Tree-sitter │  │  Diff    │  │  Caching  │  │ Logging │ │
-│  │  (AST)     │  │  Engine  │  │  (LRU)    │  │ Service │ │
-│  └────────────┘  └──────────┘  └───────────┘  └─────────┘ │
-└──────────────────────────────────────────────────────────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    IDE Integration Layer                     â”‚
+â”‚              (VSCode, JetBrains, Custom IDEs)                â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                         â”‚ IDE Interface
+                         â”‚
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                   Provider Layer                             â”‚
+â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”‚
+â”‚  â”‚  CompletionProvider  â”‚    â”‚   NextEditProvider       â”‚  â”‚
+â”‚  â”‚  (Autocomplete)      â”‚    â”‚   (Edit Prediction)      â”‚  â”‚
+â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜    â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+              â”‚                            â”‚
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    Core Services Layer                       â”‚
+â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â” â”‚
+â”‚  â”‚ Context        â”‚  â”‚ LLM         â”‚  â”‚ Configuration   â”‚ â”‚
+â”‚  â”‚ Retrieval      â”‚  â”‚ Integration â”‚  â”‚ Management      â”‚ â”‚
+â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜ â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+              â”‚                            â”‚
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                  Utility & Infrastructure                    â”‚
+â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â” â”‚
+â”‚  â”‚Tree-sitter â”‚  â”‚  Diff    â”‚  â”‚  Caching  â”‚  â”‚ Logging â”‚ â”‚
+â”‚  â”‚  (AST)     â”‚  â”‚  Engine  â”‚  â”‚  (LRU)    â”‚  â”‚ Service â”‚ â”‚
+â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜ â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ### Layer Responsibilities
@@ -226,150 +226,150 @@ graph TB
 
 ```
 User Types
-    │
-    ▼
-┌─────────────────────┐
-│  IDE Integration    │
-│  • Captures input   │
-│  • Gets cursor pos  │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Debouncer          │
-│  • Delays request   │
-│  • Prevents spam    │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Prefiltering       │
-│  • Early checks     │
-│  • Security check   │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Context Gathering  │
-│  • File contents    │
-│  • Recent edits     │
-│  • LSP definitions  │
-│  • Snippets         │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Prompt Building    │
-│  • Tokenization     │
-│  • Template render  │
-│  • Token limiting   │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  LLM Generation     │
-│  • Stream request   │
-│  • Token by token   │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Real-time Filter   │
-│  • Stop sequences   │
-│  • Invalid syntax   │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Post-processing    │
-│  • Format clean-up  │
-│  • Bracket match    │
-│  • Cache storage    │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Display to User    │
-│  • Ghost text       │
-│  • Inline display   │
-└─────────────────────┘
+    â”‚
+    â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  IDE Integration    â”‚
+â”‚  â€¢ Captures input   â”‚
+â”‚  â€¢ Gets cursor pos  â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Debouncer          â”‚
+â”‚  â€¢ Delays request   â”‚
+â”‚  â€¢ Prevents spam    â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Prefiltering       â”‚
+â”‚  â€¢ Early checks     â”‚
+â”‚  â€¢ Security check   â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Context Gathering  â”‚
+â”‚  â€¢ File contents    â”‚
+â”‚  â€¢ Recent edits     â”‚
+â”‚  â€¢ LSP definitions  â”‚
+â”‚  â€¢ Snippets         â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Prompt Building    â”‚
+â”‚  â€¢ Tokenization     â”‚
+â”‚  â€¢ Template render  â”‚
+â”‚  â€¢ Token limiting   â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  LLM Generation     â”‚
+â”‚  â€¢ Stream request   â”‚
+â”‚  â€¢ Token by token   â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Real-time Filter   â”‚
+â”‚  â€¢ Stop sequences   â”‚
+â”‚  â€¢ Invalid syntax   â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Post-processing    â”‚
+â”‚  â€¢ Format clean-up  â”‚
+â”‚  â€¢ Bracket match    â”‚
+â”‚  â€¢ Cache storage    â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Display to User    â”‚
+â”‚  â€¢ Ghost text       â”‚
+â”‚  â€¢ Inline display   â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ### NextEdit Data Flow
 
 ```
 User Makes Edit
-    │
-    ▼
-┌─────────────────────┐
-│  History Tracking   │
-│  • Capture change   │
-│  • Store in history │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Trigger Condition  │
-│  • Selection change │
-│  • Edit completion  │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Region Calculation │
-│  • Editable range   │
-│  • Window size      │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Context Building   │
-│  • File contents    │
-│  • Recent edits     │
-│  • User excerpts    │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Prompt Generation  │
-│  • Model-specific   │
-│  • Format context   │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  LLM Prediction     │
-│  • Generate edits   │
-│  • Full response    │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Response Parsing   │
-│  • Extract code     │
-│  • Parse structure  │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Diff Calculation   │
-│  • Myers algorithm  │
-│  • Line-by-line     │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Cursor Positioning │
-│  • Calculate new pos│
-│  • Apply offsets    │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│  Display Edits      │
-│  • Visual feedback  │
-│  • Jump navigation  │
-└─────────────────────┘
+    â”‚
+    â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  History Tracking   â”‚
+â”‚  â€¢ Capture change   â”‚
+â”‚  â€¢ Store in history â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Trigger Condition  â”‚
+â”‚  â€¢ Selection change â”‚
+â”‚  â€¢ Edit completion  â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Region Calculation â”‚
+â”‚  â€¢ Editable range   â”‚
+â”‚  â€¢ Window size      â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Context Building   â”‚
+â”‚  â€¢ File contents    â”‚
+â”‚  â€¢ Recent edits     â”‚
+â”‚  â€¢ User excerpts    â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Prompt Generation  â”‚
+â”‚  â€¢ Model-specific   â”‚
+â”‚  â€¢ Format context   â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  LLM Prediction     â”‚
+â”‚  â€¢ Generate edits   â”‚
+â”‚  â€¢ Full response    â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Response Parsing   â”‚
+â”‚  â€¢ Extract code     â”‚
+â”‚  â€¢ Parse structure  â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Diff Calculation   â”‚
+â”‚  â€¢ Myers algorithm  â”‚
+â”‚  â€¢ Line-by-line     â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Cursor Positioning â”‚
+â”‚  â€¢ Calculate new posâ”‚
+â”‚  â€¢ Apply offsets    â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  Display Edits      â”‚
+â”‚  â€¢ Visual feedback  â”‚
+â”‚  â€¢ Jump navigation  â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ---
@@ -422,8 +422,8 @@ The library abstracts LLM communication through the `ILLM` interface:
 
 **Supported Operations**:
 
-- **Fill-in-the-Middle (FIM)**: For autocomplete (prefix + suffix → middle)
-- **Chat Completion**: For NextEdit (context → predicted edits)
+- **Fill-in-the-Middle (FIM)**: For autocomplete (prefix + suffix â†’ middle)
+- **Chat Completion**: For NextEdit (context â†’ predicted edits)
 - **Streaming**: Token-by-token generation for real-time filtering
 
 **Provider Implementation**:
@@ -455,9 +455,9 @@ class OpenAI implements ILLM {
 **Cache Hit Flow**:
 
 ```
-Request → Check Cache → Hit? → Return Cached
-                      ↓ Miss
-                    Generate → Store → Return
+Request â†’ Check Cache â†’ Hit? â†’ Return Cached
+                      â†“ Miss
+                    Generate â†’ Store â†’ Return
 ```
 
 ### 5. Diff Algorithm
@@ -515,115 +515,115 @@ Request → Check Cache → Hit? → Return Cached
 
 ```
 core/
-├── autocomplete/              # Autocomplete feature
-│   ├── CompletionProvider.ts  # Main orchestrator
-│   ├── MinimalConfig.ts       # Configuration provider
-│   ├── types.ts               # Type definitions
-│   │
-│   ├── classification/        # Completion classification
-│   │   └── shouldCompleteMultiline.ts
-│   │
-│   ├── context/              # Context gathering
-│   │   ├── ContextRetrievalService.ts
-│   │   └── ... (context providers)
-│   │
-│   ├── filtering/            # Completion filtering
-│   │   ├── BracketMatchingService.ts
-│   │   └── ... (filters)
-│   │
-│   ├── generation/           # LLM completion generation
-│   │   ├── CompletionStreamer.ts
-│   │   └── ... (generation utils)
-│   │
-│   ├── postprocessing/       # Post-processing
-│   │   └── index.ts
-│   │
-│   ├── prefiltering/         # Pre-filtering
-│   │   └── index.ts
-│   │
-│   ├── snippets/             # Code snippet retrieval
-│   │   ├── index.ts
-│   │   └── types.ts
-│   │
-│   ├── templating/           # Prompt templates
-│   │   └── index.ts
-│   │
-│   └── util/                 # Autocomplete utilities
-│       ├── AutocompleteDebouncer.ts
-│       ├── AutocompleteLruCache.ts
-│       ├── AutocompleteLoggingService.ts
-│       ├── HelperVars.ts
-│       └── types.ts
-│
-├── nextEdit/                 # NextEdit feature
-│   ├── NextEditProvider.ts   # Main provider
-│   ├── NextEditProviderFactory.ts
-│   ├── NextEditEditableRegionCalculator.ts
-│   ├── DocumentHistoryTracker.ts
-│   ├── NextEditPrefetchQueue.ts
-│   ├── NextEditLoggingService.ts
-│   ├── types.ts
-│   ├── utils.ts
-│   │
-│   ├── providers/            # Model-specific providers
-│   │   ├── BaseNextEditProvider.ts
-│   │   ├── InstinctNextEditProvider.ts
-│   │   └── MercuryCoderNextEditProvider.ts
-│   │
-│   └── diff/                 # Diff utilities for NextEdit
-│       └── diff.ts
-│
-├── llm/                      # LLM integration
-│   ├── index.ts
-│   ├── messages.ts           # Message formatting
-│   ├── countTokens.ts        # Token counting
-│   │
-│   └── llms/                 # LLM implementations
-│       ├── OpenAI.ts
-│       └── ... (other providers)
-│
-├── diff/                     # Diff algorithms
-│   ├── myers.ts              # Myers diff algorithm
-│   ├── streamDiff.ts         # Streaming diff
-│   └── util.ts               # Diff utilities
-│
-├── util/                     # Shared utilities
-│   ├── treeSitter.ts         # Tree-sitter integration
-│   ├── text.ts               # Text manipulation
-│   ├── history.ts            # History management
-│   ├── withExponentialBackoff.ts
-│   └── ... (other utilities)
-│
-├── indexing/                 # Code indexing
-│   ├── ignore.ts             # .continueignore handling
-│   ├── continueignore.ts     # Ignore pattern parsing
-│   └── ... (indexing utils)
-│
-├── fetch/                    # HTTP utilities
-│   ├── fetch.ts              # Fetch wrapper
-│   ├── stream.ts             # Stream handling
-│   └── ... (fetch utilities)
-│
-├── tag-qry/                  # Tree-sitter queries
-│   ├── tree-sitter-typescript-tags.scm
-│   ├── tree-sitter-python-tags.scm
-│   └── ... (language queries)
-│
-└── vscode-test-harness/      # VSCode integration example
-    ├── src/
-    │   ├── VsCodeIde.ts      # IDE implementation
-    │   ├── autocomplete/     # Autocomplete integration
-    │   │   ├── completionProvider.ts
-    │   │   ├── GhostTextAcceptanceTracker.ts
-    │   │   └── ...
-    │   └── activation/       # NextEdit UI managers
-    │       ├── NextEditWindowManager.ts
-    │       ├── JumpManager.ts
-    │       └── SelectionChangeManager.ts
-    └── test/                 # Integration tests
-        ├── ContinueCompletionProvider.vitest.ts
-        ├── GhostTextAcceptanceTracker.vitest.ts
-        └── ... (test files)
+â”œâ”€â”€ autocomplete/              # Autocomplete feature
+â”‚   â”œâ”€â”€ CompletionProvider.ts  # Main orchestrator
+â”‚   â”œâ”€â”€ MinimalConfig.ts       # Configuration provider
+â”‚   â”œâ”€â”€ types.ts               # Type definitions
+â”‚   â”‚
+â”‚   â”œâ”€â”€ classification/        # Completion classification
+â”‚   â”‚   â””â”€â”€ shouldCompleteMultiline.ts
+â”‚   â”‚
+â”‚   â”œâ”€â”€ context/              # Context gathering
+â”‚   â”‚   â”œâ”€â”€ ContextRetrievalService.ts
+â”‚   â”‚   â””â”€â”€ ... (context providers)
+â”‚   â”‚
+â”‚   â”œâ”€â”€ filtering/            # Completion filtering
+â”‚   â”‚   â”œâ”€â”€ BracketMatchingService.ts
+â”‚   â”‚   â””â”€â”€ ... (filters)
+â”‚   â”‚
+â”‚   â”œâ”€â”€ generation/           # LLM completion generation
+â”‚   â”‚   â”œâ”€â”€ CompletionStreamer.ts
+â”‚   â”‚   â””â”€â”€ ... (generation utils)
+â”‚   â”‚
+â”‚   â”œâ”€â”€ postprocessing/       # Post-processing
+â”‚   â”‚   â””â”€â”€ index.ts
+â”‚   â”‚
+â”‚   â”œâ”€â”€ prefiltering/         # Pre-filtering
+â”‚   â”‚   â””â”€â”€ index.ts
+â”‚   â”‚
+â”‚   â”œâ”€â”€ snippets/             # Code snippet retrieval
+â”‚   â”‚   â”œâ”€â”€ index.ts
+â”‚   â”‚   â””â”€â”€ types.ts
+â”‚   â”‚
+â”‚   â”œâ”€â”€ templating/           # Prompt templates
+â”‚   â”‚   â””â”€â”€ index.ts
+â”‚   â”‚
+â”‚   â””â”€â”€ util/                 # Autocomplete utilities
+â”‚       â”œâ”€â”€ AutocompleteDebouncer.ts
+â”‚       â”œâ”€â”€ AutocompleteLruCache.ts
+â”‚       â”œâ”€â”€ AutocompleteLoggingService.ts
+â”‚       â”œâ”€â”€ HelperVars.ts
+â”‚       â””â”€â”€ types.ts
+â”‚
+â”œâ”€â”€ nextEdit/                 # NextEdit feature
+â”‚   â”œâ”€â”€ NextEditProvider.ts   # Main provider
+â”‚   â”œâ”€â”€ NextEditProviderFactory.ts
+â”‚   â”œâ”€â”€ NextEditEditableRegionCalculator.ts
+â”‚   â”œâ”€â”€ DocumentHistoryTracker.ts
+â”‚   â”œâ”€â”€ NextEditPrefetchQueue.ts
+â”‚   â”œâ”€â”€ NextEditLoggingService.ts
+â”‚   â”œâ”€â”€ types.ts
+â”‚   â”œâ”€â”€ utils.ts
+â”‚   â”‚
+â”‚   â”œâ”€â”€ providers/            # Model-specific providers
+â”‚   â”‚   â”œâ”€â”€ BaseNextEditProvider.ts
+â”‚   â”‚   â”œâ”€â”€ InstinctNextEditProvider.ts
+â”‚   â”‚   â””â”€â”€ MercuryCoderNextEditProvider.ts
+â”‚   â”‚
+â”‚   â””â”€â”€ diff/                 # Diff utilities for NextEdit
+â”‚       â””â”€â”€ diff.ts
+â”‚
+â”œâ”€â”€ llm/                      # LLM integration
+â”‚   â”œâ”€â”€ index.ts
+â”‚   â”œâ”€â”€ messages.ts           # Message formatting
+â”‚   â”œâ”€â”€ countTokens.ts        # Token counting
+â”‚   â”‚
+â”‚   â””â”€â”€ llms/                 # LLM implementations
+â”‚       â”œâ”€â”€ OpenAI.ts
+â”‚       â””â”€â”€ ... (other providers)
+â”‚
+â”œâ”€â”€ diff/                     # Diff algorithms
+â”‚   â”œâ”€â”€ myers.ts              # Myers diff algorithm
+â”‚   â”œâ”€â”€ streamDiff.ts         # Streaming diff
+â”‚   â””â”€â”€ util.ts               # Diff utilities
+â”‚
+â”œâ”€â”€ util/                     # Shared utilities
+â”‚   â”œâ”€â”€ treeSitter.ts         # Tree-sitter integration
+â”‚   â”œâ”€â”€ text.ts               # Text manipulation
+â”‚   â”œâ”€â”€ history.ts            # History management
+â”‚   â”œâ”€â”€ withExponentialBackoff.ts
+â”‚   â””â”€â”€ ... (other utilities)
+â”‚
+â”œâ”€â”€ indexing/                 # Code indexing
+â”‚   â”œâ”€â”€ ignore.ts             # .continueignore handling
+â”‚   â”œâ”€â”€ continueignore.ts     # Ignore pattern parsing
+â”‚   â””â”€â”€ ... (indexing utils)
+â”‚
+â”œâ”€â”€ fetch/                    # HTTP utilities
+â”‚   â”œâ”€â”€ fetch.ts              # Fetch wrapper
+â”‚   â”œâ”€â”€ stream.ts             # Stream handling
+â”‚   â””â”€â”€ ... (fetch utilities)
+â”‚
+â”œâ”€â”€ tag-qry/                  # Tree-sitter queries
+â”‚   â”œâ”€â”€ tree-sitter-typescript-tags.scm
+â”‚   â”œâ”€â”€ tree-sitter-python-tags.scm
+â”‚   â””â”€â”€ ... (language queries)
+â”‚
+â””â”€â”€ vscode-test-harness/      # VSCode integration example
+    â”œâ”€â”€ src/
+    â”‚   â”œâ”€â”€ VsCodeIde.ts      # IDE implementation
+    â”‚   â”œâ”€â”€ autocomplete/     # Autocomplete integration
+    â”‚   â”‚   â”œâ”€â”€ completionProvider.ts
+    â”‚   â”‚   â”œâ”€â”€ GhostTextAcceptanceTracker.ts
+    â”‚   â”‚   â””â”€â”€ ...
+    â”‚   â””â”€â”€ activation/       # NextEdit UI managers
+    â”‚       â”œâ”€â”€ NextEditWindowManager.ts
+    â”‚       â”œâ”€â”€ JumpManager.ts
+    â”‚       â””â”€â”€ SelectionChangeManager.ts
+    â””â”€â”€ test/                 # Integration tests
+        â”œâ”€â”€ ContinueCompletionProvider.vitest.ts
+        â”œâ”€â”€ GhostTextAcceptanceTracker.vitest.ts
+        â””â”€â”€ ... (test files)
 ```
 
 ---
@@ -825,11 +825,11 @@ NextEditProviderFactory.registerProvider("my-model", CustomNextEditProvider)
 
 ```
 core/
-├── **/*.test.ts          # Jest unit tests (legacy)
-├── **/*.vitest.ts        # Vitest unit tests (current)
-└── vscode-test-harness/
-    └── test/
-        └── *.vitest.ts   # Integration tests
+â”œâ”€â”€ **/*.test.ts          # Jest unit tests (legacy)
+â”œâ”€â”€ **/*.vitest.ts        # Vitest unit tests (current)
+â””â”€â”€ vscode-test-harness/
+    â””â”€â”€ test/
+        â””â”€â”€ *.vitest.ts   # Integration tests
 ```
 
 ### Test Coverage
@@ -867,21 +867,21 @@ core/
 
 ```
 Total: 200-500ms
-├── Debounce wait: 150ms
-├── Context gathering: 10-30ms
-├── Prompt building: 5-10ms
-├── LLM call: 50-200ms
-└── Post-processing: 5-10ms
+â”œâ”€â”€ Debounce wait: 150ms
+â”œâ”€â”€ Context gathering: 10-30ms
+â”œâ”€â”€ Prompt building: 5-10ms
+â”œâ”€â”€ LLM call: 50-200ms
+â””â”€â”€ Post-processing: 5-10ms
 ```
 
 **Typical NextEdit Request**:
 
 ```
 Total: 500-2000ms
-├── Region calculation: 10-20ms
-├── Context building: 20-50ms
-├── LLM call: 400-1800ms
-└── Diff calculation: 10-50ms
+â”œâ”€â”€ Region calculation: 10-20ms
+â”œâ”€â”€ Context building: 20-50ms
+â”œâ”€â”€ LLM call: 400-1800ms
+â””â”€â”€ Diff calculation: 10-50ms
 ```
 
 ### Optimization Strategies

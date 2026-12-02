@@ -1,10 +1,10 @@
-# Feature Parity Plan — Kilo Code VS Code Extension (Rebuild)
+﻿# Feature Parity Plan â€” Teklrn AI VS Code Extension (Rebuild)
 
 ## Overview
 
-This extension is a **ground-up rebuild** of the [old Kilo Code extension](https://github.com/Kilo-Org/kilocode-legacy) using Kilo CLI as the backend. Rather than migrating the old extension's codebase, we started fresh with a Solid.js webview, a CLI server manager, and a message-based protocol between extension host and webview. This new extension lives in the [kilocode monorepo](https://github.com/Kilo-Org/kilocode/tree/main/packages/kilo-vscode).
+This extension is a **ground-up rebuild** of the [old Teklrn AI extension](https://github.com/Teklrn-Org/kilocode-legacy) using Teklrn CLI as the backend. Rather than migrating the old extension's codebase, we started fresh with a Solid.js webview, a CLI server manager, and a message-based protocol between extension host and webview. This new extension lives in the [kilocode monorepo](https://github.com/Teklrn-Org/kilocode/tree/main/packages/teklrn-vscode).
 
-This document tracks remaining work needed for feature parity with the old extension. Each feature links to its detailed parity requirement doc. Features sourced from the [GitHub project board](https://github.com/orgs/Kilo-Org/projects/25/views/1) include issue links.
+This document tracks remaining work needed for feature parity with the old extension. Each feature links to its detailed parity requirement doc. Features sourced from the [GitHub project board](https://github.com/orgs/Teklrn-Org/projects/25/views/1) include issue links.
 
 ---
 
@@ -26,7 +26,7 @@ This document tracks remaining work needed for feature parity with the old exten
 |---|---|---|---|
 | [Authentication & Enterprise](non-agent-features/authentication-organization-enterprise-enforcement.md) | Org feature flags, MDM policy enforcement | CLI handles its auth; extension handles org/MDM | P1 |
 | [Auto-Purge](non-agent-features/auto-purge.md) | Scheduled cleanup of old session/task storage | Extension-side (storage ownership TBD) | P3 |
-| [Cloud Task Support](non-agent-features/cloud-task-support.md) | Upload local sessions to cloud, real-time sync, conflict resolution | Kilo cloud API + CLI; extension provides UI | P2 |
+| [Cloud Task Support](non-agent-features/cloud-task-support.md) | Upload local sessions to cloud, real-time sync, conflict resolution | Teklrn cloud API + CLI; extension provides UI | P2 |
 | [Code Reviews](non-agent-features/code-reviews.md) | Local review mode, automated AI review of uncommitted/branch changes | CLI (partial); extension for VS Code review UX | P2 |
 | [Codebase Indexing & Semantic Search](non-agent-features/codebase-indexing-semantic-search.md) | Vector indexing, semantic search, embeddings infrastructure | CLI has grep/glob endpoints; semantic indexing is extension or cloud | P2 |
 | [Contribution Tracking](non-agent-features/contribution-tracking.md) | AI attribution tracking, line fingerprinting, reporting | Extension-side | P3 |
@@ -57,7 +57,7 @@ The "Agent Behaviour" settings tab contains 5 sub-tabs in both the legacy and ne
 
 ## Project Board Issues
 
-Open issues from the [GitHub project board](https://github.com/orgs/Kilo-Org/projects/25/views/1) not covered by the feature docs above. Each item has its own detailed doc.
+Open issues from the [GitHub project board](https://github.com/orgs/Teklrn-Org/projects/25/views/1) not covered by the feature docs above. Each item has its own detailed doc.
 
 ### UI Polish & Bugs
 
@@ -81,7 +81,7 @@ Open issues from the [GitHub project board](https://github.com/orgs/Kilo-Org/pro
 
 | Feature | Remaining Work | Priority |
 |---|---|---|
-| [Pre-Release Switch CPU Spike](error-handling/pre-release-switch-crash.md) | Fix race condition / process conflict when switching release ↔ pre-release | P0 |
+| [Pre-Release Switch CPU Spike](error-handling/pre-release-switch-crash.md) | Fix race condition / process conflict when switching release â†” pre-release | P0 |
 | [Extension View Doesn't Refresh on Update](error-handling/extension-refresh-on-update.md) | Force webview reload when extension version changes | P1 |
 | [Propagate CLI Errors to UI](error-handling/propagate-cli-errors-to-ui.md) | Surface CLI stderr errors in chat or as VS Code notifications | P1 |
 | [CLI Startup Errors](error-handling/cli-startup-errors.md) | Detect CLI process exit before connection; show error with details and retry | P1 |
@@ -95,7 +95,7 @@ Open issues from the [GitHub project board](https://github.com/orgs/Kilo-Org/pro
 | [Publish to OpenVSX](infrastructure/openvsx-publish.md) | Add `ovsx publish` step to CI/CD pipeline after VS Code Marketplace publish | P3 |
 | [HTTP Request Timeouts](infrastructure/http-request-timeouts.md) | Add timeouts to SDK calls (only health check has timeout currently) | P1 |
 | [VSCode Error Notifications](infrastructure/vscode-error-notifications.md) | Error notifications for CLI start failure, SSE disconnect | P1 |
-| [Dedicated Output Channel](infrastructure/dedicated-output-channel.md) | General "Kilo Code" output channel and centralized logging utility | P2 |
+| [Dedicated Output Channel](infrastructure/dedicated-output-channel.md) | General "Teklrn AI" output channel and centralized logging utility | P2 |
 
 ### CLI-Side (tracked here for awareness)
 
@@ -113,39 +113,39 @@ Before publishing this extension to the VS Code Marketplace or deploying to user
 
 ### Security
 
-- [ ] **Review and tighten CSP** — The current policy in [`KiloProvider._getHtmlForWebview()`](../src/KiloProvider.ts:829) has several areas to audit:
-  - `style-src 'unsafe-inline'` is broadly permissive — investigate whether nonce-based style loading is feasible now that kilo-ui styles are bundled
-  - `connect-src http://127.0.0.1:* http://localhost:*` allows connections to _any_ localhost port — tighten to the actual CLI server port once known at runtime
-  - `img-src … https:` allows images from any HTTPS origin — scope to `${webview.cspSource} data:` unless external images are explicitly needed
-  - `'wasm-unsafe-eval'` in `script-src` was added for shiki — confirm it is still required and document the reason
-  - `ws://` connections to any localhost port — same concern as `connect-src`
-- [ ] **Validate `openExternal` URLs** — The [`openExternal` handler](../src/KiloProvider.ts:186) passes any URL from the webview directly to `vscode.env.openExternal()` with no allowlist or scheme check. Restrict to `https:` (and possibly `vscode:`) schemes, or allowlist specific hosts
-- [ ] **Audit credential storage** — CLI stores credentials as plaintext JSON with `chmod 0600`. Evaluate whether VS Code's `SecretStorage` API should be used for extension-side secrets, and document the threat model for CLI-managed credentials
-- [ ] **Audit workspace path containment** — CLI's path traversal checks are lexical only; symlinks and Windows cross-drive paths can escape the workspace boundary. Determine if additional hardening (realpath canonicalization) is needed before production
+- [ ] **Review and tighten CSP** â€” The current policy in [`TeklrnProvider._getHtmlForWebview()`](../src/TeklrnProvider.ts:829) has several areas to audit:
+  - `style-src 'unsafe-inline'` is broadly permissive â€” investigate whether nonce-based style loading is feasible now that teklrn-ui styles are bundled
+  - `connect-src http://127.0.0.1:* http://localhost:*` allows connections to _any_ localhost port â€” tighten to the actual CLI server port once known at runtime
+  - `img-src â€¦ https:` allows images from any HTTPS origin â€” scope to `${webview.cspSource} data:` unless external images are explicitly needed
+  - `'wasm-unsafe-eval'` in `script-src` was added for shiki â€” confirm it is still required and document the reason
+  - `ws://` connections to any localhost port â€” same concern as `connect-src`
+- [ ] **Validate `openExternal` URLs** â€” The [`openExternal` handler](../src/TeklrnProvider.ts:186) passes any URL from the webview directly to `vscode.env.openExternal()` with no allowlist or scheme check. Restrict to `https:` (and possibly `vscode:`) schemes, or allowlist specific hosts
+- [ ] **Audit credential storage** â€” CLI stores credentials as plaintext JSON with `chmod 0600`. Evaluate whether VS Code's `SecretStorage` API should be used for extension-side secrets, and document the threat model for CLI-managed credentials
+- [ ] **Audit workspace path containment** â€” CLI's path traversal checks are lexical only; symlinks and Windows cross-drive paths can escape the workspace boundary. Determine if additional hardening (realpath canonicalization) is needed before production
 
 ### Reliability
 
-- [ ] **VS Code error notifications** — Critical errors (CLI missing, server crash, connection lost) need VS Code-native notifications ([details](infrastructure/vscode-error-notifications.md)). Users get no feedback if the webview is hidden
-- [ ] **HTTP request timeouts** — SDK calls need configurable timeouts ([details](infrastructure/http-request-timeouts.md))
+- [ ] **VS Code error notifications** â€” Critical errors (CLI missing, server crash, connection lost) need VS Code-native notifications ([details](infrastructure/vscode-error-notifications.md)). Users get no feedback if the webview is hidden
+- [ ] **HTTP request timeouts** â€” SDK calls need configurable timeouts ([details](infrastructure/http-request-timeouts.md))
 
 ### Testing
 
-- [ ] **Test coverage** — Only one test file exists ([`extension.test.ts`](../src/test/extension.test.ts)). Add integration tests for: server lifecycle, SSE event routing, message send/receive, permission flow, session management
-- [ ] **Multi-theme visual check** — Verify the webview renders correctly in at least one light theme, one dark theme, and one high-contrast theme
-- [ ] **Multi-platform smoke test** — Test on macOS, Windows, and Linux. Particularly: CLI binary provisioning, path handling, `chmod`-based credential protection on Windows
+- [ ] **Test coverage** â€” Only one test file exists ([`extension.test.ts`](../src/test/extension.test.ts)). Add integration tests for: server lifecycle, SSE event routing, message send/receive, permission flow, session management
+- [ ] **Multi-theme visual check** â€” Verify the webview renders correctly in at least one light theme, one dark theme, and one high-contrast theme
+- [ ] **Multi-platform smoke test** â€” Test on macOS, Windows, and Linux. Particularly: CLI binary provisioning, path handling, `chmod`-based credential protection on Windows
 
 ### Packaging & Marketplace
 
-- [ ] **Bundle size audit** — With kilo-ui and its transitive dependencies (shiki, marked, katex, dompurify, etc.) now bundled, measure `dist/webview.js` size and verify the total `.vsix` package size is acceptable
-- [ ] **`.vscodeignore` review** — Ensure only necessary files are included in the package (no `docs/`, `src/`, test artifacts, or development scripts)
-- [ ] **Marketplace metadata** — Verify [`README.md`](../README.md), [`CHANGELOG.md`](../CHANGELOG.md), publisher name, extension icon, and [`package.json`](../package.json) fields (`displayName`, `description`, `categories`, `keywords`, `repository`) are production-ready
-- [ ] **`activationEvents` review** — Confirm the extension only activates when needed (not `*`), to avoid impacting VS Code startup time
-- [ ] **Minimum VS Code version** — Verify `engines.vscode` in [`package.json`](../package.json) matches the minimum API features actually used
+- [ ] **Bundle size audit** â€” With teklrn-ui and its transitive dependencies (shiki, marked, katex, dompurify, etc.) now bundled, measure `dist/webview.js` size and verify the total `.vsix` package size is acceptable
+- [ ] **`.vscodeignore` review** â€” Ensure only necessary files are included in the package (no `docs/`, `src/`, test artifacts, or development scripts)
+- [ ] **Marketplace metadata** â€” Verify [`README.md`](../README.md), [`CHANGELOG.md`](../CHANGELOG.md), publisher name, extension icon, and [`package.json`](../package.json) fields (`displayName`, `description`, `categories`, `keywords`, `repository`) are production-ready
+- [ ] **`activationEvents` review** â€” Confirm the extension only activates when needed (not `*`), to avoid impacting VS Code startup time
+- [ ] **Minimum VS Code version** â€” Verify `engines.vscode` in [`package.json`](../package.json) matches the minimum API features actually used
 
 ### Logging & Observability
 
-- [ ] **Dedicated output channel** — All logging currently goes to `console.log` mixed with other extensions ([details](infrastructure/dedicated-output-channel.md)). Create a dedicated "Kilo Code" output channel before production
-- [ ] **Remove or guard verbose logging** — Many `console.log` calls with emojis and debug detail exist in [`KiloProvider.ts`](../src/KiloProvider.ts). Gate behind a debug flag or move to the output channel at appropriate log levels
+- [ ] **Dedicated output channel** â€” All logging currently goes to `console.log` mixed with other extensions ([details](infrastructure/dedicated-output-channel.md)). Create a dedicated "Teklrn AI" output channel before production
+- [ ] **Remove or guard verbose logging** â€” Many `console.log` calls with emojis and debug detail exist in [`TeklrnProvider.ts`](../src/TeklrnProvider.ts). Gate behind a debug flag or move to the output channel at appropriate log levels
 
 ---
 
@@ -155,17 +155,17 @@ Before publishing this extension to the VS Code Marketplace or deploying to user
 
 - **Solid.js** (not React) powers the webview. JSX compiles via `esbuild-plugin-solid`. All webview components use Solid's reactive primitives (signals, createEffect, etc.).
 - **Two separate esbuild builds**: extension (Node/CJS) and webview (browser/IIFE), configured in [`esbuild.js`](../esbuild.js).
-- **No shared state** between extension and webview. All communication is via `vscode.Webview.postMessage()` with typed messages defined in [`messages.ts`](../webview-ui/src/types/messages.ts). Provider hierarchy: `ThemeProvider → DialogProvider → VSCodeProvider → ServerProvider → LanguageBridge → MarkedProvider → ProviderProvider → SessionProvider → DataBridge`.
+- **No shared state** between extension and webview. All communication is via `vscode.Webview.postMessage()` with typed messages defined in [`messages.ts`](../webview-ui/src/types/messages.ts). Provider hierarchy: `ThemeProvider â†’ DialogProvider â†’ VSCodeProvider â†’ ServerProvider â†’ LanguageBridge â†’ MarkedProvider â†’ ProviderProvider â†’ SessionProvider â†’ DataBridge`.
 - **CLI backend owns**: agent orchestration, MCP lifecycle, tool execution, search/grep/glob, session storage, permissions runtime, custom commands, skills, and fast edits.
 - **Extension owns**: VS Code API integrations (code actions, inline completions, terminal, SCM, settings sync), webview rendering, auth mediation, and any feature not supported by CLI.
 
-### kilo-ui Shared Library
+### teklrn-ui Shared Library
 
-- **kilo-ui shared library**: The webview now heavily uses `@kilocode/kilo-ui` for UI components. A `DataBridge` component in App.tsx adapts the session store to kilo-ui's `DataProvider` expected shape, enabling shared components like `<KiloMessage>` to work with the extension's data model.
+- **teklrn-ui shared library**: The webview now heavily uses `@kilocode/teklrn-ui` for UI components. A `DataBridge` component in App.tsx adapts the session store to teklrn-ui's `DataProvider` expected shape, enabling shared components like `<TeklrnMessage>` to work with the extension's data model.
 
 ### Key Differences from Old Extension
 
-- No `Task.ts` or `webviewMessageHandler.ts` — the CLI server replaces the old in-process agent loop.
-- Permissions flow through CLI's ask/reply model, not extension-side approval queues. Permissions are rendered through kilo-ui's DataProvider pattern, not a standalone PermissionDialog.
+- No `Task.ts` or `webviewMessageHandler.ts` â€” the CLI server replaces the old in-process agent loop.
+- Permissions flow through CLI's ask/reply model, not extension-side approval queues. Permissions are rendered through teklrn-ui's DataProvider pattern, not a standalone PermissionDialog.
 - Session history is CLI-managed, not stored in VS Code global state.
 - MCP servers are configured and managed by the CLI, not the extension.

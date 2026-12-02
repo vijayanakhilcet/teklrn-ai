@@ -1,18 +1,18 @@
----
+﻿---
 title: "Files"
-description: "Browse and edit your workspace files — including rendered Markdown, Mermaid, and data tables — mention them in chat, and open file links from the agent's responses in Kilo Desktop."
+description: "Browse and edit your workspace files â€” including rendered Markdown, Mermaid, and data tables â€” mention them in chat, and open file links from the agent's responses in Teklrn Desktop."
 ---
 
 # Files
 
-Browse and edit workspace files in a **Files** tab alongside your conversation. Open it with ⌘⇧E (macOS) / Ctrl+Shift+E (Windows/Linux).
+Browse and edit workspace files in a **Files** tab alongside your conversation. Open it with âŒ˜â‡§E (macOS) / Ctrl+Shift+E (Windows/Linux).
 
 ## Browse the workspace
 
 The file tree shows the files in your workspace. In a multi-folder workspace, choose a folder with **Workspace folder**. You can:
 
 - Search the tree to jump to a file by name.
-- Refresh to re-scan the folder — the tree also updates on its own when files change on disk.
+- Refresh to re-scan the folder â€” the tree also updates on its own when files change on disk.
 - See git status decorations for files when the selected workspace folder is a git worktree root.
 
 The tree includes hidden and gitignored files, but excludes the root `.git` directory and stops after 25,000 entries. It doesn't follow directory symlinks.
@@ -32,7 +32,7 @@ Select a file to open it in the editor with syntax highlighting.
   - Table view supports files up to 64 MiB (Parquet) or 1 MiB (CSV/TSV), with limits of 1 million rows, 1,024 columns, and 512 MiB of decoded data. For larger CSV/TSV files, use **Show text preview** or open them in an external editor. A CSV or TSV opened at a specific line starts in source view.
 - Text files over 1 MiB open as read-only previews of their first 1 MiB. Files that can't be shown, such as binaries or PDFs, explain why they can't be previewed.
 
-Save with `Cmd/Ctrl+S`. If the file changed on disk since you opened it, Kilo Desktop surfaces a conflict instead of overwriting, so you can reload the latest version, overwrite it with your changes, or cancel. Closing a file with unsaved changes prompts you first.
+Save with `Cmd/Ctrl+S`. If the file changed on disk since you opened it, Teklrn Desktop surfaces a conflict instead of overwriting, so you can reload the latest version, overwrite it with your changes, or cancel. Closing a file with unsaved changes prompts you first.
 
 ## Mention files in chat
 
@@ -42,10 +42,10 @@ Type `@` in the chat to search workspace files and insert a mention. The search 
 
 File references in agent replies can appear as clickable links, including locations such as `src/api.py:42`. Select one to open it in the appropriate tab; for example, notebooks open in Notebook and HTML files in Browser. Not every plain-text reference becomes a link.
 
-If a link isn't an exact path, Kilo Desktop searches for matching workspace paths. One match opens directly; several open a **Choose a file** picker. The search is bounded and excludes gitignored files, `.git`, and workspace `.kilo/worktrees`, so it may report that the search was incomplete. Links in rendered Markdown resolve relative to the Markdown file.
+If a link isn't an exact path, Teklrn Desktop searches for matching workspace paths. One match opens directly; several open a **Choose a file** picker. The search is bounded and excludes gitignored files, `.git`, and workspace `.kilo/worktrees`, so it may report that the search was incomplete. Links in rendered Markdown resolve relative to the Markdown file.
 
 The agent can also open a file for you directly, jumping to the relevant line.
 
 ## Open in another editor
 
-Prefer your usual editor? Open the current file in a supported external editor, such as VS Code, Cursor, Zed, or a JetBrains IDE. Its command must be available on Desktop's `PATH`. Kilo Desktop remembers your preferred editor for next time.
+Prefer your usual editor? Open the current file in a supported external editor, such as VS Code, Cursor, Zed, or a JetBrains IDE. Its command must be available on Desktop's `PATH`. Teklrn Desktop remembers your preferred editor for next time.

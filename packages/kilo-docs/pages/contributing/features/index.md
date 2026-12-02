@@ -1,6 +1,6 @@
----
+﻿---
 title: "Feature Proposals"
-description: "Design proposals and roadmaps for Kilo Code features"
+description: "Design proposals and roadmaps for Teklrn AI features"
 ---
 
 # Feature Proposals

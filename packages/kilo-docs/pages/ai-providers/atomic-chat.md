@@ -1,12 +1,12 @@
----
-title: "Using Atomic Chat with Kilo Code | Local LLMs"
-description: "Run local models in Kilo Code via Atomic Chat's OpenAI-compatible API. Setup for VS Code and the CLI."
+﻿---
+title: "Using Atomic Chat with Teklrn AI | Local LLMs"
+description: "Run local models in Teklrn AI via Atomic Chat's OpenAI-compatible API. Setup for VS Code and the CLI."
 sidebar_label: Atomic Chat
 ---
 
-# Using Atomic Chat With Kilo Code
+# Using Atomic Chat With Teklrn AI
 
-[Kilo Code](https://kilocode.ai/) supports [Atomic Chat](https://atomic.chat/) as a local provider. Atomic Chat runs models on your machine and exposes an OpenAI-compatible API (default `http://127.0.0.1:1337/v1`).
+[Teklrn AI](https://kilocode.ai/) supports [Atomic Chat](https://atomic.chat/) as a local provider. Atomic Chat runs models on your machine and exposes an OpenAI-compatible API (default `http://127.0.0.1:1337/v1`).
 
 **Website:** [https://atomic.chat/](https://atomic.chat/)  
 **Repository:** [https://github.com/AtomicBot-ai/Atomic-Chat](https://github.com/AtomicBot-ai/Atomic-Chat)
@@ -22,9 +22,9 @@ sidebar_label: Atomic Chat
 curl http://127.0.0.1:1337/v1/models
 ```
 
-## Configuration in Kilo Code
+## Configuration in Teklrn AI
 
-Kilo Code ships the `@kilocode/plugin-atomic-chat` plugin by default. It **does not** call localhost unless you opt in (see below). When enabled, it discovers models from `GET /v1/models` and can warn if the selected model is not loaded.
+Teklrn AI ships the `@kilocode/plugin-atomic-chat` plugin by default. It **does not** call localhost unless you opt in (see below). When enabled, it discovers models from `GET /v1/models` and can warn if the selected model is not loaded.
 
 **Localhost HTTP runs only when one of these is true:**
 
@@ -37,12 +37,12 @@ Otherwise no requests are made to Atomic Chat (suitable for restricted environme
 {% tabs %}
 {% tab label="VSCode" %}
 
-Open **Settings** (gear icon) → **Providers** → **Atomic Chat**. No API key is required for the default local server. Adjust the base URL if Atomic Chat uses a non-default host or port.
+Open **Settings** (gear icon) â†’ **Providers** â†’ **Atomic Chat**. No API key is required for the default local server. Adjust the base URL if Atomic Chat uses a non-default host or port.
 
 {% /tab %}
 {% tab label="CLI" %}
 
-**Config file** (`~/.config/kilo/kilo.jsonc` or `./kilo.jsonc`):
+**Config file** (`~/.config/teklrn/kilo.jsonc` or `./kilo.jsonc`):
 
 ```jsonc
 {

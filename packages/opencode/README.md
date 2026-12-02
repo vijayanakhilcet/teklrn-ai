@@ -1,14 +1,14 @@
-# Kilo Code CLI
+﻿# Teklrn AI CLI
 
 The AI coding agent built for the terminal. Generate code from natural language, automate tasks, and run terminal commands -- powered by 500+ AI models.
 
-![Kilo CLI showing code edits in a terminal](https://raw.githubusercontent.com/Kilo-Org/kilocode/main/packages/kilo-docs/public/img/npm-package-readme/kilo-cli.png)
+![Teklrn CLI showing code edits in a terminal](https://raw.githubusercontent.com/Teklrn-Org/kilocode/main/packages/teklrn-docs/public/img/npm-package-readme/teklrn-cli.png)
 
-Kilo is the all-in-one agentic engineering platform. Build, ship, and iterate faster with the most popular open source coding agent.
+Teklrn is the all-in-one agentic engineering platform. Build, ship, and iterate faster with the most popular open source coding agent.
 
-[Website](https://kilo.ai) · [Install](https://kilo.ai/install) · [IDE](https://kilo.ai/landing/vs-code) · [CLI](https://kilo.ai/cli) · [Docs](https://kilo.ai/docs) · [Models](https://kilo.ai/leaderboard) · [Gateway](https://kilo.ai/gateway) · [Pricing](https://kilo.ai/pricing) · [Kilo Pass](https://kilo.ai/pricing/kilo-pass)
+[Website](https://teklrn.ai) Â· [Install](https://teklrn.ai/install) Â· [IDE](https://teklrn.ai/landing/vs-code) Â· [CLI](https://teklrn.ai/cli) Â· [Docs](https://teklrn.ai/docs) Â· [Models](https://teklrn.ai/leaderboard) Â· [Gateway](https://teklrn.ai/gateway) Â· [Pricing](https://teklrn.ai/pricing) Â· [Teklrn Pass](https://teklrn.ai/pricing/teklrn-pass)
 
-[500+ models](https://kilo.ai/leaderboard). One open source agent in [VS Code](https://kilo.ai/vscode-marketplace), [JetBrains](https://plugins.jetbrains.com/plugin/27133-kilo-code), [CLI](https://www.npmjs.com/package/@kilocode/cli), [Slack](https://kilo.ai/slack), and [Cloud](https://kilo.ai/cloud).
+[500+ models](https://teklrn.ai/leaderboard). One open source agent in [VS Code](https://teklrn.ai/vscode-marketplace), [JetBrains](https://plugins.jetbrains.com/plugin/27133-kilo-code), [CLI](https://www.npmjs.com/package/@kilocode/cli), [Slack](https://teklrn.ai/slack), and [Cloud](https://teklrn.ai/cloud).
 
 ## Install
 
@@ -19,15 +19,15 @@ npm install -g @kilocode/cli
 Or run directly with npx:
 
 ```bash
-npx --package @kilocode/cli kilo
+npx --package @kilocode/cli teklrn
 ```
 
 ## Getting Started
 
-Run `kilo` in any project directory to launch the interactive TUI:
+Run `teklrn` in any project directory to launch the interactive TUI:
 
 ```bash
-kilo
+teklrn
 ```
 
 Run a one-off task:
@@ -44,46 +44,46 @@ kilo run "add input validation to the signup form"
 - **MCP servers** -- extend agent capabilities with the Model Context Protocol
 - **Multiple modes** -- Plan with Architect, code with Coder, debug with Debugger, or create your own
 - **Sessions** -- resume previous conversations and export transcripts
-- **API keys optional** -- bring your own keys or use Kilo credits
+- **API keys optional** -- bring your own keys or use Teklrn credits
 
 ## Commands
 
 | Command               | Description                |
 | --------------------- | -------------------------- |
-| `kilo`                | Launch interactive TUI     |
+| `teklrn`                | Launch interactive TUI     |
 | `kilo run "<task>"`   | Run a one-off task         |
-| `kilo auth`           | Manage authentication      |
-| `kilo models`         | List available models      |
-| `kilo mcp`            | Manage MCP servers         |
-| `kilo session list`   | List sessions              |
-| `kilo session delete` | Delete a session           |
-| `kilo export`         | Export session transcripts |
+| `teklrn auth`           | Manage authentication      |
+| `teklrn models`         | List available models      |
+| `teklrn mcp`            | Manage MCP servers         |
+| `teklrn session list`   | List sessions              |
+| `teklrn session delete` | Delete a session           |
+| `teklrn export`         | Export session transcripts |
 
-Run `kilo --help` for the full list.
+Run `teklrn --help` for the full list.
 
 ## Alternative Installation
 
 ### Homebrew (macOS/Linux)
 
 ```bash
-brew install Kilo-Org/tap/kilo
+brew install Teklrn-Org/tap/teklrn
 ```
 
 ### GitHub Releases
 
-Download pre-built binaries from the [Releases page](https://github.com/Kilo-Org/kilocode/releases).
+Download pre-built binaries from the [Releases page](https://github.com/Teklrn-Org/kilocode/releases).
 
 ## Documentation
 
-- [Docs](https://kilo.ai/docs)
-- [Getting Started](https://kilo.ai/docs/getting-started)
+- [Docs](https://teklrn.ai/docs)
+- [Getting Started](https://teklrn.ai/docs/getting-started)
 
 ## Links
 
-- [GitHub](https://github.com/Kilo-Org/kilocode)
-- [Discord](https://kilo.ai/discord)
-- [VS Code Extension](https://kilo.ai/vscode-marketplace)
-- [Website](https://kilo.ai)
+- [GitHub](https://github.com/Teklrn-Org/kilocode)
+- [Discord](https://teklrn.ai/discord)
+- [VS Code Extension](https://teklrn.ai/vscode-marketplace)
+- [Website](https://teklrn.ai)
 
 ## License
 

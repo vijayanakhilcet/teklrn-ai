@@ -1,21 +1,21 @@
----
+﻿---
 title: "SSO"
 description: "Configure Single Sign-On for your organization"
 ---
 
 # SSO
 
-Kilo Enterprise lets your organization securely manage access using **Single Sign-On (SSO)**. With SSO enabled, team members can sign in to Kilo using your company's existing identity provider, such as Okta, Github, Google Workspace, etc.
+Teklrn Enterprise lets your organization securely manage access using **Single Sign-On (SSO)**. With SSO enabled, team members can sign in to Teklrn using your company's existing identity provider, such as Okta, Github, Google Workspace, etc.
 
 {% callout type="warning" %}
-**IDP-initiated logins are not currently supported.** Users must navigate to the [Kilo Web App](https://app.kilo.ai) to log in. Logging in directly from your identity provider's dashboard is not supported at this time.
+**IDP-initiated logins are not currently supported.** Users must navigate to the [Teklrn Web App](https://app.kilo.ai) to log in. Logging in directly from your identity provider's dashboard is not supported at this time.
 {% /callout %}
 
 ## Prerequisites
 
-You’ll need:
+Youâ€™ll need:
 
-- Admin or Owner permissions for your Kilo organization.
+- Admin or Owner permissions for your Teklrn organization.
 - Access to your **Identity Provider (IdP)** (e.g. Okta, Google Workspace, Azure AD).
 
 ## Initiating SSO Configuration
@@ -31,12 +31,12 @@ Fill in your contact information and someone from our team will reach out soon t
 
 ## Implementing SSO Configuration
 
-Once the Kilo team has enabled SSO for your organization, your named admin will get an email from WorkOS to configure SSO.
+Once the Teklrn team has enabled SSO for your organization, your named admin will get an email from WorkOS to configure SSO.
 
 {% callout type="warning" %}
 **Save domain policy for last.**
 
-If you configure domain policy before setting up SSO, you may lock users out of Kilo.
+If you configure domain policy before setting up SSO, you may lock users out of Teklrn.
 {% /callout %}
 
 Your admin will need to use the WorkOS link to:
@@ -64,14 +64,14 @@ After enabling SSO:
 
 ## Directory Sync (SCIM)
 
-Alongside SSO, Kilo Enterprise supports directory sync (SCIM) through WorkOS. When Directory Sync is enabled for your organization, Kilo applies WorkOS Directory Sync events so your identity provider drives provisioning instead of you inviting each person by hand. A directory group maps to a sub-organization, and a person's group memberships add or remove their access to match.
+Alongside SSO, Teklrn Enterprise supports directory sync (SCIM) through WorkOS. When Directory Sync is enabled for your organization, Teklrn applies WorkOS Directory Sync events so your identity provider drives provisioning instead of you inviting each person by hand. A directory group maps to a sub-organization, and a person's group memberships add or remove their access to match.
 
-Creating, updating, reactivating, or deactivating a user in your IdP, and changing group membership, are applied automatically. As with SSO, the Kilo team configures Directory Sync in WorkOS for your organization. See [Sub-organizations](/docs/collaborate/enterprise/sub-organizations) for how provisioned sub-organizations are managed.
+Creating, updating, reactivating, or deactivating a user in your IdP, and changing group membership, are applied automatically. As with SSO, the Teklrn team configures Directory Sync in WorkOS for your organization. See [Sub-organizations](/docs/collaborate/enterprise/sub-organizations) for how provisioned sub-organizations are managed.
 
-Before Kilo provisions or binds an account for a directory user, Kilo accepts the user's email domain when it matches your organization's SSO policy domain or is a domain your WorkOS organization reports as verified. Kilo requires DNS verification: a domain verified manually in the WorkOS dashboard is not accepted, because a manual tick does not prove your organization controls the domain, and binding can take over an account someone already holds. A directory user whose address uses any other domain is refused — Kilo neither creates an account nor takes over a pre-existing one. Because only one domain can be the SSO policy domain, the verified-domain check lets a single directory provision people across every mail domain your organization routes through it.
+Before Teklrn provisions or binds an account for a directory user, Teklrn accepts the user's email domain when it matches your organization's SSO policy domain or is a domain your WorkOS organization reports as verified. Teklrn requires DNS verification: a domain verified manually in the WorkOS dashboard is not accepted, because a manual tick does not prove your organization controls the domain, and binding can take over an account someone already holds. A directory user whose address uses any other domain is refused â€” Teklrn neither creates an account nor takes over a pre-existing one. Because only one domain can be the SSO policy domain, the verified-domain check lets a single directory provision people across every mail domain your organization routes through it.
 
 ## Signing in with SSO
 
-When you open an SSO sign-in link, Kilo checks whether your browser is already signed in to Kilo with a different address than the one the link requests. If the addresses differ, sign-in stops and Kilo shows a **Wrong account signed in** page instead of continuing. The page names the address the app requested and the address currently signed in, with a single button that signs out of the current browser session and returns you to SSO sign-in for the expected address. The switch keeps the original callback path and device code, so sign-in completes for the right account once you sign in with it. A matching address continues to the callback path unchanged.
+When you open an SSO sign-in link, Teklrn checks whether your browser is already signed in to Teklrn with a different address than the one the link requests. If the addresses differ, sign-in stops and Teklrn shows a **Wrong account signed in** page instead of continuing. The page names the address the app requested and the address currently signed in, with a single button that signs out of the current browser session and returns you to SSO sign-in for the expected address. The switch keeps the original callback path and device code, so sign-in completes for the right account once you sign in with it. A matching address continues to the callback path unchanged.
 
-Kilo trims spaces and ignores case when comparing addresses. A request without an `email` keeps the previous behavior, and an explicit `email` in the sign-in URL takes precedence over a remembered returning-user address when the form is prefilled.
+Teklrn trims spaces and ignores case when comparing addresses. A request without an `email` keeps the previous behavior, and an explicit `email` in the sign-in URL takes precedence over a remembered returning-user address when the form is prefilled.

@@ -1,10 +1,10 @@
----
+﻿---
 sidebar_label: Alibaba Cloud
 ---
 
-# Using Alibaba Cloud With Kilo Code
+# Using Alibaba Cloud With Teklrn AI
 
-Kilo Code supports Alibaba Cloud Model Studio (DashScope) through the native Alibaba AI SDK provider. Use it to run Qwen and other DashScope-hosted models directly from Kilo.
+Teklrn AI supports Alibaba Cloud Model Studio (DashScope) through the native Alibaba AI SDK provider. Use it to run Qwen and other DashScope-hosted models directly from Teklrn.
 
 **Website:** [https://www.alibabacloud.com/product/modelstudio](https://www.alibabacloud.com/product/modelstudio)
 
@@ -15,14 +15,14 @@ Kilo Code supports Alibaba Cloud Model Studio (DashScope) through the native Ali
 3. Create a key and copy it immediately.
 4. Store the key securely; do not commit it to your repository.
 
-## Configuration in Kilo Code
+## Configuration in Teklrn AI
 
 {% tabs %}
 {% tab label="VSCode" %}
 
 Open **Settings** (gear icon) and go to the **Providers** tab to add Alibaba Cloud. Enter your DashScope API key and choose a supported model from the model picker.
 
-The extension stores this in your `kilo.json` config file. You can also edit the config file directly — see the **CLI** tab for the file format.
+The extension stores this in your `kilo.json` config file. You can also edit the config file directly â€” see the **CLI** tab for the file format.
 
 {% /tab %}
 {% tab label="CLI" %}
@@ -35,7 +35,7 @@ Set the DashScope API key as an environment variable or configure it in your `ki
 export DASHSCOPE_API_KEY="your-api-key"
 ```
 
-**Config file** (`~/.config/kilo/kilo.json` or `./kilo.json`):
+**Config file** (`~/.config/teklrn/kilo.json` or `./kilo.json`):
 
 ```jsonc
 {
@@ -62,13 +62,13 @@ Some regions and model catalogs may expose Alibaba models under `alibaba-cn` ins
 
 ## Tips and Notes
 
-- **Native provider:** Kilo uses the native Alibaba AI SDK provider, not a generic compatibility shim, when you select the built-in Alibaba provider.
-- **Cache controls:** Kilo forwards provider cache controls for compatible Alibaba/DashScope models, which can reduce repeated context cost where the model supports caching.
+- **Native provider:** Teklrn uses the native Alibaba AI SDK provider, not a generic compatibility shim, when you select the built-in Alibaba provider.
+- **Cache controls:** Teklrn forwards provider cache controls for compatible Alibaba/DashScope models, which can reduce repeated context cost where the model supports caching.
 - **Regional catalogs:** Model availability varies by account, region, and gateway. Check the DashScope console for the exact model IDs available to your account.
 - **Pricing and limits:** Refer to Alibaba Cloud Model Studio pricing and rate-limit documentation for current usage details.
 
 ## Troubleshooting
 
-- **Authentication errors:** Verify `DASHSCOPE_API_KEY` is set in the same shell that launches Kilo, or stored in your Kilo provider config.
-- **Model not found:** Confirm the model ID is available in your DashScope account and try the model picker to see Kilo's current catalog.
+- **Authentication errors:** Verify `DASHSCOPE_API_KEY` is set in the same shell that launches Teklrn, or stored in your Teklrn provider config.
+- **Model not found:** Confirm the model ID is available in your DashScope account and try the model picker to see Teklrn's current catalog.
 - **Region mismatch:** If your account uses the China-region catalog, try the `alibaba-cn/<model-id>` provider prefix.

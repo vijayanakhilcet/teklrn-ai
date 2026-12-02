@@ -1,22 +1,22 @@
----
+﻿---
 title: "Plugins"
-description: "Extend the Kilo CLI with custom hooks, tools, auth providers, and more"
+description: "Extend the Teklrn CLI with custom hooks, tools, auth providers, and more"
 platform: new
 ---
 
 # Plugins
 
-Plugins extend Kilo by hooking into events, adding custom tools, registering auth or model providers, and customizing runtime behavior. They are TypeScript or JavaScript modules loaded at startup, and work in both the Kilo CLI and the VS Code extension.
+Plugins extend Teklrn by hooking into events, adding custom tools, registering auth or model providers, and customizing runtime behavior. They are TypeScript or JavaScript modules loaded at startup, and work in both the Teklrn CLI and the VS Code extension.
 
 ## What plugins can do
 
 - **Add custom tools** the model can call (like `read`, `write`, `bash`).
 - **Intercept tool calls** to mutate arguments, rewrite output, or block dangerous operations.
-- **Subscribe to events** — sessions, messages, permissions, LSP diagnostics, file changes, etc.
-- **Register auth providers** — OAuth or API-key flows for model providers.
-- **Register model providers** — dynamic model catalogs.
+- **Subscribe to events** â€” sessions, messages, permissions, LSP diagnostics, file changes, etc.
+- **Register auth providers** â€” OAuth or API-key flows for model providers.
+- **Register model providers** â€” dynamic model catalogs.
 - **Mutate chat parameters or headers** sent to the LLM.
-- **Customize compaction** — inject or replace the prompt used when a session is compacted.
+- **Customize compaction** â€” inject or replace the prompt used when a session is compacted.
 - **Inject shell environment variables** for commands executed by the agent or user.
 
 ---
@@ -60,57 +60,57 @@ Each entry can be:
 | `["package-name", { options }]` | npm package with options passed to the plugin function |
 | `"./path/plugin.ts"` / `"file:///..."` | Local file (relative to the config file or absolute `file:` URL) |
 
-Config files live in the same locations as the rest of your CLI configuration — see the [CLI configuration reference](/docs/code-with-ai/platforms/cli#configuration).
+Config files live in the same locations as the rest of your CLI configuration â€” see the [CLI configuration reference](/docs/code-with-ai/platforms/cli#configuration).
 
 ### From a plugin directory
 
 Drop TypeScript or JavaScript files into a `plugin/` or `plugins/` folder inside any config directory:
 
-- Global: `~/.config/kilo/plugin/`
+- Global: `~/.config/teklrn/plugin/`
 - Project: `.kilo/plugin/` or legacy `.kilocode/plugin/`
 
-Every `.ts` or `.js` file in those directories is auto-registered at startup — no need to list them in the config file.
+Every `.ts` or `.js` file in those directories is auto-registered at startup â€” no need to list them in the config file.
 
 ```text
 my-project/
-├── kilo.json
-└── .kilo/
-    └── plugin/
-        ├── env-guard.ts
-        └── notifications.ts
+â”œâ”€â”€ kilo.json
+â””â”€â”€ .kilo/
+    â””â”€â”€ plugin/
+        â”œâ”€â”€ env-guard.ts
+        â””â”€â”€ notifications.ts
 ```
 
-### From the `kilo plugin` command
+### From the `teklrn plugin` command
 
 Install an npm plugin and patch your config in one step:
 
 ```bash
 # Install into the current project's config
-kilo plugin my-plugin
+teklrn plugin my-plugin
 
 # Install into your global config
-kilo plugin my-plugin --global
+teklrn plugin my-plugin --global
 
 # Replace an existing entry
-kilo plugin my-plugin --force
+teklrn plugin my-plugin --force
 ```
 
-The command resolves the package, reads its `package.json` for plugin entrypoints, and writes the entry into the appropriate config file (`.kilo/opencode.jsonc` / `.kilo/tui.jsonc` for local installs, or `~/.config/kilo/opencode.jsonc` / `~/.config/kilo/tui.jsonc` for `--global`) while preserving JSONC comments.
+The command resolves the package, reads its `package.json` for plugin entrypoints, and writes the entry into the appropriate config file (`.kilo/opencode.jsonc` / `.kilo/tui.jsonc` for local installs, or `~/.config/teklrn/opencode.jsonc` / `~/.config/teklrn/tui.jsonc` for `--global`) while preserving JSONC comments.
 
 ### How plugins are installed
 
 - **npm plugins** are installed automatically at startup using Bun. Packages and their dependencies are cached under `packages/` in the current CLI XDG cache directory (`~/.cache/opencode/packages/` by default, or `$XDG_CACHE_HOME/opencode/packages/` when `XDG_CACHE_HOME` is set).
 - **Pinned npm versions** like `my-plugin@1.2.3` install that exact version and do not check for newer registry versions. Bare package names resolve to `latest` and can refresh when the cached copy becomes stale.
-- **Install scripts are disabled** for npm plugins. Kilo installs packages with lifecycle scripts such as `install` and `postinstall` blocked.
-- **Local plugins** are loaded directly from the plugin directory. If your plugin imports external packages, add a `package.json` to your config directory (see [Dependencies](#dependencies)) — Kilo runs `bun install` on startup so imports resolve.
+- **Install scripts are disabled** for npm plugins. Teklrn installs packages with lifecycle scripts such as `install` and `postinstall` blocked.
+- **Local plugins** are loaded directly from the plugin directory. If your plugin imports external packages, add a `package.json` to your config directory (see [Dependencies](#dependencies)) â€” Teklrn runs `bun install` on startup so imports resolve.
 
 ### Load order
 
 Plugins from all sources run on every session. They load in this order:
 
-1. Internal built-ins (Kilo Gateway auth, Codex auth, Copilot auth, Cloudflare, etc.)
-2. Global config plugin array (`~/.config/kilo/kilo.json`)
-3. Global plugin directory (`~/.config/kilo/plugin/`)
+1. Internal built-ins (Teklrn Gateway auth, Codex auth, Copilot auth, Cloudflare, etc.)
+2. Global config plugin array (`~/.config/teklrn/kilo.json`)
+3. Global plugin directory (`~/.config/teklrn/plugin/`)
 4. Project config plugin array (`kilo.json` / `opencode.json`)
 5. Project plugin directory (`.kilo/plugin/` and friends)
 
@@ -118,7 +118,7 @@ Duplicates (same package, same version) are deduplicated. Hooks from multiple pl
 
 ### Disabling external plugins
 
-Set the `KILO_PURE=1` environment variable to skip all external plugins — only built-in plugins will load. Useful for reproducible CI runs or debugging.
+Set the `KILO_PURE=1` environment variable to skip all external plugins â€” only built-in plugins will load. Useful for reproducible CI runs or debugging.
 
 ---
 
@@ -152,16 +152,16 @@ The plugin function receives a context object:
 | `project` | Current project metadata. |
 | `directory` | Current working directory for this session. |
 | `worktree` | Git worktree root for this session. |
-| `client` | A Kilo SDK client (`@kilocode/sdk`) for calling the local server. |
+| `client` | A Teklrn SDK client (`@kilocode/sdk`) for calling the local server. |
 | `$` | [Bun's shell API](https://bun.com/docs/runtime/shell). |
-| `serverUrl` | URL of the local Kilo server. |
+| `serverUrl` | URL of the local Teklrn server. |
 | `experimental_workspace` | Register workspace adaptors (used by Agent Manager). |
 
 The function returns a `Hooks` object. Any second argument is the options object passed via config (e.g. the `{ apiKey: "..." }` from `["my-plugin", { apiKey: "..." }]`).
 
 ### Register workspace adaptors
 
-Workspace adaptors let plugins add custom workspace targets to Kilo's workspace creation flow. This API is experimental and may change.
+Workspace adaptors let plugins add custom workspace targets to Teklrn's workspace creation flow. This API is experimental and may change.
 
 ```ts
 import type { Plugin } from "@kilocode/plugin"
@@ -172,7 +172,7 @@ const WorkspacePlugin: Plugin = async ({ experimental_workspace }) => {
     name: "Folder",
     description: "Create a blank folder",
     configure(config) {
-      return { ...config, directory: `/tmp/kilo-${Date.now()}` }
+      return { ...config, directory: `/tmp/teklrn-${Date.now()}` }
     },
     async create(config) {
       await mkdir(config.directory!, { recursive: true })
@@ -214,7 +214,7 @@ An npm plugin can also expose a TUI entry point (`tui`) for [TUI plugins](#tui-p
 
 ### Package manifest for npm plugins
 
-Published npm plugins should declare separate package entrypoints for each runtime they support. Kilo detects install targets from `package.json`:
+Published npm plugins should declare separate package entrypoints for each runtime they support. Teklrn detects install targets from `package.json`:
 
 - `exports["./server"]` marks the package as a server plugin.
 - `exports["./tui"]` marks the package as a TUI plugin.
@@ -223,7 +223,7 @@ Published npm plugins should declare separate package entrypoints for each runti
 
 ```json
 {
-  "name": "@acme/kilo-plugin",
+  "name": "@acme/teklrn-plugin",
   "type": "module",
   "main": "./dist/server.js",
   "exports": {
@@ -248,7 +248,7 @@ Theme-only packages can omit code entrypoints and provide package-relative theme
 
 ```json
 {
-  "name": "@acme/kilo-themes",
+  "name": "@acme/teklrn-themes",
   "oc-themes": ["themes/acme-dark.json", "themes/acme-light.json"]
 }
 ```
@@ -268,7 +268,7 @@ import type { Plugin } from "@kilocode/plugin"
 import { tool } from "@kilocode/plugin/tool"
 ```
 
-Kilo automatically creates a `package.json` in config directories that contain a `plugin/` folder and installs `@kilocode/plugin` so types resolve out of the box.
+Teklrn automatically creates a `package.json` in config directories that contain a `plugin/` folder and installs `@kilocode/plugin` so types resolve out of the box.
 
 ### Engine compatibility
 
@@ -296,7 +296,7 @@ Local plugins and custom tools can use external npm packages. Add a `package.jso
 }
 ```
 
-Kilo runs `bun install` at startup so your plugins can import the packages:
+Teklrn runs `bun install` at startup so your plugins can import the packages:
 
 ```ts
 // .kilo/plugin/escape-bash.ts
@@ -316,7 +316,7 @@ export default { id: "escape-bash", server: EscapeBash }
 
 ## Publish your plugin to the Marketplace
 
-The [Kilo Marketplace](https://github.com/Kilo-Org/kilo-marketplace) lists plugins from two sources:
+The [Teklrn Marketplace](https://github.com/Teklrn-Org/teklrn-marketplace) lists plugins from two sources:
 
 - **Registry plugins** are published to npm. Set the catalog `content` to the package name, for example `my-plugin` or `my-plugin@^1.2.0`.
 - **Git-hosted plugins** live in a public git repository. Set the catalog `content` to a git spec.
@@ -333,7 +333,7 @@ git:<repo>[@ref][#subpath]
 
 The catalog `id` must equal the plugin identity. For a registry plugin, use the npm package name. For a git plugin, use the normalized git identity: `git/` plus the repo without its scheme and without a trailing `.git`, plus the subpath when present. For example, `git:github.com/owner/repo@v1` has the id `git/github.com/owner/repo`.
 
-Git plugins must be self-contained. Kilo clones the repository at the given ref and loads the plugin directly. It does not install npm dependencies for git plugins, so vendor any runtime dependencies into the repository.
+Git plugins must be self-contained. Teklrn clones the repository at the given ref and loads the plugin directly. It does not install npm dependencies for git plugins, so vendor any runtime dependencies into the repository.
 
 The repository or package must contain a `package.json` that declares at least one supported target:
 
@@ -347,11 +347,11 @@ For a plugin that supports both targets, use separate `./server` and `./tui` ent
 ### Submit your plugin
 
 1. Choose the source. Publish and test a registry plugin, or host a self-contained plugin in a public git repository.
-2. Add a `PLUGIN.yaml` entry under `plugins/<id>/PLUGIN.yaml` in the [Kilo Marketplace repository](https://github.com/Kilo-Org/kilo-marketplace). The directory path must equal `id`.
+2. Add a `PLUGIN.yaml` entry under `plugins/<id>/PLUGIN.yaml` in the [Teklrn Marketplace repository](https://github.com/Teklrn-Org/teklrn-marketplace). The directory path must equal `id`.
 3. Regenerate `plugins/marketplace.yaml` with the generator in the marketplace repository. Do not edit it manually.
 4. Submit a pull request with the manifest and the regenerated catalog. Describe what the plugin does, its source, and which targets you tested.
 
-See the [plugin README](https://github.com/Kilo-Org/kilo-marketplace/blob/main/plugins/README.md) for the `PLUGIN.yaml` fields and the generator commands, and the [contribution guidelines](https://github.com/Kilo-Org/kilo-marketplace/blob/main/CONTRIBUTING.md) for the review process.
+See the [plugin README](https://github.com/Teklrn-Org/teklrn-marketplace/blob/main/plugins/README.md) for the `PLUGIN.yaml` fields and the generator commands, and the [contribution guidelines](https://github.com/Teklrn-Org/teklrn-marketplace/blob/main/CONTRIBUTING.md) for the review process.
 
 ---
 
@@ -363,14 +363,14 @@ Every hook is optional. Return only the ones you care about.
 
 | Hook | Description |
 |---|---|
-| `config` | Receives the fully-resolved config at startup. Mutate it in place to add or change agents, commands, providers, and other config — this is how a plugin contributes its own slash commands. A command named `goal` is reserved for [session goals](/docs/code-with-ai/agents/goals): Kilo ignores it under that name, warns, and exposes it as `/goal:command` instead. |
+| `config` | Receives the fully-resolved config at startup. Mutate it in place to add or change agents, commands, providers, and other config â€” this is how a plugin contributes its own slash commands. A command named `goal` is reserved for [session goals](/docs/code-with-ai/agents/goals): Teklrn ignores it under that name, warns, and exposes it as `/goal:command` instead. |
 | `event` | Called for **every** event on the internal bus (see [Events](#events)). |
 
 ### Tools
 
 | Hook | Description |
 |---|---|
-| `tool` | Map of tool name → [tool definition](#custom-tools). Added tools are callable by the model. |
+| `tool` | Map of tool name â†’ [tool definition](#custom-tools). Added tools are callable by the model. |
 | `tool.execute.before` | Fires before a tool runs; you can mutate `output.args`. |
 | `tool.execute.after` | Fires after a tool returns; you can rewrite `output.title`, `output.output`, `output.metadata`. |
 | `tool.definition` | Mutate a tool's `description` and `parameters` before they are sent to the model. |
@@ -384,7 +384,7 @@ Every hook is optional. Return only the ones you care about.
 | `chat.headers` | Add or replace HTTP headers on the LLM API call. |
 | `permission.ask` | Auto-allow or auto-deny permission prompts. |
 | `command.execute.before` | Intercept slash command execution; mutate the resulting `parts`. |
-| `shell.env` | Inject environment variables into every shell command Kilo runs. |
+| `shell.env` | Inject environment variables into every shell command Teklrn runs. |
 
 ### Providers & auth
 
@@ -413,7 +413,7 @@ const ProviderPlugin: Plugin = async () => ({
 export default { id: "my-provider", server: ProviderPlugin }
 ```
 
-Kilo fills provider/model IDs from the returned catalog and uses the returned models in the picker and provider router.
+Teklrn fills provider/model IDs from the returned catalog and uses the returned models in the picker and provider router.
 
 ### Experimental
 
@@ -429,7 +429,7 @@ These hooks live behind the `experimental.` prefix and may change between releas
 
 ### Events
 
-The `event` hook fires for every event on Kilo's internal bus. Common event types include:
+The `event` hook fires for every event on Teklrn's internal bus. Common event types include:
 
 - **Session**: `session.created`, `session.updated`, `session.idle`, `session.error`, `session.deleted`, `session.compacted`, `session.diff`, `session.status`
 - **Message**: `message.updated`, `message.removed`, `message.part.updated`, `message.part.removed`
@@ -485,8 +485,8 @@ export default { id: "database", server: DatabasePlugin }
 
 `args` uses a [Zod](https://zod.dev) schema via `tool.schema`. The tool's `execute` function receives:
 
-- `args` — validated against your schema
-- `context` — `{ sessionID, messageID, agent, directory, worktree, abort, metadata, ask }`
+- `args` â€” validated against your schema
+- `context` â€” `{ sessionID, messageID, agent, directory, worktree, abort, metadata, ask }`
 
 ### Name precedence
 
@@ -494,7 +494,7 @@ If a custom tool uses the same name as a built-in tool, **the custom tool wins**
 
 ### Alternative: standalone tool files
 
-For tools that don't need the full plugin context, drop them in a `tool/` or `tools/` folder inside any config directory — for example `.kilo/tool/database.ts` or `~/.config/kilo/tool/database.ts`. The filename becomes the tool name, and each file exports a `tool()` definition directly. The layout is identical to the [OpenCode custom tools guide](https://opencode.ai/docs/custom-tools); use `.kilo/`, or legacy `.kilocode/`, instead of `.opencode/`.
+For tools that don't need the full plugin context, drop them in a `tool/` or `tools/` folder inside any config directory â€” for example `.kilo/tool/database.ts` or `~/.config/teklrn/tool/database.ts`. The filename becomes the tool name, and each file exports a `tool()` definition directly. The layout is identical to the [OpenCode custom tools guide](https://opencode.ai/docs/custom-tools); use `.kilo/`, or legacy `.kilocode/`, instead of `.opencode/`.
 
 ---
 
@@ -541,7 +541,7 @@ export default { id: "inject-env", server: InjectEnv }
 
 ### Structured logging
 
-Prefer `client.app.log()` over `console.log` so entries land in Kilo's log pipeline:
+Prefer `client.app.log()` over `console.log` so entries land in Teklrn's log pipeline:
 
 ```ts
 import type { Plugin } from "@kilocode/plugin"
@@ -580,11 +580,11 @@ const Compaction: Plugin = async () => ({
 export default { id: "compaction", server: Compaction }
 ```
 
-Set `output.prompt` to replace the default compaction prompt entirely — when present, `output.context` is ignored.
+Set `output.prompt` to replace the default compaction prompt entirely â€” when present, `output.context` is ignored.
 
 ### Stop auto-continuing after compaction
 
-By default, Kilo sends a synthetic "continue" turn after compaction so the agent resumes the interrupted task. Use `experimental.compaction.autocontinue` to disable that turn for specific sessions or providers:
+By default, Teklrn sends a synthetic "continue" turn after compaction so the agent resumes the interrupted task. Use `experimental.compaction.autocontinue` to disable that turn for specific sessions or providers:
 
 ```ts
 const CompactionStop: Plugin = async () => ({
@@ -600,9 +600,9 @@ The hook receives the `sessionID`, `agent`, `model`, `provider`, compacted `mess
 
 ## TUI plugins
 
-Plugins can also target the Kilo TUI itself — registering slash commands, routes, slots, dialogs, and keybinds. TUI plugins are SolidJS modules exported from `"./tui"` in your plugin package, or theme-only packages declared with `oc-themes`.
+Plugins can also target the Teklrn TUI itself â€” registering slash commands, routes, slots, dialogs, and keybinds. TUI plugins are SolidJS modules exported from `"./tui"` in your plugin package, or theme-only packages declared with `oc-themes`.
 
-TUI plugins live in a separate module namespace (`@kilocode/plugin/tui`) and have their own API surface (`TuiPluginApi`). Because the TUI API is larger and still evolving, this guide doesn't cover it exhaustively — use the types in `@kilocode/plugin/tui` as the reference, and look at the built-in TUI plugins under `packages/opencode/src/cli/cmd/tui/feature-plugins/` for working examples.
+TUI plugins live in a separate module namespace (`@kilocode/plugin/tui`) and have their own API surface (`TuiPluginApi`). Because the TUI API is larger and still evolving, this guide doesn't cover it exhaustively â€” use the types in `@kilocode/plugin/tui` as the reference, and look at the built-in TUI plugins under `packages/opencode/src/cli/cmd/tui/feature-plugins/` for working examples.
 
 Common TUI APIs include:
 
@@ -617,8 +617,8 @@ Host slots include `home_prompt_right`, `session_prompt`, `session_prompt_right`
 
 ## Troubleshooting
 
-- **Plugin failed to load** — check the CLI logs with `kilo --print-logs --log-level DEBUG`. Load failures are also surfaced as session errors in the TUI and VS Code extension.
-- **Plugin loaded but hooks never fire** — make sure the default export includes `server`:
+- **Plugin failed to load** â€” check the CLI logs with `teklrn --print-logs --log-level DEBUG`. Load failures are also surfaced as session errors in the TUI and VS Code extension.
+- **Plugin loaded but hooks never fire** â€” make sure the default export includes `server`:
 
   ```ts
   export default { id: "my-plugin", server }
@@ -626,17 +626,17 @@ Host slots include `home_prompt_right`, `session_prompt`, `session_prompt_right`
 
   Named function exports are also accepted for backwards compatibility but should be considered legacy.
 
-- **Package installed but not active in one runtime** — make sure the package exposes the matching entrypoint. Server plugins need `exports["./server"]` or `main`; TUI plugins need `exports["./tui"]` or valid `oc-themes`. Packages that only support the other runtime are skipped with a warning instead of causing a fatal load error.
+- **Package installed but not active in one runtime** â€” make sure the package exposes the matching entrypoint. Server plugins need `exports["./server"]` or `main`; TUI plugins need `exports["./tui"]` or valid `oc-themes`. Packages that only support the other runtime are skipped with a warning instead of causing a fatal load error.
 
-- **Local plugin can't find an npm import** — add a `package.json` in the config directory so `bun install` picks up the dependency (see [Dependencies](#dependencies)).
-- **Plugin loads in dev but not in CI** — verify `KILO_PURE` is not set, and that npm-installed plugins are cached under `packages/` in the current CLI XDG cache directory (`~/.cache/opencode/packages/` by default, or `$XDG_CACHE_HOME/opencode/packages/` when `XDG_CACHE_HOME` is set). Run with `--log-level DEBUG` to see install output.
-- **Reset the plugin cache** — delete the plugin package folder under the CLI's `packages/` cache directory (or the `node_modules` cache under your config directory) and restart Kilo.
+- **Local plugin can't find an npm import** â€” add a `package.json` in the config directory so `bun install` picks up the dependency (see [Dependencies](#dependencies)).
+- **Plugin loads in dev but not in CI** â€” verify `KILO_PURE` is not set, and that npm-installed plugins are cached under `packages/` in the current CLI XDG cache directory (`~/.cache/opencode/packages/` by default, or `$XDG_CACHE_HOME/opencode/packages/` when `XDG_CACHE_HOME` is set). Run with `--log-level DEBUG` to see install output.
+- **Reset the plugin cache** â€” delete the plugin package folder under the CLI's `packages/` cache directory (or the `node_modules` cache under your config directory) and restart Teklrn.
 
 ---
 
 ## Reference
 
-- Types: [`@kilocode/plugin`](https://github.com/Kilo-Org/kilocode/tree/main/packages/plugin) — `Plugin`, `Hooks`, `PluginInput`, `ToolDefinition`, `AuthHook`, `ProviderHook`.
-- Example plugin: [`packages/plugin/src/example.ts`](https://github.com/Kilo-Org/kilocode/blob/main/packages/plugin/src/example.ts)
-- CLI command: [`kilo plugin`](/docs/code-with-ai/platforms/cli-reference#kilo-plugin)
+- Types: [`@kilocode/plugin`](https://github.com/Teklrn-Org/kilocode/tree/main/packages/plugin) â€” `Plugin`, `Hooks`, `PluginInput`, `ToolDefinition`, `AuthHook`, `ProviderHook`.
+- Example plugin: [`packages/plugin/src/example.ts`](https://github.com/Teklrn-Org/kilocode/blob/main/packages/plugin/src/example.ts)
+- CLI command: [`teklrn plugin`](/docs/code-with-ai/platforms/cli-reference#teklrn-plugin)
 - Upstream docs (behavior is identical to OpenCode): [opencode.ai/docs/plugins](https://opencode.ai/docs/plugins) and [opencode.ai/docs/custom-tools](https://opencode.ai/docs/custom-tools)

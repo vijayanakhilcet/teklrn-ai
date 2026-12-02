@@ -1,15 +1,15 @@
----
+﻿---
 title: "Cloud Agent"
-description: "Using Kilo Code in the browser"
+description: "Using Teklrn AI in the browser"
 ---
 
 # {% $markdoc.frontmatter.title %}
 
-Cloud Agents let you run Kilo Code in the cloud from any device, without relying on your local machine. They provide a remote development environment that can read and modify your GitHub, GitLab, or Bitbucket repositories, run commands, and optionally commit and push changes as work progresses. Bitbucket repositories are available for organizations only.
+Cloud Agents let you run Teklrn AI in the cloud from any device, without relying on your local machine. They provide a remote development environment that can read and modify your GitHub, GitLab, or Bitbucket repositories, run commands, and optionally commit and push changes as work progresses. Bitbucket repositories are available for organizations only.
 
 ## What Cloud Agents Enable
 
-- Run Kilo Code remotely from a browser
+- Run Teklrn AI remotely from a browser
 - Create branches and optionally commit and push changes automatically
 - Use env vars + startup commands to shape the workspace
 - Work from anywhere while keeping your repo in sync
@@ -23,7 +23,7 @@ Before using Cloud Agents:
 
 ## Cost
 
-Cloud Agent compute is billed per second while the container is awake. Compute and model inference draw from the same Kilo credit balance, but they are charged separately.
+Cloud Agent compute is billed per second while the container is awake. Compute and model inference draw from the same Teklrn credit balance, but they are charged separately.
 
 | Cloud Agent size | Hourly rate |
 |---|---|
@@ -33,7 +33,7 @@ Cloud Agent compute is billed per second while the container is awake. Compute a
 
 Usage is measured in whole seconds, with no rounding up to a longer billing interval and no minimum usage charge. Your balance must contain at least $5 to launch a container, but this is not an extra charge or minimum spend. BYOK users still pay for cloud compute because their provider keys cover inference only.
 
-See [Kilo Code pricing](https://kilo.ai/pricing) for current rates and pricing for other cloud products.
+See [Teklrn AI pricing](https://teklrn.ai/pricing) for current rates and pricing for other cloud products.
 
 ### Session cost display
 
@@ -46,7 +46,7 @@ If a compute billing check fails, follow the recovery action next to the compose
 1. **Connect your GitHub, GitLab, or Bitbucket account** in the [Integrations](https://app.kilo.ai/integrations) tab of your personal or organization dashboard. Bitbucket requires an organization.
 2. **Select a repository** to use as your workspace.
 3. **Add environment variables** (secrets supported) and set optional startup commands.
-4. **Start chatting with Kilo Code.**
+4. **Start chatting with Teklrn AI.**
 
 Automatic commit and push depends on your session settings. If it is disabled, review, commit, and push the changes you want to keep.
 
@@ -58,8 +58,8 @@ Open the Cloud Agent settings dialog from the gear at the right of the top bar. 
 
 On the **General** tab:
 
-- **Default sandbox** — the sandbox for new sessions when a repository has no override. The dialog names the sandbox that **Platform default** resolves to, so you can see what a session uses when nothing else applies.
-- **Repository overrides** — set or clear a sandbox and an [agent environment profile](#agent-environment-profiles) for an individual repository.
+- **Default sandbox** â€” the sandbox for new sessions when a repository has no override. The dialog names the sandbox that **Platform default** resolves to, so you can see what a session uses when nothing else applies.
+- **Repository overrides** â€” set or clear a sandbox and an [agent environment profile](#agent-environment-profiles) for an individual repository.
 
 The **Profiles** tab hosts the full profile manager: the profile list on the left and a detail pane on the right with **Overview**, **Variables**, **Setup**, **Slash Cmds**, **MCP**, **Skills**, and **Agents**.
 
@@ -75,18 +75,18 @@ The composer stays editable while a session is being prepared or finalized, so y
 
 ## Starting Tasks from the CLI
 
-Use the `kilo cloud` command to run Cloud Agent tasks without opening the browser:
+Use the `teklrn cloud` command to run Cloud Agent tasks without opening the browser:
 
 ```bash
-kilo cloud start --prompt "Fix the flaky login test" --repo Kilo-Org/kilocode
+teklrn cloud start --prompt "Fix the flaky login test" --repo Teklrn-Org/kilocode
 ```
 
-`kilo cloud` can start tasks, send follow-up prompts, and check task status and results. Repository, branch, model, mode, and organization are inferred from your local checkout and CLI defaults unless you pass the matching flags. Add `--stream` to `kilo cloud start` to print task events as JSONL until the task completes. See the [CLI reference](/docs/code-with-ai/platforms/cli-reference#kilo-cloud) for all commands and options.
+`teklrn cloud` can start tasks, send follow-up prompts, and check task status and results. Repository, branch, model, mode, and organization are inferred from your local checkout and CLI defaults unless you pass the matching flags. Add `--stream` to `teklrn cloud start` to print task events as JSONL until the task completes. See the [CLI reference](/docs/code-with-ai/platforms/cli-reference#teklrn-cloud) for all commands and options.
 
-`kilo cloud start` and `kilo cloud send` require exactly one prompt source: `--prompt` or `--prompt-stdin`. Use `--prompt-stdin` to read a file or another command's output from standard input:
+`teklrn cloud start` and `teklrn cloud send` require exactly one prompt source: `--prompt` or `--prompt-stdin`. Use `--prompt-stdin` to read a file or another command's output from standard input:
 
 ```bash
-kilo cloud start --prompt-stdin --repo Kilo-Org/kilocode < task.md
+teklrn cloud start --prompt-stdin --repo Teklrn-Org/kilocode < task.md
 ```
 
 Standard-input prompts must be valid UTF-8 and contain no more than 100,000 characters.
@@ -105,7 +105,7 @@ Standard-input prompts must be valid UTF-8 and contain no more than 100,000 char
 - When automatic commit and push is enabled, after each message the agent:
   - Looks for file changes
   - Commits them
-  - Pushes to the session’s branch
+  - Pushes to the sessionâ€™s branch
 
 - Containers are **ephemeral**:
   - Spindown occurs after inactivity
@@ -132,7 +132,7 @@ Select **Changes** in the chat header to open the worktree's saved change summar
 
 While the change view is open, the current workspace tab is not shown as selected. Select that tab to close the view and return to it.
 
-Drag the divider between the list and the diff to resize the file list between 200 and 640 pixels. Kilo saves the width in your browser and restores it the next time you open the view. On narrow viewports the list takes the full width, the diff appears after you select a file, and the resize handle is hidden.
+Drag the divider between the list and the diff to resize the file list between 200 and 640 pixels. Teklrn saves the width in your browser and restores it the next time you open the view. On narrow viewports the list takes the full width, the diff appears after you select a file, and the resize handle is hidden.
 
 Use the side-by-side toggle in the file viewer to switch between a unified diff and a split, side-by-side diff. The viewer starts in unified and remembers your choice for the files you open next. The markdown preview is unaffected.
 
@@ -194,11 +194,11 @@ Remote Connections let you access and control local CLI sessions from the Cloud 
 When remote mode is enabled in the CLI, your active local sessions appear in the Cloud Agents dashboard alongside cloud sessions. The connection is two-way:
 
 - **Messages and responses** sync in real-time
-- **Agent questions** appear in both places — answer wherever you are
+- **Agent questions** appear in both places â€” answer wherever you are
 - **Permission requests** route to your active connection
 - **Full editing capabilities** work remotely
 - **Session renames** sync in both directions between the CLI and the web or mobile app
-- **File attachments** sync with the mobile app — send files from your phone to the CLI, and receive files the agent delivers back. See [Attachments in remote sessions](/docs/code-with-ai/platforms/mobile#attachments-in-remote-sessions)
+- **File attachments** sync with the mobile app â€” send files from your phone to the CLI, and receive files the agent delivers back. See [Attachments in remote sessions](/docs/code-with-ai/platforms/mobile#attachments-in-remote-sessions)
 
 ### Enabling Remote Mode
 
@@ -206,22 +206,22 @@ Remote mode must be enabled from the CLI. See [CLI Remote Connections](/docs/cod
 
 ### Requirements
 
-- Same Kilo account on both CLI and Cloud Agent
+- Same Teklrn account on both CLI and Cloud Agent
 - Active internet connection on the local machine
 - CLI must remain running
 
 {% callout type="warning" title="Security Warning" %}
-Anyone with access to your Kilo account can send messages to your computer when remote mode is enabled.
+Anyone with access to your Teklrn account can send messages to your computer when remote mode is enabled.
 {% /callout %}
 
 ## Perfect For
 
 Cloud Agents are great for:
 
-- **Remote debugging** using Kilo Code debug mode
+- **Remote debugging** using Teklrn AI debug mode
 - **Exploration of unfamiliar codebases** without touching your local machine
 - **Architect-mode brainstorming** while on the go
-- **Automated refactors or tech debt cleanup** driven by Kilo Code
+- **Automated refactors or tech debt cleanup** driven by Teklrn AI
 - **Offloading CI-like tasks**, experiments, or batch updates
 
 ## Triggers
@@ -299,7 +299,7 @@ without changing the trigger configuration.
 
 ### Prompt Template Variables
 
-You can reference data in a trigger’s prompt template using these placeholders.
+You can reference data in a triggerâ€™s prompt template using these placeholders.
 
 **Webhook triggers:**
 
@@ -326,7 +326,7 @@ Care should be taken when deciding to use webhooks as they are susceptible to pr
 - Each message can run for **up to 15 minutes**.
   Break large tasks into smaller steps; use a `plan.md` or `todo.md` file to keep scope clear.
 - **Context is persistent across messages.**
-  Kilo Code remembers previous turns within the same session.
+  Teklrn AI remembers previous turns within the same session.
 - **Auto/YOLO mode is always on.**
   The agent will modify code without prompting for confirmation.
 - **Sessions are restorable locally** and local sessions can be resumed in Cloud Agent.

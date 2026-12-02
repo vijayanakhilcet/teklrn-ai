@@ -1,11 +1,11 @@
----
+﻿---
 title: "AI Gateway"
 description: "A unified API to access hundreds of AI models through a single endpoint, with built-in usage tracking, BYOK support, and organization controls."
 ---
 
 # AI Gateway
 
-The Kilo AI Gateway provides a unified, OpenAI-compatible API to access hundreds of AI models through a single endpoint at `https://ai-gateway.kilo.ai/api/v1`. It gives you the ability to track usage, manage costs, bring your own API keys, and enforce organization-level controls.
+The Teklrn AI Gateway provides a unified, OpenAI-compatible API to access hundreds of AI models through a single endpoint at `https://ai-gateway.kilo.ai/api/v1`. It gives you the ability to track usage, manage costs, bring your own API keys, and enforce organization-level controls.
 
 The gateway works seamlessly with the [Vercel AI SDK](https://ai-sdk.dev), the [OpenAI SDK](/docs/gateway/sdks-and-frameworks#openai-sdk), or any OpenAI-compatible client in any language.
 
@@ -24,13 +24,13 @@ The gateway works seamlessly with the [Vercel AI SDK](https://ai-sdk.dev), the [
 import { streamText } from "ai"
 import { createOpenAI } from "@ai-sdk/openai"
 
-const kilo = createOpenAI({
+const teklrn = createOpenAI({
   baseURL: "https://ai-gateway.kilo.ai/api/v1",
   apiKey: process.env.KILO_API_KEY,
 })
 
 const result = streamText({
-  model: kilo.chat("anthropic/claude-sonnet-4.5"),
+  model: teklrn.chat("anthropic/claude-sonnet-4.5"),
   prompt: "Why is the sky blue?",
 })
 ```

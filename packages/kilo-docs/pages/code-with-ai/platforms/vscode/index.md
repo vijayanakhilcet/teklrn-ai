@@ -1,45 +1,45 @@
----
-title: "Kilo Code for VS Code: Free Open-Source AI Coding Extension"
-description: "Using Kilo Code in Visual Studio Code"
+﻿---
+title: "Teklrn AI for VS Code: Free Open-Source AI Coding Extension"
+description: "Using Teklrn AI in Visual Studio Code"
 ---
 
-# Kilo Code for VS Code
+# Teklrn AI for VS Code
 
-The Kilo Code VS Code extension uses the shared Kilo agent runtime while integrating chat, agents, and automation into the editor.
+The Teklrn AI VS Code extension uses the shared Teklrn agent runtime while integrating chat, agents, and automation into the editor.
 
 ## Installation
 
 1. Open VS Code
 2. Go to Extensions (`Ctrl+Shift+X` / `Cmd+Shift+X`)
-3. Search for "Kilo Code"
+3. Search for "Teklrn AI"
 4. Click the dropdown arrow next to **Install** and select **Install Pre-Release Version**
 
-The extension includes its own embedded runtime. No separate Kilo CLI installation is required.
+The extension includes its own embedded runtime. No separate Teklrn CLI installation is required.
 
 ## Key Features
 
 Key features include:
 
-- **SolidJS-based UI** — Rebuilt sidebar with a modern component architecture
-- **[JSONC config files](/docs/getting-started/settings)** — Portable settings in `kilo.jsonc` instead of VS Code settings
-- **[Granular permissions](/docs/getting-started/settings/auto-approving-actions)** — Per-tool permission rules with glob patterns
-- **[Agents](/docs/code-with-ai/agents/using-agents)** — Customizable agents (`.kilo/agents/*.md`) replacing the modes system
-- **[Agent Manager](/docs/automate/agent-manager)** — Enhanced with diff panel, multi-model comparison, PR import, and code review annotations
-- **[Autocomplete](/docs/code-with-ai/features/autocomplete)** — FIM-based with Codestral, status bar cost tracking
-- **[Workflows](/docs/customize/workflows)** — Repeatable prompt templates as `.md` files
-- **[Skills](/docs/customize/skills)** — Load specialized domain knowledge from SKILL.md files
-- **[Custom Subagents](/docs/customize/custom-subagents)** — Define specialized sub-agents for the `task` tool
-- **Charts** — Ask for a chart or plot and get an inline data visualization in the chat
-- **Open in Tab** — Pop the chat out into a full editor tab
+- **SolidJS-based UI** â€” Rebuilt sidebar with a modern component architecture
+- **[JSONC config files](/docs/getting-started/settings)** â€” Portable settings in `kilo.jsonc` instead of VS Code settings
+- **[Granular permissions](/docs/getting-started/settings/auto-approving-actions)** â€” Per-tool permission rules with glob patterns
+- **[Agents](/docs/code-with-ai/agents/using-agents)** â€” Customizable agents (`.kilo/agents/*.md`) replacing the modes system
+- **[Agent Manager](/docs/automate/agent-manager)** â€” Enhanced with diff panel, multi-model comparison, PR import, and code review annotations
+- **[Autocomplete](/docs/code-with-ai/features/autocomplete)** â€” FIM-based with Codestral, status bar cost tracking
+- **[Workflows](/docs/customize/workflows)** â€” Repeatable prompt templates as `.md` files
+- **[Skills](/docs/customize/skills)** â€” Load specialized domain knowledge from SKILL.md files
+- **[Custom Subagents](/docs/customize/custom-subagents)** â€” Define specialized sub-agents for the `task` tool
+- **Charts** â€” Ask for a chart or plot and get an inline data visualization in the chat
+- **Open in Tab** â€” Pop the chat out into a full editor tab
 - **[Notifications](/docs/getting-started/settings/notifications)** - Choose sounds, VS Code alerts, or OS notifications when a session needs attention
 - **[Keep Awake](/docs/getting-started/settings/keep-awake)** - Optionally prevent system sleep while agents work in a local VS Code window
 - **Transcript export:** Save complete local session transcripts as Markdown files
-- **Sub-Agent Viewer** — Read-only panels for viewing child agent sessions
-- **Legacy Migration** — Automatic migration wizard for VSCode extension settings
+- **Sub-Agent Viewer** â€” Read-only panels for viewing child agent sessions
+- **Legacy Migration** â€” Automatic migration wizard for VSCode extension settings
 
 ## Background agents
 
-When Kilo starts an agent in the background, a collapsible status strip appears in the chat header. The strip stays visible while the transcript scrolls, so you can check background work without searching the conversation. Click the strip to expand it and see each agent.
+When Teklrn starts an agent in the background, a collapsible status strip appears in the chat header. The strip stays visible while the transcript scrolls, so you can check background work without searching the conversation. Click the strip to expand it and see each agent.
 
 Each agent shows one of these states:
 
@@ -50,7 +50,7 @@ Each agent shows one of these states:
 | **Cancelled** | The agent was stopped before it completed. |
 | **Error** | The agent stopped because it encountered an error. |
 
-An agent can also show **Needs input** when it is waiting for a permission decision or an answer to a question. Open the agent row to inspect its read-only transcript and handle the request in the child-agent view. In the sidebar and Kilo tab, the transcript opens in a read-only editor tab. In Agent Manager, it opens in the right-hand inspector.
+An agent can also show **Needs input** when it is waiting for a permission decision or an answer to a question. Open the agent row to inspect its read-only transcript and handle the request in the child-agent view. In the sidebar and Teklrn tab, the transcript opens in a read-only editor tab. In Agent Manager, it opens in the right-hand inspector.
 
 Use these controls in the background-agent strip:
 
@@ -64,21 +64,21 @@ Stopping the main session with **Stop** or `Esc` ends its current response but l
 
 ## Follow-up messages
 
-Send a message while Kilo is working to queue it for processing in order. To revise a queued message, clear the prompt input and click the message's edit icon. This removes it from the queue and restores its text, images, and file references to the input. Sending it again adds it to the end of the queue.
+Send a message while Teklrn is working to queue it for processing in order. To revise a queued message, clear the prompt input and click the message's edit icon. This removes it from the queue and restores its text, images, and file references to the input. Sending it again adds it to the end of the queue.
 
 After stopping a response, leave the input empty and click **Continue** to resume the interrupted turn with its original model and agent, without adding another user message. Continue starts a new model request; it does not undo tool actions already performed and is not available for completed responses.
 
 ## Multi-root workspaces
 
-Kilo chat uses only the first folder in your VS Code workspace. When a window has more than one folder, the empty chat shows a dismissible hint naming the folder that chat uses, so a multi-root Explorer does not suggest the other folders are in scope. Dismissing the hint is remembered until the first folder changes. To work in a different folder, open it in its own VS Code window or add it as a project in [Agent Manager](/docs/automate/agent-manager-projects). Explicit project hosts, including Agent Manager, do not show the hint.
+Teklrn chat uses only the first folder in your VS Code workspace. When a window has more than one folder, the empty chat shows a dismissible hint naming the folder that chat uses, so a multi-root Explorer does not suggest the other folders are in scope. Dismissing the hint is remembered until the first folder changes. To work in a different folder, open it in its own VS Code window or add it as a project in [Agent Manager](/docs/automate/agent-manager-projects). Explicit project hosts, including Agent Manager, do not show the hint.
 
 ## Shared Settings
 
-Settings apply across extension surfaces, including the sidebar and Agent Manager. The standalone CLI uses the same `~/.config/kilo/kilo.jsonc` (global) and `./kilo.jsonc` (project) files when used directly.
+Settings apply across extension surfaces, including the sidebar and Agent Manager. The standalone CLI uses the same `~/.config/teklrn/kilo.jsonc` (global) and `./kilo.jsonc` (project) files when used directly.
 
 ## Product telemetry
 
-Product telemetry helps us understand feature usage and improve reliability. To disable it, set **Telemetry: Telemetry Level** to **off** in VS Code's user settings. The change applies right away. This editor-wide preference controls the extension and its managed Kilo backend, including the sidebar and Agent Manager. It takes precedence over standalone CLI telemetry settings in `kilo.jsonc` or the environment.
+Product telemetry helps us understand feature usage and improve reliability. To disable it, set **Telemetry: Telemetry Level** to **off** in VS Code's user settings. The change applies right away. This editor-wide preference controls the extension and its managed Teklrn backend, including the sidebar and Agent Manager. It takes precedence over standalone CLI telemetry settings in `kilo.jsonc` or the environment.
 
 See [VS Code product telemetry settings](/docs/getting-started/settings/product-telemetry#vs-code) for the JSON setting and full instructions.
 
@@ -88,13 +88,13 @@ The extension UI follows VS Code's display language by default. Override it with
 
 ## Proxy and Certificate Troubleshooting
 
-Kilo Code for VS Code starts its embedded runtime from the extension and applies the relevant VS Code network settings to that runtime. On managed networks, configure proxy and certificate trust in VS Code settings rather than in a separate CLI install.
+Teklrn AI for VS Code starts its embedded runtime from the extension and applies the relevant VS Code network settings to that runtime. On managed networks, configure proxy and certificate trust in VS Code settings rather than in a separate CLI install.
 
 Use these settings when your organization requires a proxy or inspects HTTPS traffic:
 
 - Set `http.proxy` to your organization proxy URL.
 - Use `http.noProxy` for hosts that should bypass the proxy.
-- Leave `http.proxySupport` enabled unless you intentionally want VS Code and Kilo Code to ignore proxy settings.
+- Leave `http.proxySupport` enabled unless you intentionally want VS Code and Teklrn AI to ignore proxy settings.
 - Install your organization's root certificate authority in the operating system trust store when HTTPS inspection is in use.
 - If the operating system trust store is not enough, set `kilo-code.new.extraCaCerts` to the absolute path of a PEM file that contains the additional certificate authority certificates.
 - Keep `http.proxyStrictSSL` enabled whenever possible. Disable it only as a temporary troubleshooting step or when your administrator explicitly requires it, because it disables TLS certificate verification for this path.

@@ -1,11 +1,11 @@
----
+﻿---
 title: "Custom Rules"
-description: "Define custom rules for Kilo Code behavior"
+description: "Define custom rules for Teklrn AI behavior"
 ---
 
 # Custom Rules
 
-Custom rules provide a powerful way to define project-specific and global behaviors and constraints for the Kilo Code AI agent. With custom rules, you can ensure consistent formatting, restrict access to sensitive files, enforce coding standards, and customize the AI's behavior for your specific project needs or across all projects.
+Custom rules provide a powerful way to define project-specific and global behaviors and constraints for the Teklrn AI AI agent. With custom rules, you can ensure consistent formatting, restrict access to sensitive files, enforce coding standards, and customize the AI's behavior for your specific project needs or across all projects.
 
 ## Overview
 
@@ -21,7 +21,7 @@ Custom rules can be written in plain text, but Markdown format is recommended fo
 
 ## Rule Types
 
-Kilo Code supports two types of custom rules:
+Teklrn AI supports two types of custom rules:
 
 - **Project Rules**: Apply only to the current project workspace
 - **Global Rules**: Apply across all projects and workspaces
@@ -46,19 +46,19 @@ You can also place rule files in the **`.kilo/`** directory structure:
 
 ```
 project/
-├── .kilo/
-│   ├── rules/
-│   │   ├── formatting.md
-│   │   ├── restricted_files.md
-│   │   └── naming_conventions.md
-├── kilo.json
-├── src/
-└── ...
+â”œâ”€â”€ .kilo/
+â”‚   â”œâ”€â”€ rules/
+â”‚   â”‚   â”œâ”€â”€ formatting.md
+â”‚   â”‚   â”œâ”€â”€ restricted_files.md
+â”‚   â”‚   â””â”€â”€ naming_conventions.md
+â”œâ”€â”€ kilo.json
+â”œâ”€â”€ src/
+â””â”€â”€ ...
 ```
 
 ### Global Rules
 
-Global rules are configured via the `instructions` key in your global `kilo.jsonc` config file (typically at `~/.config/kilo/kilo.jsonc`).
+Global rules are configured via the `instructions` key in your global `kilo.jsonc` config file (typically at `~/.config/teklrn/kilo.jsonc`).
 
 {% callout type="note" title="Migration" %}
 The extension is backward compatible with `.kilocode/rules/` directories. Existing rules will continue to work, but migrating to `kilo.jsonc` is recommended.
@@ -82,19 +82,19 @@ You can also place rule files in the **`.kilo/`** directory structure:
 
 ```
 project/
-├── .kilo/
-│   ├── rules/
-│   │   ├── formatting.md
-│   │   ├── restricted_files.md
-│   │   └── naming_conventions.md
-├── kilo.json
-├── src/
-└── ...
+â”œâ”€â”€ .kilo/
+â”‚   â”œâ”€â”€ rules/
+â”‚   â”‚   â”œâ”€â”€ formatting.md
+â”‚   â”‚   â”œâ”€â”€ restricted_files.md
+â”‚   â”‚   â””â”€â”€ naming_conventions.md
+â”œâ”€â”€ kilo.json
+â”œâ”€â”€ src/
+â””â”€â”€ ...
 ```
 
 ### Global Rules
 
-Global rules are configured via the `instructions` key in your global `kilo.jsonc` config file (typically at `~/.config/kilo/kilo.jsonc`).
+Global rules are configured via the `instructions` key in your global `kilo.jsonc` config file (typically at `~/.config/teklrn/kilo.jsonc`).
 
 {% callout type="note" title="Migration" %}
 The CLI is backward compatible with `.kilocode/rules/` directories. Existing rules will continue to work, but migrating to `kilo.jsonc` is recommended.
@@ -250,7 +250,7 @@ Files in the list contain sensitive data, they MUST NOT be read
 
 This rule prevents the AI from reading or accessing sensitive files, even if explicitly requested to do so.
 
-{% image src="/docs/img/custom-rules/custom-rules.png" alt="Kilo Code ignores request to read sensitive file" width="600" /%}
+{% image src="/docs/img/custom-rules/custom-rules.png" alt="Teklrn AI ignores request to read sensitive file" width="600" /%}
 
 ## Use Cases
 

@@ -1,10 +1,10 @@
-# Kilocode Rules Migration
+﻿# Teklrncode Rules Migration
 
-This document explains how Kilocode rules are automatically migrated to Opencode's `instructions` config array.
+This document explains how Teklrncode rules are automatically migrated to Opencode's `instructions` config array.
 
 ## Overview
 
-Kilocode stores rules in various file locations. When Opencode starts, it reads these files and injects their paths into the `instructions` config array, which Opencode then loads as part of the system prompt.
+Teklrncode stores rules in various file locations. When Opencode starts, it reads these files and injects their paths into the `instructions` config array, which Opencode then loads as part of the system prompt.
 
 ## Key Guarantees
 
@@ -18,13 +18,13 @@ The migration **never modifies project files**. We only:
 
 ### 2. Combines with Existing Config (Never Overwrites)
 
-If you have existing opencode config with `instructions`, the Kilocode rules are **combined**, not replaced:
+If you have existing opencode config with `instructions`, the Teklrncode rules are **combined**, not replaced:
 
 ```typescript
 // Example: User has opencode.json with:
 { "instructions": ["AGENTS.md", "custom-rules.md"] }
 
-// Kilocode rules add:
+// Teklrncode rules add:
 { "instructions": [".kilocoderules", ".kilocode/rules/coding.md"] }
 
 // Result (combined, deduplicated):
@@ -33,7 +33,7 @@ If you have existing opencode config with `instructions`, the Kilocode rules are
 
 ### 3. Restart to Pick Up Changes
 
-If you change your Kilocode configuration (e.g., edit `.kilocoderules`), simply restart kilo-cli to pick up the new config. No manual migration or conversion needed.
+If you change your Teklrncode configuration (e.g., edit `.kilocoderules`), simply restart teklrn-cli to pick up the new config. No manual migration or conversion needed.
 
 ## Source Locations
 
@@ -56,7 +56,7 @@ The migrator reads rules from these locations:
 
 ## File Mapping
 
-| Kilocode Location | Opencode Equivalent |
+| Teklrncode Location | Opencode Equivalent |
 |---|---|
 | `.kilocoderules` | `instructions: [".kilocoderules"]` |
 | `.kilocoderules-{mode}` | `instructions: [".kilocoderules-{mode}"]` |
@@ -70,7 +70,7 @@ The migrator reads rules from these locations:
 
 - `AGENTS.md` in project root
 - `CLAUDE.md` in project root
-- `~/.config/kilo/AGENTS.md` (global)
+- `~/.config/teklrn/AGENTS.md` (global)
 
 ## Not Migrated
 
@@ -79,7 +79,7 @@ The following are **not** migrated:
 - `.roorules` - Roo-specific rules
 - `.clinerules` - Cline-specific rules
 
-Only Kilocode-specific files (`.kilocoderules`, `.kilocode/rules/`) are migrated.
+Only Teklrncode-specific files (`.kilocoderules`, `.kilocode/rules/`) are migrated.
 
 ## Mode-Specific Rules
 
@@ -93,16 +93,16 @@ The migrator generates warnings for:
 
 ## Example
 
-### Before (Kilocode)
+### Before (Teklrncode)
 
 ```
 project/
-├── .kilocoderules           # Legacy rules
-├── .kilocoderules-code      # Code-mode specific
-└── .kilocode/
-    └── rules/
-        ├── coding.md        # Coding standards
-        └── testing.md       # Testing guidelines
+â”œâ”€â”€ .kilocoderules           # Legacy rules
+â”œâ”€â”€ .kilocoderules-code      # Code-mode specific
+â””â”€â”€ .kilocode/
+    â””â”€â”€ rules/
+        â”œâ”€â”€ coding.md        # Coding standards
+        â””â”€â”€ testing.md       # Testing guidelines
 ```
 
 ### After (Opencode Config)
@@ -124,7 +124,7 @@ project/
 
 1. Check the file exists at the expected location
 2. Ensure markdown files have `.md` extension
-3. Restart kilo-cli to pick up changes
+3. Restart teklrn-cli to pick up changes
 
 ### Duplicate rules
 

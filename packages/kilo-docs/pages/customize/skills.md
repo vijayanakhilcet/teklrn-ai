@@ -1,17 +1,17 @@
----
+﻿---
 title: "Skills"
-description: "Extend Kilo Code capabilities with skills"
+description: "Extend Teklrn AI capabilities with skills"
 ---
 
 # Skills
 
-Kilo Code implements [Agent Skills](https://agentskills.io/home), a lightweight, open format for extending AI agent capabilities with specialized knowledge and workflows.
+Teklrn AI implements [Agent Skills](https://agentskills.io/home), a lightweight, open format for extending AI agent capabilities with specialized knowledge and workflows.
 
 ## What Are Agent Skills?
 
 Agent Skills package domain expertise, new capabilities, and repeatable workflows that agents can use. At its core, a skill is a folder containing a `SKILL.md` file with metadata and instructions that tell an agent how to perform a specific task.
 
-This approach keeps agents fast while giving them access to more context on demand. When a task matches a skill's description, the agent reads the full instructions into context and follows them—optionally loading referenced files or executing bundled code as needed.
+This approach keeps agents fast while giving them access to more context on demand. When a task matches a skill's description, the agent reads the full instructions into context and follows themâ€”optionally loading referenced files or executing bundled code as needed.
 
 ### Key Benefits
 
@@ -20,7 +20,7 @@ This approach keeps agents fast while giving them access to more context on dema
 - **Extensible**: Skills can range in complexity from simple text instructions to bundled scripts, templates, and reference materials
 - **Shareable**: Skills are portable and can be easily shared between projects and developers
 
-## How Skills Work in Kilo Code
+## How Skills Work in Teklrn AI
 
 Skills can be:
 
@@ -29,13 +29,13 @@ Skills can be:
 
 The workflow is:
 
-1. **Discovery**: Skills are scanned from designated directories when Kilo Code initializes. Only the metadata (name, description, and file path) is read at this stage—not the full instructions.
+1. **Discovery**: Skills are scanned from designated directories when Teklrn AI initializes. Only the metadata (name, description, and file path) is read at this stageâ€”not the full instructions.
 2. **Prompt inclusion**: When a mode is active, the metadata for relevant skills is included in the system prompt. The agent sees a list of available skills with their descriptions.
 3. **On-demand loading**: When the agent determines that a task matches a skill's description, it reads the full `SKILL.md` file into context and follows the instructions.
 
 ### How the Agent Decides to Use a Skill
 
-The agent (LLM) decides whether to use a skill based on the skill's `description` field. There's no keyword matching or semantic search—the agent evaluates your request against all available skill descriptions and determines if one "clearly and unambiguously applies."
+The agent (LLM) decides whether to use a skill based on the skill's `description` field. There's no keyword matching or semantic searchâ€”the agent evaluates your request against all available skill descriptions and determines if one "clearly and unambiguously applies."
 
 This means:
 
@@ -47,7 +47,7 @@ This means:
 
 Skills are loaded from multiple locations, allowing both personal skills and project-specific instructions.
 
-To share personal skills across projects, install them at `~/.agents/skills/<name>/SKILL.md`. Kilo discovers this user-level directory by default, without a `skills.paths` entry or a plugin to register the skills. This does not register plugin hooks. Skills in this trusted user-level location can execute [embedded shell commands](/docs/customize/skills#shell-commands-in-skills) when invoked.
+To share personal skills across projects, install them at `~/.agents/skills/<name>/SKILL.md`. Teklrn discovers this user-level directory by default, without a `skills.paths` entry or a plugin to register the skills. This does not register plugin hooks. Skills in this trusted user-level location can execute [embedded shell commands](/docs/customize/skills#shell-commands-in-skills) when invoked.
 
 {% tabs %}
 {% tab label="VSCode" %}
@@ -61,11 +61,11 @@ Global skills are located in the `.kilo` directory within your Home directory:
 
 ```
 ~/.kilo/
-└── skills/                    # Generic skills (all modes)
-    ├── my-skill/
-    │   └── SKILL.md
-    └── another-skill/
-        └── SKILL.md
+â””â”€â”€ skills/                    # Generic skills (all modes)
+    â”œâ”€â”€ my-skill/
+    â”‚   â””â”€â”€ SKILL.md
+    â””â”€â”€ another-skill/
+        â””â”€â”€ SKILL.md
 ```
 
 ### Project Skills (Workspace-Level)
@@ -74,15 +74,15 @@ Located in `.kilo/skills/` within your project:
 
 ```
 your-project/
-└── .kilo/
-    └── skills/               # Generic skills for this project
-        └── project-conventions/
-            └── SKILL.md
+â””â”€â”€ .kilo/
+    â””â”€â”€ skills/               # Generic skills for this project
+        â””â”€â”€ project-conventions/
+            â””â”€â”€ SKILL.md
 ```
 
 ### Compatibility Directories
 
-For interoperability with other tools, Kilo Code also loads skills from:
+For interoperability with other tools, Teklrn AI also loads skills from:
 
 - `~/.agents/skills/` and `.agents/skills/` - Open agent standard, loaded by default
 - `~/.claude/skills/` and `.claude/skills/` - Claude Code compatibility, loaded when Claude Code Compatibility is enabled
@@ -102,7 +102,7 @@ You can configure extra skill locations and remote skill URLs in your `kilo.json
 
 The `skills.paths` key accepts absolute paths, `~/` home-relative paths, or paths relative to the project root. The `skills.urls` key accepts URLs to remote skill directories that serve an `index.json` manifest.
 
-A path that starts with `/` or `\` but has no drive letter, such as `/.github/skills`, is tried as an absolute path first. If that directory does not exist, Kilo resolves it relative to the project root instead, so `/.github/skills` and `.github/skills` load the same repository skills. Skills loaded through this fallback are treated as project skills.
+A path that starts with `/` or `\` but has no drive letter, such as `/.github/skills`, is tried as an absolute path first. If that directory does not exist, Teklrn resolves it relative to the project root instead, so `/.github/skills` and `.github/skills` load the same repository skills. Skills loaded through this fallback are treated as project skills.
 
 The remote server must serve an `index.json` file at the URL path with the following structure:
 
@@ -121,7 +121,7 @@ Each skill object contains:
 
 Files are downloaded from `{url}/{skill-name}/{file}` paths.
 
-When you change a remote skill's contents or file list, also change its `version`. On the next skill rediscovery (`/reload` or a new session), Kilo downloads the complete new version before atomically replacing the cached directory. If any download fails, Kilo keeps the previous cached version.
+When you change a remote skill's contents or file list, also change its `version`. On the next skill rediscovery (`/reload` or a new session), Teklrn downloads the complete new version before atomically replacing the cached directory. If any download fails, Teklrn keeps the previous cached version.
 
 {% /tab %}
 {% tab label="CLI" %}
@@ -135,11 +135,11 @@ Global skills are located in the `.kilo` directory within your Home directory:
 
 ```
 ~/.kilo/
-└── skills/                    # Generic skills (all modes)
-    ├── my-skill/
-    │   └── SKILL.md
-    └── another-skill/
-        └── SKILL.md
+â””â”€â”€ skills/                    # Generic skills (all modes)
+    â”œâ”€â”€ my-skill/
+    â”‚   â””â”€â”€ SKILL.md
+    â””â”€â”€ another-skill/
+        â””â”€â”€ SKILL.md
 ```
 
 ### Project Skills (Workspace-Level)
@@ -148,10 +148,10 @@ Located in `.kilo/skills/` within your project:
 
 ```
 your-project/
-└── .kilo/
-    └── skills/               # Generic skills for this project
-        └── project-conventions/
-            └── SKILL.md
+â””â”€â”€ .kilo/
+    â””â”€â”€ skills/               # Generic skills for this project
+        â””â”€â”€ project-conventions/
+            â””â”€â”€ SKILL.md
 ```
 
 ### Compatibility Directories
@@ -176,7 +176,7 @@ You can configure extra skill locations and remote skill URLs in your `kilo.json
 
 The `skills.paths` key accepts absolute paths, `~/` home-relative paths, or paths relative to the project root. The `skills.urls` key accepts URLs to remote skill directories that serve an `index.json` manifest.
 
-A path that starts with `/` or `\` but has no drive letter, such as `/.github/skills`, is tried as an absolute path first. If that directory does not exist, Kilo resolves it relative to the project root instead, so `/.github/skills` and `.github/skills` load the same repository skills. Skills loaded through this fallback are treated as project skills.
+A path that starts with `/` or `\` but has no drive letter, such as `/.github/skills`, is tried as an absolute path first. If that directory does not exist, Teklrn resolves it relative to the project root instead, so `/.github/skills` and `.github/skills` load the same repository skills. Skills loaded through this fallback are treated as project skills.
 
 The remote server must serve an `index.json` file at the URL path with the following structure:
 
@@ -195,13 +195,13 @@ Each skill object contains:
 
 Files are downloaded from `{url}/{skill-name}/{file}` paths.
 
-When you change a remote skill's contents or file list, also change its `version`. On the next skill rediscovery (`/reload` or a new session), Kilo downloads the complete new version before atomically replacing the cached directory. If any download fails, Kilo keeps the previous cached version.
+When you change a remote skill's contents or file list, also change its `version`. On the next skill rediscovery (`/reload` or a new session), Teklrn downloads the complete new version before atomically replacing the cached directory. If any download fails, Teklrn keeps the previous cached version.
 
 {% /tab %}
 {% /tabs %}
 
 {% callout type="warning" title="External skill paths" %}
-To load skills from outside the project, declare their `skills.paths` entries in your user-level config, such as `~/.config/kilo/kilo.jsonc`.
+To load skills from outside the project, declare their `skills.paths` entries in your user-level config, such as `~/.config/teklrn/kilo.jsonc`.
 
 Paths declared only in project config remain untrusted. Their `SKILL.md` files and `{file:...}` references must stay inside the project, even if the configured path is absolute or starts with `~/`. External files fail to load with `blocked file reference outside project config scope`. Granting `external_directory` permission does not make these skill paths trusted.
 {% /callout %}
@@ -326,18 +326,18 @@ metadata:
 
 ### Name Matching Rule
 
-In Kilo Code, the `name` field **must match** the parent directory name:
+In Teklrn AI, the `name` field **must match** the parent directory name:
 
 ```
-✅ Correct:
+âœ… Correct:
 skills/
-└── frontend-design/
-    └── SKILL.md  # name: frontend-design
+â””â”€â”€ frontend-design/
+    â””â”€â”€ SKILL.md  # name: frontend-design
 
-❌ Incorrect:
+âŒ Incorrect:
 skills/
-└── frontend-design/
-    └── SKILL.md  # name: my-frontend-skill  (doesn't match!)
+â””â”€â”€ frontend-design/
+    â””â”€â”€ SKILL.md  # name: my-frontend-skill  (doesn't match!)
 ```
 
 ## Optional Bundled Resources
@@ -346,10 +346,10 @@ While `SKILL.md` is the only required file, you can optionally include additiona
 
 ```
 my-skill/
-├── SKILL.md           # Required: instructions + metadata
-├── scripts/           # Optional: executable code
-├── references/        # Optional: documentation
-└── assets/            # Optional: templates, resources
+â”œâ”€â”€ SKILL.md           # Required: instructions + metadata
+â”œâ”€â”€ scripts/           # Optional: executable code
+â”œâ”€â”€ references/        # Optional: documentation
+â””â”€â”€ assets/            # Optional: templates, resources
 ```
 
 These additional files can be referenced from your skill's instructions, allowing the agent to read documentation, execute scripts, or use templates as needed.
@@ -371,9 +371,9 @@ The working tree currently contains:
 
 Because the agent decides when to load a skill, embedded commands never run silently:
 
-- **Trusted skills only** — commands execute only in skills from trusted locations: global skills (such as `~/.kilo/skills/`, `~/.agents/skills/`, and `~/.claude/skills/`), skills built into Kilo Code, and absolute skill paths declared in global config. Project skills (`.kilo/skills/` in a repository) and skills fetched from remote URLs never execute commands; their placeholders are replaced with a marker noting the skill is untrusted.
-- **Approval required** — when the agent loads a trusted skill containing commands, every command in the file is listed in a single permission prompt before anything runs. Approving runs all of them; rejecting aborts the skill load. This prompt appears even when bash commands are otherwise auto-approved, and a deny rule on any command still blocks it.
-- **Kill switch** — set the `KILO_DISABLE_SKILL_SHELL` environment variable to disable embedded command execution entirely.
+- **Trusted skills only** â€” commands execute only in skills from trusted locations: global skills (such as `~/.kilo/skills/`, `~/.agents/skills/`, and `~/.claude/skills/`), skills built into Teklrn AI, and absolute skill paths declared in global config. Project skills (`.kilo/skills/` in a repository) and skills fetched from remote URLs never execute commands; their placeholders are replaced with a marker noting the skill is untrusted.
+- **Approval required** â€” when the agent loads a trusted skill containing commands, every command in the file is listed in a single permission prompt before anything runs. Approving runs all of them; rejecting aborts the skill load. This prompt appears even when bash commands are otherwise auto-approved, and a deny rule on any command still blocks it.
+- **Kill switch** â€” set the `KILO_DISABLE_SKILL_SHELL` environment variable to disable embedded command execution entirely.
 
 Commands run in the project directory with a per-command timeout, and output is truncated before inlining. Placeholders inside fenced code blocks are treated as documentation examples and never execute, and command output is never re-scanned for further placeholders.
 
@@ -450,18 +450,18 @@ When designing REST APIs, follow these conventions:
 
 The new platform does not have a marketplace UI yet. You can find and share skills through:
 
-- **[Kilo Marketplace repository](https://github.com/Kilo-Org/kilo-marketplace)** — Browse community skills on GitHub and manually download them into your skills directory
-- **[Agent Skills Specification](https://agentskills.io/home)** — The open specification that skills follow, enabling interoperability across different AI agents
-- **Remote URLs** — Use the `skills.urls` config key to load skills directly from URLs without manually downloading them
+- **[Teklrn Marketplace repository](https://github.com/Teklrn-Org/teklrn-marketplace)** â€” Browse community skills on GitHub and manually download them into your skills directory
+- **[Agent Skills Specification](https://agentskills.io/home)** â€” The open specification that skills follow, enabling interoperability across different AI agents
+- **Remote URLs** â€” Use the `skills.urls` config key to load skills directly from URLs without manually downloading them
 
 {% /tab %}
 {% tab label="CLI" %}
 
 The new platform does not have a marketplace UI yet. You can find and share skills through:
 
-- **[Kilo Marketplace repository](https://github.com/Kilo-Org/kilo-marketplace)** — Browse community skills on GitHub and manually download them into your skills directory
-- **[Agent Skills Specification](https://agentskills.io/home)** — The open specification that skills follow, enabling interoperability across different AI agents
-- **Remote URLs** — Use the `skills.urls` config key to load skills directly from URLs without manually downloading them
+- **[Teklrn Marketplace repository](https://github.com/Teklrn-Org/teklrn-marketplace)** â€” Browse community skills on GitHub and manually download them into your skills directory
+- **[Agent Skills Specification](https://agentskills.io/home)** â€” The open specification that skills follow, enabling interoperability across different AI agents
+- **Remote URLs** â€” Use the `skills.urls` config key to load skills directly from URLs without manually downloading them
 
 {% /tab %}
 {% /tabs %}
@@ -532,17 +532,17 @@ When the agent uses a skill, it invokes the `skill` tool with the skill's name. 
 
 ## Contributing to the Marketplace
 
-Have you created a skill that others might find useful? Share it with the community by contributing to the [Kilo Marketplace](https://github.com/Kilo-Org/kilo-marketplace)!
+Have you created a skill that others might find useful? Share it with the community by contributing to the [Teklrn Marketplace](https://github.com/Teklrn-Org/teklrn-marketplace)!
 
 {% tabs %}
 {% tab label="VSCode" %}
 
-While the new platform does not yet have a built-in marketplace UI, skills from the [Kilo Marketplace repository](https://github.com/Kilo-Org/kilo-marketplace) can be manually downloaded into your `.kilo/skills/` directory or loaded via `skills.urls` in config.
+While the new platform does not yet have a built-in marketplace UI, skills from the [Teklrn Marketplace repository](https://github.com/Teklrn-Org/teklrn-marketplace) can be manually downloaded into your `.kilo/skills/` directory or loaded via `skills.urls` in config.
 
 {% /tab %}
 {% tab label="CLI" %}
 
-While the new platform does not yet have a built-in marketplace UI, skills from the [Kilo Marketplace repository](https://github.com/Kilo-Org/kilo-marketplace) can be manually downloaded into your `.kilo/skills/` directory or loaded via `skills.urls` in config.
+While the new platform does not yet have a built-in marketplace UI, skills from the [Teklrn Marketplace repository](https://github.com/Teklrn-Org/teklrn-marketplace) can be manually downloaded into your `.kilo/skills/` directory or loaded via `skills.urls` in config.
 
 {% /tab %}
 {% /tabs %}
@@ -551,7 +551,7 @@ While the new platform does not yet have a built-in marketplace UI, skills from 
 
 1. **Prepare your skill**: Ensure your skill directory contains a valid `SKILL.md` file with proper frontmatter
 2. **Test thoroughly**: Verify your skill works correctly across different scenarios and modes
-3. **Fork the marketplace repository**: Visit [github.com/Kilo-Org/kilo-marketplace](https://github.com/Kilo-Org/kilo-marketplace) and create a fork
+3. **Fork the marketplace repository**: Visit [github.com/Teklrn-Org/teklrn-marketplace](https://github.com/Teklrn-Org/teklrn-marketplace) and create a fork
 4. **Add your skill**: Place your skill directory in the appropriate location following the repository's structure
 5. **Submit a pull request**: Create a PR with a clear description of what your skill does and when it's useful
 
@@ -561,9 +561,9 @@ While the new platform does not yet have a built-in marketplace UI, skills from 
 - Include a clear `name` and `description` in the frontmatter
 - Document any dependencies or requirements (scripts, external tools, etc.)
 - If your skill includes bundled resources (scripts, templates), ensure they are well-documented
-- Follow the [contribution guidelines](https://github.com/Kilo-Org/kilo-marketplace/blob/main/CONTRIBUTING.md) in the marketplace repository
+- Follow the [contribution guidelines](https://github.com/Teklrn-Org/teklrn-marketplace/blob/main/CONTRIBUTING.md) in the marketplace repository
 
-For more details on contributing to Kilo Code, see the [Contributing Guide](/docs/contributing).
+For more details on contributing to Teklrn AI, see the [Contributing Guide](/docs/contributing).
 
 ## Related
 

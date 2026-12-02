@@ -1,6 +1,6 @@
-# Kilocode Migration
+﻿# Teklrncode Migration
 
-This document explains how Kilocode configurations are automatically migrated to Opencode.
+This document explains how Teklrncode configurations are automatically migrated to Opencode.
 
 ## Table of Contents
 
@@ -9,17 +9,17 @@ This document explains how Kilocode configurations are automatically migrated to
 - [Rules Migration](#rules-migration)
 - [Workflows Migration](#workflows-migration)
 - [MCP Migration](#mcp-migration)
-- [Kilo Notifications](#kilo-notifications)
+- [Teklrn Notifications](#teklrn-notifications)
 
 ---
 
 # Modes Migration
 
-This section explains how Kilocode custom modes are automatically migrated to Opencode agents.
+This section explains how Teklrncode custom modes are automatically migrated to Opencode agents.
 
 ## Overview
 
-Kilocode stores custom modes in YAML files. When Opencode starts, it reads these files and converts them to Opencode's agent format, injecting them via the `OPENCODE_CONFIG_CONTENT` mechanism.
+Teklrncode stores custom modes in YAML files. When Opencode starts, it reads these files and converts them to Opencode's agent format, injecting them via the `OPENCODE_CONFIG_CONTENT` mechanism.
 
 ## Source Locations
 
@@ -43,7 +43,7 @@ The migrator reads custom modes from these locations (in order, later entries ov
 
 ### Migrated Fields
 
-| Kilocode Field | Opencode Field | Notes |
+| Teklrncode Field | Opencode Field | Notes |
 |---|---|---|
 | `slug` | Agent key | Used as the agent identifier |
 | `roleDefinition` | `prompt` | Combined with `customInstructions` |
@@ -55,9 +55,9 @@ The migrator reads custom modes from these locations (in order, later entries ov
 
 ### Permission Mapping
 
-Kilocode uses "groups" to define what tools a mode can access. These are converted to Opencode's permission system:
+Teklrncode uses "groups" to define what tools a mode can access. These are converted to Opencode's permission system:
 
-| Kilocode Group | Opencode Permission | Notes |
+| Teklrncode Group | Opencode Permission | Notes |
 |---|---|---|
 | `read` | `read: "allow"` | File reading |
 | `edit` | `edit: "allow"` | File editing |
@@ -77,7 +77,7 @@ An entry that holds only options, as in the YAML shape `groups: ["edit", { fileR
 
 ### File Restrictions
 
-Kilocode supports restricting edit access to specific file patterns:
+Teklrncode supports restricting edit access to specific file patterns:
 
 ```yaml
 groups:
@@ -116,9 +116,9 @@ When one mode lists the same group more than once, the migration keeps the narro
 
 ## Default Modes
 
-The following Kilocode default modes are **skipped** during migration because Opencode has native equivalents:
+The following Teklrncode default modes are **skipped** during migration because Opencode has native equivalents:
 
-| Kilocode Mode | Reason |
+| Teklrncode Mode | Reason |
 |---|---|
 | `code` | Maps to Opencode's `build` agent |
 | `architect` | Maps to Opencode's `plan` agent |
@@ -128,7 +128,7 @@ The following Kilocode default modes are **skipped** during migration because Op
 
 ## Example Conversion
 
-### Kilocode Mode (YAML)
+### Teklrncode Mode (YAML)
 
 ```yaml
 customModes:
@@ -172,7 +172,7 @@ customModes:
 
 ## Not Migrated (Future Phases)
 
-The following Kilocode features are not yet migrated:
+The following Teklrncode features are not yet migrated:
 
 | Feature | Status | Notes |
 |---|---|---|
@@ -206,11 +206,11 @@ The following Kilocode features are not yet migrated:
 
 # Skills Discovery
 
-Kilocode skills are automatically discovered and made available in Opencode. This is **not a migration** - skills remain in their original locations and can be managed independently by the Kilo VSCode extension.
+Teklrncode skills are automatically discovered and made available in Opencode. This is **not a migration** - skills remain in their original locations and can be managed independently by the Teklrn VSCode extension.
 
 ## How It Works
 
-Kilo scans canonical `.kilo/skill/` and `.kilo/skills/` directories alongside legacy `.kilocode/` equivalents. The `KilocodePaths.skillDirectories()` function provides these paths.
+Teklrn scans canonical `.kilo/skill/` and `.kilo/skills/` directories alongside legacy `.kilocode/` equivalents. The `TeklrncodePaths.skillDirectories()` function provides these paths.
 
 ## Source Locations
 
@@ -222,16 +222,16 @@ The scanner walks up from the current directory to the git worktree root, findin
 
 ```
 your-project/
-├── .kilocode/
-│   └── skills/
-│       └── project-skill/
-│           └── SKILL.md
-└── packages/
-    └── my-package/           # If you run from here
-        └── .kilocode/
-            └── skills/
-                └── package-skill/
-                    └── SKILL.md
+â”œâ”€â”€ .kilocode/
+â”‚   â””â”€â”€ skills/
+â”‚       â””â”€â”€ project-skill/
+â”‚           â””â”€â”€ SKILL.md
+â””â”€â”€ packages/
+    â””â”€â”€ my-package/           # If you run from here
+        â””â”€â”€ .kilocode/
+            â””â”€â”€ skills/
+                â””â”€â”€ package-skill/
+                    â””â”€â”€ SKILL.md
 ```
 
 Running from `packages/my-package/` discovers both `package-skill` and `project-skill`.
@@ -271,7 +271,7 @@ When the same skill name exists in multiple locations, **last one wins**. Canoni
 
 ## Mode-Specific Skills
 
-Kilocode supports mode-specific skills in `skills-{mode}/` directories (e.g., `skills-code/`, `skills-architect/`). These are **not currently migrated** to Opencode.
+Teklrncode supports mode-specific skills in `skills-{mode}/` directories (e.g., `skills-code/`, `skills-architect/`). These are **not currently migrated** to Opencode.
 
 If you need mode-specific behavior, use Opencode's agent permission system:
 
@@ -299,7 +299,7 @@ Skills can be symlinked from a shared location:
 .kilo/skill/shared-skill -> ...       # Canonical symlink
 ```
 
-The scanner follows symlinks, so a skill installed once can be available to both Kilo VSCode and Opencode CLI.
+The scanner follows symlinks, so a skill installed once can be available to both Teklrn VSCode and Opencode CLI.
 
 ## Related Files
 
@@ -310,7 +310,7 @@ The scanner follows symlinks, so a skill installed once can be available to both
 
 # Rules Migration
 
-Kilocode rules are migrated to Opencode's `instructions` array. See [`rules-migrator.ts`](../rules-migrator.ts).
+Teklrncode rules are migrated to Opencode's `instructions` array. See [`rules-migrator.ts`](../rules-migrator.ts).
 
 ## Source Locations
 
@@ -326,7 +326,7 @@ Kilocode rules are migrated to Opencode's `instructions` array. See [`rules-migr
 
 # Workflows Migration
 
-Kilocode workflows are migrated to Opencode commands. See [`workflows-migrator.ts`](../workflows-migrator.ts).
+Teklrncode workflows are migrated to Opencode commands. See [`workflows-migrator.ts`](../workflows-migrator.ts).
 
 ## Source Locations
 
@@ -340,18 +340,18 @@ Kilocode workflows are migrated to Opencode commands. See [`workflows-migrator.t
 
 # MCP Migration
 
-Kilocode MCP server configurations are migrated to Opencode's `mcp` config. See [`mcp-migrator.ts`](../mcp-migrator.ts).
+Teklrncode MCP server configurations are migrated to Opencode's `mcp` config. See [`mcp-migrator.ts`](../mcp-migrator.ts).
 
 ## Config file location
 
-The CLI reads global config from `~/.config/kilo/` (see [`global/index.ts`](../../global/index.ts): `Global.Path.config` = `xdgConfig` + `"kilo"`). It merges, in order, `config.json`, `opencode.json`, and `opencode.jsonc` in that directory. You can put MCP config in **`opencode.json`** or **`opencode.jsonc`**.
+The CLI reads global config from `~/.config/teklrn/` (see [`global/index.ts`](../../global/index.ts): `Global.Path.config` = `xdgConfig` + `"teklrn"`). It merges, in order, `config.json`, `opencode.json`, and `opencode.jsonc` in that directory. You can put MCP config in **`opencode.json`** or **`opencode.jsonc`**.
 
-- **macOS / Linux:** `~/.config/kilo/opencode.json` (or `opencode.jsonc`)
+- **macOS / Linux:** `~/.config/teklrn/opencode.json` (or `opencode.jsonc`)
 - **Windows:** Config directory depends on `xdg-basedir` (often under `%LOCALAPPDATA%` or `%USERPROFILE%`); filename is still `opencode.json` or `opencode.jsonc`.
 
 Use a top-level `"mcp"` object. Each key is the server name. For a local server, value must have `type: "local"` and `command: ["executable", "arg1", ...]`. Optional: `environment` (env vars), `enabled` (boolean), `timeout` (ms). See `Config.McpLocal` in [`config.ts`](../../config/config.ts). Restart the CLI after editing.
 
-## Source Location (migration from Kilocode)
+## Source Location (migration from Teklrncode)
 
 | Location | Description |
 |---|---|
@@ -359,20 +359,20 @@ Use a top-level `"mcp"` object. Each key is the server name. For a local server,
 
 ---
 
-# Kilo Notifications
+# Teklrn Notifications
 
-When connected to Kilo Gateway, the CLI fetches and displays notifications from the Kilo API. This allows Kilo to communicate important announcements, feature updates, and tips to users.
+When connected to Teklrn Gateway, the CLI fetches and displays notifications from the Teklrn API. This allows Teklrn to communicate important announcements, feature updates, and tips to users.
 
 ## How It Works
 
-1. **On startup**, if the user is authenticated with Kilo Gateway, the CLI fetches notifications from `https://api.kilo.ai/api/users/notifications`
+1. **On startup**, if the user is authenticated with Teklrn Gateway, the CLI fetches notifications from `https://api.kilo.ai/api/users/notifications`
 2. **Filtering**: Only notifications with `showIn` containing `"cli"` (or no `showIn` restriction) are displayed
 3. **Display**: The first notification is shown as a toast notification after a 2-second delay
 
 ## Notification Data Structure
 
 ```typescript
-interface KilocodeNotification {
+interface TeklrncodeNotification {
   id: string // Unique identifier
   title: string // Notification title (e.g., "Agent skills now supported!")
   message: string // Description text
@@ -396,12 +396,12 @@ Action: Learn More -> https://docs.kilo.ai/skills
 
 | Condition | Notifications Shown |
 |---|---|
-| Connected to Kilo Gateway | Yes |
-| Not connected to Kilo | No |
+| Connected to Teklrn Gateway | Yes |
+| Not connected to Teklrn | No |
 | No notifications from API | No |
 
 ## Related Files
 
-- [`notifications.ts`](../../../../kilo-gateway/src/api/notifications.ts) - Fetch function and types
-- [`routes.ts`](../../../../kilo-gateway/src/server/routes.ts) - Server endpoint `/kilo/notifications`
+- [`notifications.ts`](../../../../teklrn-gateway/src/api/notifications.ts) - Fetch function and types
+- [`routes.ts`](../../../../teklrn-gateway/src/server/routes.ts) - Server endpoint `/teklrn/notifications`
 - [`app.tsx`](../../cli/cmd/tui/app.tsx) - TUI notification display logic

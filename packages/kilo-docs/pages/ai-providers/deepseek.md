@@ -1,12 +1,12 @@
----
-title: "Using DeepSeek with Kilo Code"
-description: "Connect DeepSeek's reasoning and coding models to Kilo Code. Setup guide for DeepSeek-V3 and DeepSeek-R1 in VS Code and the CLI."
+﻿---
+title: "Using DeepSeek with Teklrn AI"
+description: "Connect DeepSeek's reasoning and coding models to Teklrn AI. Setup guide for DeepSeek-V3 and DeepSeek-R1 in VS Code and the CLI."
 sidebar_label: DeepSeek
 ---
 
-# Using DeepSeek With Kilo Code
+# Using DeepSeek With Teklrn AI
 
-Kilo Code supports accessing models through the DeepSeek API, including `deepseek-chat` and `deepseek-reasoner`.
+Teklrn AI supports accessing models through the DeepSeek API, including `deepseek-chat` and `deepseek-reasoner`.
 
 **Website:** [https://platform.deepseek.com/](https://platform.deepseek.com/)
 
@@ -14,17 +14,17 @@ Kilo Code supports accessing models through the DeepSeek API, including `deepsee
 
 1.  **Sign Up/Sign In:** Go to the [DeepSeek Platform](https://platform.deepseek.com/). Create an account or sign in.
 2.  **Navigate to API Keys:** Find your API keys in the [API keys](https://platform.deepseek.com/api_keys) section of the platform.
-3.  **Create a Key:** Click "Create new API key". Give your key a descriptive name (e.g., "Kilo Code").
+3.  **Create a Key:** Click "Create new API key". Give your key a descriptive name (e.g., "Teklrn AI").
 4.  **Copy the Key:** **Important:** Copy the API key _immediately_. You will not be able to see it again. Store it securely.
 
-## Configuration in Kilo Code
+## Configuration in Teklrn AI
 
 {% tabs %}
 {% tab label="VSCode" %}
 
 Open **Settings** (gear icon) and go to the **Providers** tab to add DeepSeek and enter your API key.
 
-The extension stores this in your `kilo.json` config file. You can also edit the config file directly — see the **CLI** tab for the file format.
+The extension stores this in your `kilo.json` config file. You can also edit the config file directly â€” see the **CLI** tab for the file format.
 
 {% /tab %}
 {% tab label="CLI" %}
@@ -37,7 +37,7 @@ Set the API key as an environment variable or configure it in your `kilo.json` c
 export DEEPSEEK_API_KEY="your-api-key"
 ```
 
-**Config file** (`~/.config/kilo/kilo.json` or `./kilo.json`):
+**Config file** (`~/.config/teklrn/kilo.json` or `./kilo.json`):
 
 ```jsonc
 {

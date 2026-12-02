@@ -1,15 +1,15 @@
----
+﻿---
 title: "Settings"
-description: "Configure Kilo Code settings and preferences"
+description: "Configure Teklrn AI settings and preferences"
 ---
 
 # Settings
 
-The VS Code extension can be configured through the Settings window, opened by pressing the gear icon in Kilo Code. Changes apply across extension surfaces, including the sidebar and Agent Manager. The CLI can also use the same JSONC config files when you use it directly.
+The VS Code extension can be configured through the Settings window, opened by pressing the gear icon in Teklrn AI. Changes apply across extension surfaces, including the sidebar and Agent Manager. The CLI can also use the same JSONC config files when you use it directly.
 
 ## Configuring with the Agent
 
-The fastest way to change your Kilo configuration is to ask the agent to do it for you. The agent has a built-in skill that understands the full `kilo.jsonc` schema and can read, create, and update your config files directly.
+The fastest way to change your Teklrn configuration is to ask the agent to do it for you. The agent has a built-in skill that understands the full `kilo.jsonc` schema and can read, create, and update your config files directly.
 
 **Examples of things you can ask:**
 
@@ -22,23 +22,23 @@ The fastest way to change your Kilo configuration is to ask the agent to do it f
 The agent will edit the appropriate config file (global or project-level) and explain what it changed. This works in both the CLI and VS Code extension.
 
 {% callout type="tip" %}
-This is especially useful for complex configuration like custom model definitions, MCP server setup, or permission patterns — the agent knows the correct syntax and will validate the config for you.
+This is especially useful for complex configuration like custom model definitions, MCP server setup, or permission patterns â€” the agent knows the correct syntax and will validate the config for you.
 {% /callout %}
 
 ## Managing Settings
 
-Kilo reads JSONC config from a **global** location (`~/.config/kilo/kilo.jsonc`) and from your **project** (`kilo.jsonc`, or `.kilo/kilo.jsonc`). All clients — CLI, VS Code, and JetBrains — read the same files.
+Teklrn reads JSONC config from a **global** location (`~/.config/teklrn/kilo.jsonc`) and from your **project** (`kilo.jsonc`, or `.kilo/kilo.jsonc`). All clients â€” CLI, VS Code, and JetBrains â€” read the same files.
 
-If `kilo.json` or the legacy `opencode.json`, `opencode.jsonc`, or `config.json` files exist in the same locations, Kilo reads and deep-merges them as well. Clearing a setting in the Settings UI (for example, setting a model back to "Not set") removes it from every config file that contains it.
+If `kilo.json` or the legacy `opencode.json`, `opencode.jsonc`, or `config.json` files exist in the same locations, Teklrn reads and deep-merges them as well. Clearing a setting in the Settings UI (for example, setting a model back to "Not set") removes it from every config file that contains it.
 
 {% callout type="warning" %}
-**Migrating from opencode?** Kilo no longer falls back to opencode configuration stored in `.opencode` directories (such as `~/.config/opencode` or a project `./.opencode/`). To keep using it, move your global config into `~/.config/kilo/` and any project config into `./.kilo/`.
+**Migrating from opencode?** Teklrn no longer falls back to opencode configuration stored in `.opencode` directories (such as `~/.config/opencode` or a project `./.opencode/`). To keep using it, move your global config into `~/.config/teklrn/` and any project config into `./.kilo/`.
 {% /callout %}
 
 {% tabs %}
 {% tab label="VSCode" %}
 
-The VS Code extension provides a **Settings webview UI** accessible from Kilo Code by clicking the gear icon ({% codicon name="gear" /%}). The UI is organized into tabs including Providers, Auto-Approve, Models, and more.
+The VS Code extension provides a **Settings webview UI** accessible from Teklrn AI by clicking the gear icon ({% codicon name="gear" /%}). The UI is organized into tabs including Providers, Auto-Approve, Models, and more.
 
 This UI reads and writes to the same underlying JSONC config files used across extension surfaces. Changes apply to the sidebar, Agent Manager, and the CLI when used directly.
 
@@ -46,10 +46,10 @@ This UI reads and writes to the same underlying JSONC config files used across e
 
 There are two primary config files:
 
-- **Global config:** `~/.config/kilo/kilo.jsonc` — applies to all projects. On Windows, this is `C:\Users\<username>\.config\kilo\kilo.jsonc`.
+- **Global config:** `~/.config/teklrn/kilo.jsonc` â€” applies to all projects. On Windows, this is `C:\Users\<username>\.config\teklrn\kilo.jsonc`.
 - **Project config:** `kilo.jsonc` in your project root, or `.kilo/kilo.jsonc` for a cleaner setup. The `.kilo/` version takes priority if both exist.
 
-Use **Local Config** or **Global Config** in the Settings header to open the matching config file from VS Code. If multiple config files are available, choose the exact file from the picker. If the recommended file does not exist yet, Kilo creates it before opening it.
+Use **Local Config** or **Global Config** in the Settings header to open the matching config file from VS Code. If multiple config files are available, choose the exact file from the picker. If the recommended file does not exist yet, Teklrn creates it before opening it.
 
 {% callout type="warning" %}
 If you check config files into version control, make sure they do not contain API keys or other secrets (e.g., `provider.*.options.apiKey`). Use environment variables for credentials instead.
@@ -57,7 +57,7 @@ If you check config files into version control, make sure they do not contain AP
 
 ### Voice Transcription Model
 
-When the Kilo provider is enabled and you are signed in, choose the transcription model under **Models** > **Speech to Text Model**. This stores `experimental.speech_to_text_model` in your global Kilo CLI config:
+When the Teklrn provider is enabled and you are signed in, choose the transcription model under **Models** > **Speech to Text Model**. This stores `experimental.speech_to_text_model` in your global Teklrn CLI config:
 
 ```json
 {
@@ -69,7 +69,7 @@ When the Kilo provider is enabled and you are signed in, choose the transcriptio
 
 ### Voice Transcription Source
 
-By default both the model list and the audio go to Kilo Gateway. Set **Models** > **Speech to Text Base URL** to send them to any OpenAI-compatible transcription API instead, with an optional bearer token:
+By default both the model list and the audio go to Teklrn Gateway. Set **Models** > **Speech to Text Base URL** to send them to any OpenAI-compatible transcription API instead, with an optional bearer token:
 
 ```json
 {
@@ -81,11 +81,11 @@ By default both the model list and the audio go to Kilo Gateway. Set **Models** 
 }
 ```
 
-Models are read from `{base_url}/models` and audio is posted to `{base_url}/audio/transcriptions`. Leave the base URL empty to use Kilo Gateway. See [Voice Transcription](/docs/code-with-ai/features/speech-to-text) for details.
+Models are read from `{base_url}/models` and audio is posted to `{base_url}/audio/transcriptions`. Leave the base URL empty to use Teklrn Gateway. See [Voice Transcription](/docs/code-with-ai/features/speech-to-text) for details.
 
 ### Prompt-Training Model Visibility
 
-Enable **Hide Prompt-Training Models** under **Models** to remove Kilo Gateway models whose providers may use your prompts for training from model lists. Models from other providers and models without explicit prompt-training metadata remain visible. The setting is disabled by default.
+Enable **Hide Prompt-Training Models** under **Models** to remove Teklrn Gateway models whose providers may use your prompts for training from model lists. Models from other providers and models without explicit prompt-training metadata remain visible. The setting is disabled by default.
 
 You can also enable it in `kilo.jsonc`:
 
@@ -97,7 +97,7 @@ You can also enable it in `kilo.jsonc`:
 
 ### Compaction Model
 
-Choose the model used for automatic and manual compaction under **Models** > **Compaction Model**. Leave it unset to use the chat model. The Compaction section in **Settings → Context** links to this selector.
+Choose the model used for automatic and manual compaction under **Models** > **Compaction Model**. Leave it unset to use the chat model. The Compaction section in **Settings â†’ Context** links to this selector.
 
 This stores `agent.compaction.model` in `kilo.jsonc`:
 
@@ -165,14 +165,14 @@ Onboarding only fills settings and permission rules that are not already configu
 
 You can change both choices later:
 
-- **Settings → Display** holds the display options. The **Display presets** buttons apply the same combinations as onboarding, and each option stays individually editable. A looping sample conversation beside the options previews your changes with the same components as a real session, using local data only.
-- **Settings → Auto-Approve** lists the current permission rules and lets you edit them.
+- **Settings â†’ Display** holds the display options. The **Display presets** buttons apply the same combinations as onboarding, and each option stays individually editable. A looping sample conversation beside the options previews your changes with the same components as a real session, using local data only.
+- **Settings â†’ Auto-Approve** lists the current permission rules and lets you edit them.
 
 Display changes apply as a draft. Click **Save** to keep them or **Discard** to revert.
 
 ### Markdown Diff Rendering
 
-Markdown files in Kilo diff viewers can be shown as rendered Markdown instead of a raw text diff. Use the eye/code toggle in a Markdown file header, or set `kilo-code.new.diff.renderMarkdown` to `true` to render Markdown files by default.
+Markdown files in Teklrn diff viewers can be shown as rendered Markdown instead of a raw text diff. Use the eye/code toggle in a Markdown file header, or set `kilo-code.new.diff.renderMarkdown` to `true` to render Markdown files by default.
 
 ### Web Search
 
@@ -180,12 +180,12 @@ See [Web Search Availability](/docs/automate/tools#web-search-availability) for 
 
 ### Export and Import
 
-You can export and import settings from the **About Kilo Code** tab in the Settings UI:
+You can export and import settings from the **About Teklrn AI** tab in the Settings UI:
 
-- **Export**: Saves your global config as a `kilo-settings.json` file. Review it before sharing, because config values are exported as-is.
-- **Import**: Loads a previously exported JSON file into the settings draft. Changes are not applied immediately — you can review them and click Save or Discard, just like any manual edit.
+- **Export**: Saves your global config as a `teklrn-settings.json` file. Review it before sharing, because config values are exported as-is.
+- **Import**: Loads a previously exported JSON file into the settings draft. Changes are not applied immediately â€” you can review them and click Save or Discard, just like any manual edit.
 
-Config files are also plain-text and portable — you can copy `~/.config/kilo/kilo.jsonc` between machines directly.
+Config files are also plain-text and portable â€” you can copy `~/.config/teklrn/kilo.jsonc` between machines directly.
 
 {% /tab %}
 {% tab label="CLI" %}
@@ -200,7 +200,7 @@ If you check `kilo.jsonc` into version control, make sure it does not contain AP
 
 There are two primary config files:
 
-- **Global config:** `~/.config/kilo/kilo.jsonc` -- applies to all projects. On Windows, this is `C:\Users\<username>\.config\kilo\kilo.jsonc`.
+- **Global config:** `~/.config/teklrn/kilo.jsonc` -- applies to all projects. On Windows, this is `C:\Users\<username>\.config\teklrn\kilo.jsonc`.
 - **Project config:** `kilo.jsonc` in the root of your project -- overrides global settings for that project.
 
 Both files use the [JSONC](https://code.visualstudio.com/docs/languages/json#_json-with-comments) format (JSON with comments).
@@ -209,9 +209,9 @@ Both files use the [JSONC](https://code.visualstudio.com/docs/languages/json#_js
 
 Settings are resolved through an 8-level precedence system (lowest to highest priority):
 
-1. **Legacy Kilocode** -- migrated settings from the VSCode extension
+1. **Legacy Teklrncode** -- migrated settings from the VSCode extension
 2. **Remote well-known** -- remotely fetched defaults
-3. **Global** -- `~/.config/kilo/kilo.jsonc`
+3. **Global** -- `~/.config/teklrn/kilo.jsonc`
 4. **Custom** -- additional custom config paths
 5. **Project** -- `kilo.jsonc` in the project root
 6. **`.kilo` directory** -- config from a `.kilo/` directory in the project
@@ -226,19 +226,19 @@ When you create or open a `kilo.jsonc` file, the CLI automatically injects a `$s
 
 ### Export and Import
 
-There is no traditional export/import of settings -- the JSONC config files themselves are portable. Copy `~/.config/kilo/kilo.jsonc` or `kilo.jsonc` to another machine and you're done.
+There is no traditional export/import of settings -- the JSONC config files themselves are portable. Copy `~/.config/teklrn/kilo.jsonc` or `kilo.jsonc` to another machine and you're done.
 
 For **session** export and import, use the CLI commands:
 
-- `kilo export` -- export session data
-- `kilo import` -- import session data
+- `teklrn export` -- export session data
+- `teklrn import` -- import session data
 
 {% /tab %}
 {% /tabs %}
 
 ## Product telemetry and crash reports
 
-Product telemetry helps us understand feature usage and improve reliability. VS Code uses the editor's telemetry preference; the standalone CLI uses its environment or global config; Kilo Desktop uses its Privacy toggle. These are separate from optional OTLP export.
+Product telemetry helps us understand feature usage and improve reliability. VS Code uses the editor's telemetry preference; the standalone CLI uses its environment or global config; Teklrn Desktop uses its Privacy toggle. These are separate from optional OTLP export.
 
 See [Product telemetry and crash reports](/docs/getting-started/settings/product-telemetry) for opt-out instructions and precedence.
 
@@ -248,11 +248,11 @@ On macOS and Linux, the VS Code extension includes a dedicated **Sandboxing** se
 
 See [Sandboxing](/docs/getting-started/settings/sandboxing) for setup instructions, the exact filesystem and network boundaries, and platform limitations.
 
-## Kilo Swarm
+## Teklrn Swarm
 
-Kilo Swarm lets a main session and its task descendants, including nested subagents, exchange messages on a shared board. It uses the existing Task tool, not a separate agent runtime. The board is not shared with unrelated sessions, even in the same repository or worktree.
+Teklrn Swarm lets a main session and its task descendants, including nested subagents, exchange messages on a shared board. It uses the existing Task tool, not a separate agent runtime. The board is not shared with unrelated sessions, even in the same repository or worktree.
 
-Kilo Swarm is on by default. Turn it off in the VS Code or JetBrains **Agent Behaviour** settings, or set `shared_agent_board` to `false` in `kilo.jsonc`.
+Teklrn Swarm is on by default. Turn it off in the VS Code or JetBrains **Agent Behaviour** settings, or set `shared_agent_board` to `false` in `kilo.jsonc`.
 
 Use it when agents can benefit from discoveries during work:
 
@@ -265,14 +265,14 @@ Straightforward tasks can stay solo. Enabling the board does not mean agents are
 
 All participants can read the board history, including messages addressed to others. Recipient selection is not a privacy boundary. Peer messages do not grant user approval or change permissions; `HOLD` and `VETO` are advisory, not controls that pause or cancel work.
 
-In VS Code, the **Board** control lives in the session dock above the prompt, next to the background-agent row when background agents exist. It appears when Kilo Swarm is enabled and the session has board messages, works with foreground and background task agents, and stays in place after background agents are cleared. It is no longer in the task header, and Kilo Swarm is configured under **Agent Behaviour**, not Experimental settings. In JetBrains, open the **Board** icon in the session header, which also offers a **View Kilo Swarm** session menu action. Use the control to read the board messages, refresh them, or reset the board. Only the owning top-level session can view or reset its board; child sessions and cloud sessions cannot. Reset clears visible messages only and does not stop agents or clear conversations. See [Kilo Swarm communication](/docs/automate/agent-manager#kilo-swarm-communication) for the board dialog, ownership rules, and recipient-state warnings.
+In VS Code, the **Board** control lives in the session dock above the prompt, next to the background-agent row when background agents exist. It appears when Teklrn Swarm is enabled and the session has board messages, works with foreground and background task agents, and stays in place after background agents are cleared. It is no longer in the task header, and Teklrn Swarm is configured under **Agent Behaviour**, not Experimental settings. In JetBrains, open the **Board** icon in the session header, which also offers a **View Teklrn Swarm** session menu action. Use the control to read the board messages, refresh them, or reset the board. Only the owning top-level session can view or reset its board; child sessions and cloud sessions cannot. Reset clears visible messages only and does not stop agents or clear conversations. See [Teklrn Swarm communication](/docs/automate/agent-manager#teklrn-swarm-communication) for the board dialog, ownership rules, and recipient-state warnings.
 
 ## Experimental Features
 
 {% tabs %}
 {% tab label="VSCode" %}
 
-The new extension exposes experimental features via the **Experimental** tab in Settings (click the gear icon {% codicon name="gear" /%} → Experimental).
+The new extension exposes experimental features via the **Experimental** tab in Settings (click the gear icon {% codicon name="gear" /%} â†’ Experimental).
 
 Available experimental settings include:
 
@@ -313,12 +313,12 @@ You can explicitly request a different model, provider, or reasoning effort for 
 
 ### Claude Code migration
 
-Enable **Claude Code Migration** in **Settings → Experimental** to import supported global Claude Code configuration on the next backend start. It is off by default and runs once, with no automatic retry.
+Enable **Claude Code Migration** in **Settings â†’ Experimental** to import supported global Claude Code configuration on the next backend start. It is off by default and runs once, with no automatic retry.
 
 The migration imports:
 
-- Global instructions from `~/.claude/CLAUDE.md` into Kilo's global `AGENTS.md`.
+- Global instructions from `~/.claude/CLAUDE.md` into Teklrn's global `AGENTS.md`.
 - Standalone skills from `~/.claude/skills/` that contain only a `SKILL.md`.
 - Top-level MCP server definitions from `~/.claude.json`, disabled until you enable them.
 
-Existing Kilo content takes precedence; conflicts and unsupported items are skipped. Your original Claude files are not changed or deleted. After the attempt, Kilo stops loading global Claude instructions and skills as a fallback, but project-level compatibility such as a repository's `CLAUDE.md` is unaffected. A notification reports the outcome and points to a receipt with imported, skipped, and failed items.
+Existing Teklrn content takes precedence; conflicts and unsupported items are skipped. Your original Claude files are not changed or deleted. After the attempt, Teklrn stops loading global Claude instructions and skills as a fallback, but project-level compatibility such as a repository's `CLAUDE.md` is unaffected. A notification reports the outcome and points to a receipt with imported, skipped, and failed items.

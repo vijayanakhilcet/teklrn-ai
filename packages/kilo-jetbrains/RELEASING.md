@@ -1,4 +1,4 @@
-# Releasing the JetBrains Plugin
+﻿# Releasing the JetBrains Plugin
 
 JetBrains releases are locked by an immediate `jetbrains/v<version>` tag, then gated by a reviewed release PR. The tag fixes the exact source code that will be published; the PR is where maintainers review and edit the version and changelog before publishing starts.
 
@@ -6,11 +6,11 @@ The published code comes from `jetbrains/v<version>`. Marketplace and GitHub rel
 
 ## Command-Assisted Release
 
-Maintainers can use the Kilo `/release-jetbrains` command to drive this process from a version request such as `next rc` or an explicit version. The command resolves and confirms the version, dispatches and watches the prepare workflow, helps produce a filtered human-readable JetBrains/CLI changelog draft, commits the reviewed changelog to the release PR, and watches publishing after the PR is merged.
+Maintainers can use the Teklrn `/release-jetbrains` command to drive this process from a version request such as `next rc` or an explicit version. The command resolves and confirms the version, dispatches and watches the prepare workflow, helps produce a filtered human-readable JetBrains/CLI changelog draft, commits the reviewed changelog to the release PR, and watches publishing after the PR is merged.
 
-JetBrains plugin builds and runtime downloads use the Kilo Core version pinned in `packages/kilo-jetbrains/package.json`, so verify that pin points at a published `v<version>` release before creating the release tag.
+JetBrains plugin builds and runtime downloads use the Teklrn Core version pinned in `packages/teklrn-jetbrains/package.json`, so verify that pin points at a published `v<version>` release before creating the release tag.
 
-`kilo.cli.pinned=false` in `packages/kilo-jetbrains/gradle.properties` is local development mode only. It generates the client from `packages/opencode/` and bundles a locally built CLI into the plugin; production Gradle builds and release scripts fail until the property is restored to `true`.
+`teklrn.cli.pinned=false` in `packages/teklrn-jetbrains/gradle.properties` is local development mode only. It generates the client from `packages/opencode/` and bundles a locally built CLI into the plugin; production Gradle builds and release scripts fail until the property is restored to `true`.
 
 The command lives at `.kilo/command/release-jetbrains.md` and reuses helper scripts at `.kilo/skills/release-jetbrains/script/`. It does not move or recreate release tags, and merge permission is only required if the user explicitly asks it to merge the release PR automatically.
 
@@ -20,8 +20,8 @@ The JetBrains plugin has two independent versions:
 
 | Field | Meaning |
 |---|---|
-| `packages/kilo-jetbrains/package.json` `version` | The pinned Kilo CLI release used for OpenAPI generation and runtime downloads. |
-| `packages/kilo-jetbrains/gradle.properties` `kilo.jetbrains.version` | The JetBrains Marketplace plugin version. |
+| `packages/teklrn-jetbrains/package.json` `version` | The pinned Teklrn CLI release used for OpenAPI generation and runtime downloads. |
+| `packages/teklrn-jetbrains/gradle.properties` `teklrn.jetbrains.version` | The JetBrains Marketplace plugin version. |
 
 The prepare workflow tags `origin/main`, so the CLI pin that matters is the one already merged to `main`. Before creating a release tag, run:
 
@@ -29,13 +29,13 @@ The prepare workflow tags `origin/main`, so the CLI pin that matters is the one 
 bun .kilo/skills/release-jetbrains/script/check-pin.ts
 ```
 
-The script reports the CLI that `origin/main` will lock, the latest published stable CLI release, the CLI shipped by the latest `jetbrains/v*` tag, whether `kilo.cli.pinned=true`, and whether all runtime assets exist. Stop before tagging if the pin is behind the latest CLI and you want to test the newer CLI first.
+The script reports the CLI that `origin/main` will lock, the latest published stable CLI release, the CLI shipped by the latest `jetbrains/v*` tag, whether `teklrn.cli.pinned=true`, and whether all runtime assets exist. Stop before tagging if the pin is behind the latest CLI and you want to test the newer CLI first.
 
 To test a different CLI pin locally:
 
 ```bash
 bun .kilo/skills/release-jetbrains/script/set-pin.ts --latest
-cd packages/kilo-jetbrains
+cd packages/teklrn-jetbrains
 ./gradlew typecheck
 ./gradlew test
 ```
@@ -54,7 +54,7 @@ CLI releases also try to open this pin bump PR automatically after publishing (t
 
 1. Open the GitHub Actions workflow:
 
-[https://github.com/Kilo-Org/kilocode/actions/workflows/prepare-jetbrains-release.yml](https://github.com/Kilo-Org/kilocode/actions/workflows/prepare-jetbrains-release.yml)
+[https://github.com/Teklrn-Org/kilocode/actions/workflows/prepare-jetbrains-release.yml](https://github.com/Teklrn-Org/kilocode/actions/workflows/prepare-jetbrains-release.yml)
 
 2. Click **Run workflow**. This immediately creates `jetbrains/v<version>` at the current `origin/main` commit, then creates or updates the release PR.
 
@@ -104,12 +104,12 @@ The PR updates:
 
 | File | Purpose |
 |---|---|
-| `packages/kilo-jetbrains/gradle.properties` | JetBrains plugin version in `kilo.jetbrains.version`. |
-| `packages/kilo-jetbrains/CHANGELOG.md` | Release notes packaged into the plugin. |
+| `packages/teklrn-jetbrains/gradle.properties` | JetBrains plugin version in `teklrn.jetbrains.version`. |
+| `packages/teklrn-jetbrains/CHANGELOG.md` | Release notes packaged into the plugin. |
 
-Review `packages/kilo-jetbrains/gradle.properties` and edit `packages/kilo-jetbrains/CHANGELOG.md` before merging. This changelog entry is rendered into JetBrains `<change-notes>`, so it appears on the Marketplace and inside IntelliJ plugin UI.
+Review `packages/teklrn-jetbrains/gradle.properties` and edit `packages/teklrn-jetbrains/CHANGELOG.md` before merging. This changelog entry is rendered into JetBrains `<change-notes>`, so it appears on the Marketplace and inside IntelliJ plugin UI.
 
-The PR can change release metadata such as `packages/kilo-jetbrains/gradle.properties` and `packages/kilo-jetbrains/CHANGELOG.md`, but it does not change the tagged source code that will be built.
+The PR can change release metadata such as `packages/teklrn-jetbrains/gradle.properties` and `packages/teklrn-jetbrains/CHANGELOG.md`, but it does not change the tagged source code that will be built.
 
 ## Merge and Publish
 
@@ -121,7 +121,7 @@ jetbrains/v<version>
 
 Then it publishes from that tag:
 
-[https://github.com/Kilo-Org/kilocode/actions/workflows/publish-jetbrains.yml](https://github.com/Kilo-Org/kilocode/actions/workflows/publish-jetbrains.yml)
+[https://github.com/Teklrn-Org/kilocode/actions/workflows/publish-jetbrains.yml](https://github.com/Teklrn-Org/kilocode/actions/workflows/publish-jetbrains.yml)
 
 Publishing behavior:
 
@@ -130,14 +130,14 @@ Publishing behavior:
 | `x.y.z-rc.n` | `eap` | Prerelease |
 | `x.y.z` | default | Stable release |
 
-The workflow checks out `jetbrains/v<version>` for verification, signing, and Marketplace publishing. It overlays the reviewed `packages/kilo-jetbrains/gradle.properties` and `packages/kilo-jetbrains/CHANGELOG.md` from the merged PR before rendering release notes and before `publishPlugin`, so the Marketplace plugin version, Marketplace notes, and GitHub Release use the reviewed metadata.
+The workflow checks out `jetbrains/v<version>` for verification, signing, and Marketplace publishing. It overlays the reviewed `packages/teklrn-jetbrains/gradle.properties` and `packages/teklrn-jetbrains/CHANGELOG.md` from the merged PR before rendering release notes and before `publishPlugin`, so the Marketplace plugin version, Marketplace notes, and GitHub Release use the reviewed metadata.
 
-After Marketplace publishing succeeds, `publish-jetbrains` dispatches `publish-jetbrains-bundled`. The bundled workflow rebuilds the same `jetbrains/v<version>` tag with `-Pkilo.cli.bundled=true`, signs and verifies the all-platform plugin ZIP, then uploads `kilo-code-<version>-bundled.zip` to the same GitHub Release. Bundled builds keep `kilo.cli.pinned=true`; the build flag only embeds the pinned CLI release assets so runtime extracts the bundled current-platform CLI instead of downloading it.
+After Marketplace publishing succeeds, `publish-jetbrains` dispatches `publish-jetbrains-bundled`. The bundled workflow rebuilds the same `jetbrains/v<version>` tag with `-Pteklrn.cli.bundled=true`, signs and verifies the all-platform plugin ZIP, then uploads `kilo-code-<version>-bundled.zip` to the same GitHub Release. Bundled builds keep `teklrn.cli.pinned=true`; the build flag only embeds the pinned CLI release assets so runtime extracts the bundled current-platform CLI instead of downloading it.
 
 Stable bundled releases also publish the GitHub Pages custom plugin repository XML:
 
 ```text
-https://kilo-org.github.io/kilocode/jetbrains/updatePlugins.xml
+https://teklrn-org.github.io/kilocode/jetbrains/updatePlugins.xml
 ```
 
 RC bundled ZIPs are attached to prereleases for install-from-disk testing, but they do not update the stable custom repository XML.
@@ -154,7 +154,7 @@ RC builds are published to the `eap` channel. To get them in IntelliJ IDEA:
 https://plugins.jetbrains.com/plugins/list?channel=eap&pluginId=28350
 ```
 
-4. Search for **Kilo Code** in the Marketplace tab.
+4. Search for **Teklrn AI** in the Marketplace tab.
 
 ## Manual Recovery
 
@@ -164,7 +164,7 @@ If publish validation says the tag points to the wrong SHA, stop and inspect man
 
 If publish failed after merge, rerun the failed `publish-jetbrains PR #<number>` run if the failure happened before Marketplace accepted the version. Marketplace may reject a duplicate version after a successful publish. If no publish run started, dispatch one from `main`: `gh workflow run publish-jetbrains.yml --ref main -f pr=<number> -f merge_commit=<merge commit SHA>`. Pass `pr` as digits only, with no spaces or `#`; any other value is refused.
 
-If Marketplace publishing succeeded but GitHub Release upload failed, manually create or edit the GitHub Release for the existing tag. Use the reviewed release notes from `packages/kilo-jetbrains/CHANGELOG.md` in the merged release PR.
+If Marketplace publishing succeeded but GitHub Release upload failed, manually create or edit the GitHub Release for the existing tag. Use the reviewed release notes from `packages/teklrn-jetbrains/CHANGELOG.md` in the merged release PR.
 
 If the immediate tag must be created manually because the prepare workflow could not push it, create it at the intended locked `origin/main` commit before merging the release PR:
 
@@ -179,5 +179,5 @@ git push origin jetbrains/v7.3.13
 | Secret or variable | Purpose |
 |---|---|
 | `KILO_MAINTAINER_APP_ID` | Repository variable (not a secret; the app id is public): GitHub App ID used to create/update release PRs and immediate release tags. |
-| `KILO_MAINTAINER_APP_SECRET` | Not read by any workflow. `prepare-jetbrains-release.yml` reads the GitHub App private key from the Kilo STS bundle `ci-kilocode-app-key`, in the `automation` environment (`main` only), and the `jetbrains-pin` job of `publish.yml` from `ci-kilocode-release`, in `release-keys`; see `.github/actions/kilo-credentials/README.md`. |
-| `JETBRAINS_MARKETPLACE_TOKEN`, `JETBRAINS_CERTIFICATE_CHAIN`, `JETBRAINS_PRIVATE_KEY`, `JETBRAINS_PRIVATE_KEY_PASSWORD` | Not read by any workflow. The `publish` job of `publish-jetbrains.yml` reads the Marketplace token, the PEM certificate chain, the PEM private key and its password from the Kilo STS bundle `ci-kilocode-release-jetbrains`, in the `release-jetbrains` environment (`main` only, `workflow_dispatch` only); the `bundle` job of `publish-jetbrains-bundled.yml` reads the signing key, chain and password from the same bundle. The key and the chain are written to mode 0600 files that the Gradle signing task reads through `JETBRAINS_PRIVATE_KEY_FILE` and `JETBRAINS_CERTIFICATE_CHAIN_FILE`; see `.github/actions/kilo-credentials/README.md`. |
+| `KILO_MAINTAINER_APP_SECRET` | Not read by any workflow. `prepare-jetbrains-release.yml` reads the GitHub App private key from the Teklrn STS bundle `ci-kilocode-app-key`, in the `automation` environment (`main` only), and the `jetbrains-pin` job of `publish.yml` from `ci-kilocode-release`, in `release-keys`; see `.github/actions/teklrn-credentials/README.md`. |
+| `JETBRAINS_MARKETPLACE_TOKEN`, `JETBRAINS_CERTIFICATE_CHAIN`, `JETBRAINS_PRIVATE_KEY`, `JETBRAINS_PRIVATE_KEY_PASSWORD` | Not read by any workflow. The `publish` job of `publish-jetbrains.yml` reads the Marketplace token, the PEM certificate chain, the PEM private key and its password from the Teklrn STS bundle `ci-kilocode-release-jetbrains`, in the `release-jetbrains` environment (`main` only, `workflow_dispatch` only); the `bundle` job of `publish-jetbrains-bundled.yml` reads the signing key, chain and password from the same bundle. The key and the chain are written to mode 0600 files that the Gradle signing task reads through `JETBRAINS_PRIVATE_KEY_FILE` and `JETBRAINS_CERTIFICATE_CHAIN_FILE`; see `.github/actions/teklrn-credentials/README.md`. |

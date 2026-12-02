@@ -1,11 +1,11 @@
----
+﻿---
 title: "VS Code Extension Architecture"
-description: "Architecture of the Kilo VS Code extension and Agent Manager"
+description: "Architecture of the Teklrn VS Code extension and Agent Manager"
 ---
 
 # VS Code Extension Architecture
 
-The VS Code extension (`packages/kilo-vscode/`) is a client of [Kilo CLI runtime](/docs/contributing/architecture/cli-runtime). It bundles platform CLI binary, starts one shared editor-owned `kilo serve` server on demand, and drives that server through generated SDK HTTP calls plus global SSE.
+The VS Code extension (`packages/teklrn-vscode/`) is a client of [Teklrn CLI runtime](/docs/contributing/architecture/cli-runtime). It bundles platform CLI binary, starts one shared editor-owned `kilo serve` server on demand, and drives that server through generated SDK HTTP calls plus global SSE.
 
 {% callout type="info" title="Scope" %}
 This page covers extension-host ownership, webview routing, Agent Manager, local terminal paths, recovery, bundled resources, and build outputs. It is not full extension feature inventory.
@@ -15,20 +15,20 @@ This page covers extension-host ownership, webview routing, Agent Manager, local
 
 [CLI Runtime](/docs/contributing/architecture/cli-runtime) defines shared local-server authentication, directory routing, provider routing, persistence, and SSE contracts. This page starts at VS Code client boundary.
 
-Activation creates one `KiloConnectionService`. It owns one `ServerManager`, one active SDK client, and one SSE adapter. `ServerManager` owns child process lifecycle. This editor-owned child is separate from detached local daemon managed by `kilo daemon`.
+Activation creates one `TeklrnConnectionService`. It owns one `ServerManager`, one active SDK client, and one SSE adapter. `ServerManager` owns child process lifecycle. This editor-owned child is separate from detached local daemon managed by `teklrn daemon`.
 
 ```mermaid
 flowchart LR
   subgraph host ["VS Code extension host"]
     consumers["Sidebar, tabs, panels, services"]
-    service["KiloConnectionService"]
+    service["TeklrnConnectionService"]
     manager["ServerManager"]
     sdk["Generated SDK client"]
     sse["SdkSSEAdapter"]
   end
 
   server["bin/kilo serve --port 0"]
-  runtime["Kilo CLI runtime"]
+  runtime["Teklrn CLI runtime"]
 
   consumers --> service
   service --> manager --> server
@@ -40,9 +40,9 @@ flowchart LR
 | Area | Behavior |
 |---|---|
 | Startup | Lazy on client demand; autocomplete prewarm can start server during activation |
-| Binary | Uses extension `bin/kilo`, or `bin/kilo.exe` on Windows |
+| Binary | Uses extension `bin/teklrn`, or `bin/teklrn.exe` on Windows |
 | Port | Starts `kilo serve --port 0`; CLI server prefers `4096`, then asks OS for free port |
-| Authentication | Generates random 32-byte hex password per spawn and passes it as `KILO_SERVER_PASSWORD`; username defaults to `kilo` |
+| Authentication | Generates random 32-byte hex password per spawn and passes it as `KILO_SERVER_PASSWORD`; username defaults to `teklrn` |
 | Reuse | Sidebar, editor tabs, panels, Agent Manager, and host services share active server |
 | Exit | `ServerManager` clears dead child; connection service clears SDK/SSE state and enters error state |
 | Replacement | Later retry or connection attempt starts replacement server |
@@ -67,13 +67,13 @@ Main chat webviews use host-mediated message bridge:
 
 ```text
 webview vscode.postMessage()
-  -> KiloProvider host handler
+  -> TeklrnProvider host handler
   -> generated SDK HTTP request
   -> CLI runtime
   -> /global/event SSE
   -> SdkSSEAdapter
-  -> KiloConnectionService subscribers
-  -> KiloProvider directory/session filtering and stream coalescing
+  -> TeklrnConnectionService subscribers
+  -> TeklrnProvider directory/session filtering and stream coalescing
   -> webview postMessage()
 ```
 
@@ -112,7 +112,7 @@ VS Code extension has two terminal paths:
 | VS Code integrated terminal | VS Code host | Shell terminals and setup-script execution surfaced through editor |
 | CLI PTY WebSocket tab | Agent Manager and `kilo serve` server | Server-created PTY session streamed over loopback WebSocket |
 
-Agent Manager PTY WebSocket URL uses `auth_token=<base64 kilo:password>` query mode because browser WebSocket API cannot attach Basic header. Webview CSP permits loopback HTTP and WebSocket origins for active server port. CLI also exposes scope-bound short-lived PTY ticket API as alternate browser WebSocket auth mode.
+Agent Manager PTY WebSocket URL uses `auth_token=<base64 teklrn:password>` query mode because browser WebSocket API cannot attach Basic header. Webview CSP permits loopback HTTP and WebSocket origins for active server port. CLI also exposes scope-bound short-lived PTY ticket API as alternate browser WebSocket auth mode.
 
 ## Config split
 
@@ -127,13 +127,13 @@ Extension-specific behavior belongs in VS Code settings. Agent runtime behavior 
 
 | Resource | Behavior |
 |---|---|
-| CLI executable | Platform binary under extension `bin/`; Windows uses `kilo.exe` |
+| CLI executable | Platform binary under extension `bin/`; Windows uses `teklrn.exe` |
 | CLI Tree-sitter WASM | Copied under `bin/tree-sitter`; backend spawn sets `KILO_TREE_SITTER_WASM_DIR` |
 | FFmpeg helper | Bundled for supported targets for speech capture; capture code also checks system fallback paths |
 | Empty-window cwd | Uses extension global storage directory when no VS Code workspace folder exists |
 | Empty-window indexing | Sets `KILO_DISABLE_CODEBASE_INDEXING=vscode-no-workspace` so CLI reports indexing disabled |
 
-Speech-to-text captures audio locally, then sends completed recording through shared editor-owned `kilo serve` server to authenticated Kilo Gateway transcription path. It is batch transcription, not direct provider streaming.
+Speech-to-text captures audio locally, then sends completed recording through shared editor-owned `kilo serve` server to authenticated Teklrn Gateway transcription path. It is batch transcription, not direct provider streaming.
 
 ## Recovery
 
@@ -156,20 +156,20 @@ Speech-to-text captures audio locally, then sends completed recording through sh
 | Diff Virtual webview | `webview-ui/diff-virtual/index.tsx` | `dist/diff-virtual.js` |
 | Shared Shiki worker | synthetic worker entry | `dist/shiki-worker.js` |
 
-Extension host bundle targets Node/CommonJS. Browser webviews and shared worker use esbuild browser bundles. Run `bun run typecheck`, `bun run lint`, and targeted unit tests from `packages/kilo-vscode/` after changing this area.
+Extension host bundle targets Node/CommonJS. Browser webviews and shared worker use esbuild browser bundles. Run `bun run typecheck`, `bun run lint`, and targeted unit tests from `packages/teklrn-vscode/` after changing this area.
 
 ## Source map
 
-Paths below are relative to [`Kilo-Org/kilocode`](https://github.com/Kilo-Org/kilocode).
+Paths below are relative to [`Teklrn-Org/kilocode`](https://github.com/Teklrn-Org/kilocode).
 
 | Concern | Source path |
 |---|---|
-| Activation | `packages/kilo-vscode/src/extension.ts` |
-| Editor-owned server child process | `packages/kilo-vscode/src/services/cli-backend/server-manager.ts` |
-| Shared SDK and SSE ownership | `packages/kilo-vscode/src/services/cli-backend/connection-service.ts` |
-| SSE reconnect adapter | `packages/kilo-vscode/src/services/cli-backend/sdk-sse-adapter.ts` |
-| Agent Manager | `packages/kilo-vscode/src/agent-manager/` |
-| Build entries | `packages/kilo-vscode/esbuild.js` |
+| Activation | `packages/teklrn-vscode/src/extension.ts` |
+| Editor-owned server child process | `packages/teklrn-vscode/src/services/cli-backend/server-manager.ts` |
+| Shared SDK and SSE ownership | `packages/teklrn-vscode/src/services/cli-backend/connection-service.ts` |
+| SSE reconnect adapter | `packages/teklrn-vscode/src/services/cli-backend/sdk-sse-adapter.ts` |
+| Agent Manager | `packages/teklrn-vscode/src/agent-manager/` |
+| Build entries | `packages/teklrn-vscode/esbuild.js` |
 
 ## Related pages
 

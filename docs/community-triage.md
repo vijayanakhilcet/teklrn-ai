@@ -1,6 +1,6 @@
-# Community triage
+﻿# Community triage
 
-How we handle pull requests and issues from people outside the Kilo team.
+How we handle pull requests and issues from people outside the Teklrn team.
 
 The goal is simple. Maintainers see the community work that matters, and contributors know what happens next.
 
@@ -34,9 +34,9 @@ The sweep runs the evening before each maintainer slot. Andrea starts Friday and
 
 ## Closing
 
-Only one workflow closes PRs: `kilo-auto-close.yml`. The sweep and the label workflow close and remove nothing. They only add and remove labels, and the sweep posts the queue.
+Only one workflow closes PRs: `teklrn-auto-close.yml`. The sweep and the label workflow close and remove nothing. They only add and remove labels, and the sweep posts the queue.
 
-`kilo-auto-close.yml` runs every day at 06:00 UTC and is controlled by the single variable `KILO_AUTO_CLOSE_ENABLED`:
+`teklrn-auto-close.yml` runs every day at 06:00 UTC and is controlled by the single variable `KILO_AUTO_CLOSE_ENABLED`:
 
 | PR | Closed when |
 |---|---|
@@ -51,11 +51,11 @@ Issues with no activity for 60 days are closed too. A close comment explains the
 
 ### Paused: opencode v2 migration
 
-The team is migrating to opencode v2, and community reviews are paused until further notice. A community PR must not be closed because nobody had time to answer it. So `KILO_AUTO_CLOSE_ENABLED` must be kept set to `false` while the pause lasts. If it is set to `true`, `kilo-auto-close.yml` closes PRs, and the `awaiting-contributor` rule closes them after 14 days with no warning. Any other value, including unset, closes nothing.
+The team is migrating to opencode v2, and community reviews are paused until further notice. A community PR must not be closed because nobody had time to answer it. So `KILO_AUTO_CLOSE_ENABLED` must be kept set to `false` while the pause lasts. If it is set to `true`, `teklrn-auto-close.yml` closes PRs, and the `awaiting-contributor` rule closes them after 14 days with no warning. Any other value, including unset, closes nothing.
 
 - Labels, priorities and the queue keep working.
 - To resume, set the variable to `true` (`gh variable set KILO_AUTO_CLOSE_ENABLED --body true`) and remove this note.
-- To check what would be closed first, run "kilo-auto-close" by hand with "dryRun" ticked.
+- To check what would be closed first, run "teklrn-auto-close" by hand with "dryRun" ticked.
 
 ## Who is a maintainer
 
@@ -63,7 +63,7 @@ An author or commenter is a maintainer when one of these is true:
 
 - GitHub shows them as `OWNER`, `MEMBER` or `COLLABORATOR`.
 - Their login is in `.github/community-maintainers.json`.
-- The sweep only: a Kilo Maintainer app token with `members: read` shows they are in the org.
+- The sweep only: a Teklrn Maintainer app token with `members: read` shows they are in the org.
 
 The label job uses only the first two. It runs on PRs from forks and on issues, so it holds no org credential. The default token cannot see private org members, so they look like normal contributors, and the label job labels their new PRs and issues as community. The next sweep finds them with the member token and removes `community`, `first-time-contributor`, `quick-win` and the status labels from their open PRs and open issues. A `priority:*` label stays. A PR or issue that is closed or merged before the next sweep keeps its labels. If the member token is missing, the sweep fails with a clear message. Org members are never listed in the file.
 
@@ -91,12 +91,12 @@ Set by the workflows:
 | Label | Meaning |
 |---|---|
 | `community` | Author is not a maintainer |
-| `area:vscode`, `area:cli`, `area:agent-manager`, `area:jetbrains`, `area:desktop`, `area:docs`, `area:gateway`, `area:sdk`, `area:ui`, `area:i18n` | Part of the repo. Comes from the title scope (`fix(vscode): ...`), a product name in the title ("Kilo Desktop", "Agent Manager" or "JetBrains"), the changed paths, or the issue "Component" dropdown |
+| `area:vscode`, `area:cli`, `area:agent-manager`, `area:jetbrains`, `area:desktop`, `area:docs`, `area:gateway`, `area:sdk`, `area:ui`, `area:i18n` | Part of the repo. Comes from the title scope (`fix(vscode): ...`), a product name in the title ("Teklrn Desktop", "Agent Manager" or "JetBrains"), the changed paths, or the issue "Component" dropdown |
 | `first-time-contributor` | First contribution to this repo. See [First-time contributors](#first-time-contributors) |
 | `quick-win` | Small, low-risk PR. See [Quick wins](#quick-wins) |
 | `priority:p1`, `priority:p2`, `priority:p3` | Set from the title when a community PR opens. See [Priority](#priority) |
 | `needs-triage` | A maintainer should look: a new PR, or the contributor replied or pushed |
-| `awaiting-contributor` | A maintainer reacted last. After 14 days with no activity, `kilo-auto-close.yml` closes the PR, if closing is on |
+| `awaiting-contributor` | A maintainer reacted last. After 14 days with no activity, `teklrn-auto-close.yml` closes the PR, if closing is on |
 
 Set by hand:
 
@@ -181,12 +181,12 @@ A warm first reply matters most for people who are new here.
 
 - The PR is not a draft, its author is a community member, and it is not waiting for the contributor.
 - The last commit has passing checks, and GitHub reports the PR as mergeable.
-- No changed file is risky: `.github/`, `.kilo/`, `script/`, `patches/`, `packages/kilo-gateway/`, `package.json` or `bun.lock`.
+- No changed file is risky: `.github/`, `.kilo/`, `script/`, `patches/`, `packages/teklrn-gateway/`, `package.json` or `bun.lock`.
 - One of these shapes fits:
 
 | Shape | Rule |
 |---|---|
-| Docs only | Every file is a `.md` or `.mdx` file, or is under `docs/` or `packages/kilo-docs/`. Files under `.kilo/` and `.changeset/` do not count as docs. At most 150 changed lines |
+| Docs only | Every file is a `.md` or `.mdx` file, or is under `docs/` or `packages/teklrn-docs/`. Files under `.kilo/` and `.changeset/` do not count as docs. At most 150 changed lines |
 | Tests only | Every file is a test file. At most 150 changed lines |
 | Small change | At most 50 changed lines in at most 3 files |
 
@@ -203,7 +203,7 @@ When a PR has been `awaiting-contributor` for 14 days with no activity:
 | PR | Result |
 |---|---|
 | Has `keep-open` | Stays open and shows in the digest under "Adopt". Add it to the standup doc and pick an owner |
-| Anything else | Closed by `kilo-auto-close.yml` with a comment, when closing is on. See [Closing](#closing) |
+| Anything else | Closed by `teklrn-auto-close.yml` with a comment, when closing is on. See [Closing](#closing) |
 
 The sweep itself closes nothing and posts no warning comment. The digest shows the days waiting, so a maintainer can still reply before day 14.
 
@@ -262,17 +262,17 @@ New issues get the `community` label, `needs-triage`, `first-time-contributor` f
 
 | Name | Kind | Needed | Purpose |
 |---|---|---|---|
-| `KILO_AUTO_CLOSE_ENABLED` | Variable | No | `true` lets `kilo-auto-close.yml` close PRs and issues. Set to `false` while community reviews are paused |
-| `KILO_MAINTAINER_APP_ID` | Variable | Yes | The Kilo Maintainer app. The sweep mints a token with `members: read` from the app key to find private org members |
+| `KILO_AUTO_CLOSE_ENABLED` | Variable | No | `true` lets `teklrn-auto-close.yml` close PRs and issues. Set to `false` while community reviews are paused |
+| `KILO_MAINTAINER_APP_ID` | Variable | Yes | The Teklrn Maintainer app. The sweep mints a token with `members: read` from the app key to find private org members |
 | `COMMUNITY_TRIAGE_SLACK_CHANNEL` | Variable | No | Channel ID (`C...`) for the bot token. If the variable is unset, the sweep uses the same-named repository secret as a rollback. |
 
-The sweep reads the app key and the Slack credentials from the Kilo STS bundle of `ci-kilocode-community`, in the `automation` environment (see `.github/actions/kilo-credentials/README.md`), not from repository secrets:
+The sweep reads the app key and the Slack credentials from the Teklrn STS bundle of `ci-kilocode-community`, in the `automation` environment (see `.github/actions/teklrn-credentials/README.md`), not from repository secrets:
 
 | Bundle key | Purpose |
 |---|---|
-| `KILOCODE_MAINTAINER_APP_KEY` | Private key of the Kilo Maintainer app, for the member token |
-| `KILOCODE_COMMUNITY_TRIAGE_SLACK_TOKEN` | Slack bot token (`xoxb-`, scope `chat:write`). Posts a summary and threads the lists when the channel is set. The bot must be in the channel |
-| `KILOCODE_COMMUNITY_TRIAGE_SLACK_WEBHOOK` | Posts the whole queue as one message. Used when the channel is not set, or when the bot post fails |
+| `TEKLRNCODE_MAINTAINER_APP_KEY` | Private key of the Teklrn Maintainer app, for the member token |
+| `TEKLRNCODE_COMMUNITY_TRIAGE_SLACK_TOKEN` | Slack bot token (`xoxb-`, scope `chat:write`). Posts a summary and threads the lists when the channel is set. The bot must be in the channel |
+| `TEKLRNCODE_COMMUNITY_TRIAGE_SLACK_WEBHOOK` | Posts the whole queue as one message. Used when the channel is not set, or when the bot post fails |
 
 Labels are created by the workflows, and their color and description are kept in line with the list in the script. Run "Community sweep" once by hand after merge to create them and label the open PRs.
 

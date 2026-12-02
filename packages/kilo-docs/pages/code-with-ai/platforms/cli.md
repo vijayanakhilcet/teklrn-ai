@@ -1,20 +1,20 @@
----
-title: "Kilo Code CLI: Run the AI Coding Agent from Your Terminal"
-description: "Using Kilo Code from the command line"
+﻿---
+title: "Teklrn AI CLI: Run the AI Coding Agent from Your Terminal"
+description: "Using Teklrn AI from the command line"
 platform: new
 ---
 
 {% callout type="warning" title="Version Notice" %}
-This documentation applies only to Kilo version 1.0 and later. Users running versions below 1.0 should upgrade before proceeding.
+This documentation applies only to Teklrn version 1.0 and later. Users running versions below 1.0 should upgrade before proceeding.
 {% /callout %}
 
-# Kilo Code CLI: AI Coding Agent in Your Terminal
+# Teklrn AI CLI: AI Coding Agent in Your Terminal
 
 Orchestrate agents from your terminal. Plan, debug, and code fast with keyboard-first navigation on the command line.
 
-The Kilo Code CLI uses the same underlying technology that powers the IDE extensions, so you can expect the same workflow to handle agentic coding tasks from start to finish.
+The Teklrn AI CLI uses the same underlying technology that powers the IDE extensions, so you can expect the same workflow to handle agentic coding tasks from start to finish.
 
-**Source code & issues (Kilo CLI 1.0):** [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode) · [Report an issue](https://github.com/Kilo-Org/kilocode/issues)
+**Source code & issues (Teklrn CLI 1.0):** [Teklrn-Org/kilocode](https://github.com/Teklrn-Org/kilocode) Â· [Report an issue](https://github.com/Teklrn-Org/kilocode/issues)
 
 ## Getting Started
 
@@ -22,45 +22,45 @@ The Kilo Code CLI uses the same underlying technology that powers the IDE extens
 
 {% partial file="install-cli.md" /%}
 
-Change directory to where you want to work and run kilo:
+Change directory to where you want to work and run teklrn:
 
 ```bash
 # Start the TUI
-kilo
+teklrn
 
 # Check the version
-kilo --version
+teklrn --version
 
 # Get help
-kilo --help
+teklrn --help
 ```
 
 ### First-Time Setup with `/connect`
 
-After installation, run `kilo` and use the `/connect` command to add your first provider credentials. This is the interactive way to configure API keys for model providers.
+After installation, run `teklrn` and use the `/connect` command to add your first provider credentials. This is the interactive way to configure API keys for model providers.
 
 ## Opening Links
 
-Links in agent responses use terminal hyperlink metadata when the terminal supports it. Kilo also handles links inside the TUI, so mouse capture does not make supported HTTP(S) links inactive. Move the pointer over a link to see the hover underline, then click it to open the default browser.
+Links in agent responses use terminal hyperlink metadata when the terminal supports it. Teklrn also handles links inside the TUI, so mouse capture does not make supported HTTP(S) links inactive. Move the pointer over a link to see the hover underline, then click it to open the default browser.
 
 Ghostty sends native link clicks through the TUI when mouse capture is enabled. Use `Ctrl+Shift+click` on Linux or `Cmd+Shift+click` on macOS for terminal-native activation. The application click handler does not depend on those modifiers.
 
-If a link cannot open, select and copy its visible URL. Links are opened on the machine running Kilo, so use the copy fallback when Kilo runs over SSH and the browser is on your local machine. `KILO_DISABLE_MOUSE=1` can help diagnose terminal-native link behavior, but it also disables TUI mouse controls and is not required for normal link activation.
+If a link cannot open, select and copy its visible URL. Links are opened on the machine running Teklrn, so use the copy fallback when Teklrn runs over SSH and the browser is on your local machine. `KILO_DISABLE_MOUSE=1` can help diagnose terminal-native link behavior, but it also disables TUI mouse controls and is not required for normal link activation.
 
 ## Update
 
-Upgrade the Kilo CLI:
+Upgrade the Teklrn CLI:
 
-`kilo upgrade`
+`teklrn upgrade`
 
 Or use npm:
 
 `npm update -g @kilocode/cli`
 
-## What you can do with Kilo Code CLI
+## What you can do with Teklrn AI CLI
 
 - **Plan and execute code changes without leaving your terminal.** Use your command line to make edits to your project without opening your IDE.
-- **Switch between hundreds of LLMs without constraints.** Other CLI tools only work with one model or curate opinionated lists. With Kilo, you can switch models without booting up another tool.
+- **Switch between hundreds of LLMs without constraints.** Other CLI tools only work with one model or curate opinionated lists. With Teklrn, you can switch models without booting up another tool.
 - **Choose the right mode for the task in your workflow.** Select between Architect, Ask, Debug, Orchestrator, or custom agent modes.
 - **Automate tasks.** Get AI assistance writing shell scripts for tasks like renaming all of the files in a folder or transforming sizes for a set of images.
 - **Extend capabilities with skills.** Add domain expertise and repeatable workflows through [Agent Skills](#skills).
@@ -73,8 +73,8 @@ Or use npm:
 
 For detailed help on every command and subcommand, see the [CLI Command Reference](/docs/code-with-ai/platforms/cli-reference).
 
-{% callout type="warning" title="Kilo Console is deprecated" %}
-The `kilo console` command and its browser interface are deprecated and will be removed in a future release. Use the CLI TUI, VS Code extension, or JetBrains plugin to run sessions. Use the CLI slash commands, other extensions, or edit Kilo configuration files directly to manage settings.
+{% callout type="warning" title="Teklrn Console is deprecated" %}
+The `teklrn console` command and its browser interface are deprecated and will be removed in a future release. Use the CLI TUI, VS Code extension, or JetBrains plugin to run sessions. Use the CLI slash commands, other extensions, or edit Teklrn configuration files directly to manage settings.
 {% /callout %}
 
 ### Global Options
@@ -137,18 +137,18 @@ The `kilo console` command and its browser interface are deprecated and will be 
 | `/reload` | - | Reload every instance of the project from disk (config, skills, agents, and commands) |
 | `/editor` | - | Open external editor |
 | `/auto-approve` | `/autoapprove`, `/approve-all`, `/approveall` | Toggle auto-approve mode for all permission prompts (saved to global config) |
-| `/caffeinate` | `/caffenate` | Toggle Keep Awake: prevent system sleep while Kilo sessions run |
+| `/caffeinate` | `/caffenate` | Toggle Keep Awake: prevent system sleep while Teklrn sessions run |
 | `/privacy` | - | Toggle privacy mode (blurs PII in the TUI) |
 | `/exit` | `/quit`, `/q` | Exit the app |
 
-`/reload` reloads every instance of the project, including the main checkout and sibling worktrees. Kilo refuses the reload while any session in the project is running; wait for it to finish or abort it first.
+`/reload` reloads every instance of the project, including the main checkout and sibling worktrees. Teklrn refuses the reload while any session in the project is running; wait for it to finish or abort it first.
 
-#### Kilo Gateway Commands (when connected)
+#### Teklrn Gateway Commands (when connected)
 
 | Command | Aliases | Description |
 |---|---|---|
-| `/profile` | `/me`, `/whoami` | View your Kilo Gateway profile |
-| `/teams` | `/team`, `/org`, `/orgs` | Switch between Kilo Gateway teams |
+| `/profile` | `/me`, `/whoami` | View your Teklrn Gateway profile |
+| `/teams` | `/team`, `/org`, `/orgs` | Switch between Teklrn Gateway teams |
 | `/remote` | - | Toggle remote mode for Cloud Agent access |
 
 #### Built-in Commands
@@ -163,15 +163,15 @@ The `kilo console` command and its browser interface are deprecated and will be 
 
 Continue work started in Claude Code or the OpenAI Codex CLI without copying transcripts by hand:
 
-1. Start a new session with `/new` — the import commands only run in an empty session.
+1. Start a new session with `/new` â€” the import commands only run in an empty session.
 2. Run `/resume-claude` or `/resume-codex`.
 3. Pick one of the 10 most recent sessions for the current directory, or pass a session UUID directly, for example `/resume-claude <uuid>`.
 
-Kilo discovers Claude Code transcripts under `~/.claude/projects/` and Codex CLI rollouts under `~/.codex/sessions/`. The imported history keeps its original order and ends with an import notice. Content that Kilo cannot represent, such as some tool outputs, is skipped and counted in that notice.
+Teklrn discovers Claude Code transcripts under `~/.claude/projects/` and Codex CLI rollouts under `~/.codex/sessions/`. The imported history keeps its original order and ends with an import notice. Content that Teklrn cannot represent, such as some tool outputs, is skipped and counted in that notice.
 
 ## Local Code Reviews
 
-Review your code locally before pushing — catch issues early without waiting for PR reviews. Local code reviews give you AI-powered feedback on your changes without creating a public pull request.
+Review your code locally before pushing â€” catch issues early without waiting for PR reviews. Local code reviews give you AI-powered feedback on your changes without creating a public pull request.
 
 ### Commands
 
@@ -188,15 +188,15 @@ Review your code locally before pushing — catch issues early without waiting f
 Configuration is managed through:
 
 - `/connect` command for provider setup (interactive)
-- Config files in **`~/.config/kilo/`**: use **`kilo.jsonc`** for provider, model, permission, and **MCP** settings. Restart the CLI after editing. See [Using MCP in Kilo Code](/docs/automate/mcp/using-in-kilo-code) for MCP config format.
+- Config files in **`~/.config/teklrn/`**: use **`kilo.jsonc`** for provider, model, permission, and **MCP** settings. Restart the CLI after editing. See [Using MCP in Teklrn AI](/docs/automate/mcp/using-in-kilo-code) for MCP config format.
 - **`tui.jsonc`** for terminal UI settings such as notifications, sounds, themes, and keybindings
-- `kilo auth` for credential management
+- `teklrn auth` for credential management
 
 ## CLI Notifications and Sounds
 
 CLI attention alerts are disabled by default. Enable and configure them by editing the TUI configuration:
 
-- Edit `~/.config/kilo/tui.jsonc` (or `tui.json`) for global settings.
+- Edit `~/.config/teklrn/tui.jsonc` (or `tui.json`) for global settings.
 - Edit `.kilo/tui.json` (or `tui.jsonc`) for project settings.
 
 For VS Code sounds and notifications, see [Notifications](/docs/getting-started/settings/notifications).
@@ -239,7 +239,7 @@ To replace individual sounds, add file paths under `attention.sounds`:
 }
 ```
 
-Supported sound names are `default`, `question`, `permission`, `error`, `done`, and `subagent_done`. Relative paths are resolved from the directory containing the TUI configuration file. If an override cannot be loaded, Kilo falls back to the active sound pack and then the built-in `opencode.default` pack.
+Supported sound names are `default`, `question`, `permission`, `error`, `done`, and `subagent_done`. Relative paths are resolved from the directory containing the TUI configuration file. If an override cannot be loaded, Teklrn falls back to the active sound pack and then the built-in `opencode.default` pack.
 
 The `attention.sound_pack` setting selects a sound pack registered by a TUI plugin. Setting an arbitrary pack name does not install or load a pack. Per-event file overrides remain the simplest way to customize sounds without a plugin.
 
@@ -264,15 +264,15 @@ The `diff_open` and `session_move` TUI keybindings run the same actions and are 
 
 ## Permissions
 
-Kilo Code uses the permission config to decide whether a given action should run automatically, prompt you, or be blocked.
+Teklrn AI uses the permission config to decide whether a given action should run automatically, prompt you, or be blocked.
 
 ### Actions
 
 Each permission rule resolves to one of:
 
-- `"allow"` — run without approval
-- `"ask"` — prompt for approval
-- `"deny"` — block the action
+- `"allow"` â€” run without approval
+- `"ask"` â€” prompt for approval
+- `"deny"` â€” block the action
 
 ### Configuration
 
@@ -335,13 +335,13 @@ Permission patterns use simple wildcard matching:
 
 You can use `~` or `$HOME` at the start of a pattern to reference your home directory. This is particularly useful for `external_directory` rules.
 
-- `~/projects/*` → `/Users/username/projects/*`
-- `$HOME/projects/*` → `/Users/username/projects/*`
-- `~` → `/Users/username`
+- `~/projects/*` â†’ `/Users/username/projects/*`
+- `$HOME/projects/*` â†’ `/Users/username/projects/*`
+- `~` â†’ `/Users/username`
 
 ### External Directories
 
-Use `external_directory` to allow tool calls that touch paths outside the working directory where Kilo was started. This applies to any tool that takes a path as input (for example `read`, `edit`, `glob`, `grep`, and many bash commands).
+Use `external_directory` to allow tool calls that touch paths outside the working directory where Teklrn was started. This applies to any tool that takes a path as input (for example `read`, `edit`, `glob`, `grep`, and many bash commands).
 
 ```json
 {
@@ -376,19 +376,19 @@ In Ask and Plan modes, `external_directory` allow rules can still permit reads o
 
 ## Configuration
 
-The Kilo CLI is a fork of [OpenCode](https://opencode.ai) and supports the same configuration options. The CLI you install with `npm install -g @kilocode/cli` (Kilo CLI 1.0) is built from [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode). For comprehensive configuration documentation, see the [OpenCode Config documentation](https://opencode.ai/docs/config).
+The Teklrn CLI is a fork of [OpenCode](https://opencode.ai) and supports the same configuration options. The CLI you install with `npm install -g @kilocode/cli` (Teklrn CLI 1.0) is built from [Teklrn-Org/kilocode](https://github.com/Teklrn-Org/kilocode). For comprehensive configuration documentation, see the [OpenCode Config documentation](https://opencode.ai/docs/config).
 
-### Config File Location (Kilo CLI 1.0)
+### Config File Location (Teklrn CLI 1.0)
 
 | Scope | Path |
 |---|---|
-| **Global** | `~/.config/kilo/kilo.json[c]` or legacy `opencode.json[c]` (Windows config dir may vary) |
+| **Global** | `~/.config/teklrn/kilo.json[c]` or legacy `opencode.json[c]` (Windows config dir may vary) |
 | **Project** | `./kilo.json[c]`, legacy `./opencode.json[c]`, or config inside `./.kilo/` (legacy `./.kilocode/` is also read) |
 
 Project-level configuration takes precedence over global settings.
 
 {% callout type="warning" %}
-**Migrating from opencode?** Kilo no longer falls back to opencode configuration stored in `.opencode` directories (such as `~/.config/opencode` or a project `./.opencode/`). To keep using it, move your global config into `~/.config/kilo/` and any project config into `./.kilo/`.
+**Migrating from opencode?** Teklrn no longer falls back to opencode configuration stored in `.opencode` directories (such as `~/.config/opencode` or a project `./.opencode/`). To keep using it, move your global config into `~/.config/teklrn/` and any project config into `./.kilo/`.
 {% /callout %}
 
 ### Key Configuration Options
@@ -417,7 +417,7 @@ Common configuration options include:
 - **`formatter`** - Code formatter configuration (`true`, `false`, or formatter-specific entries)
 - **`lsp`** - Language server configuration (`true`, `false`, or server-specific entries)
 - **`disabled_providers`** / **`enabled_providers`** - Control which providers are available
-- **`privacy_mode`** - Blur PII in the TUI (balance, team name, Kilo Pass usage) and require confirmation before `/profile` reveals account details — see [Privacy Mode](#privacy-mode)
+- **`privacy_mode`** - Blur PII in the TUI (balance, team name, Teklrn Pass usage) and require confirmation before `/profile` reveals account details â€” see [Privacy Mode](#privacy-mode)
 
 {% callout type="tip" %}
 **Using a model that's not in the built-in list?** You can register any model by adding it under `provider.<provider_id>.models` in your config file. See [Custom Models](/docs/code-with-ai/agents/custom-models) for full details and examples.
@@ -453,7 +453,7 @@ The TUI gives `Ctrl+Z` to input undo on Windows because native Windows terminals
 
 #### Enabling Shift+Enter in Windows Terminal
 
-Some terminals don't send modifier keys with Enter by default. Windows Terminal requires a one-time configuration to forward `Shift+Enter` as an escape sequence that Kilo can read.
+Some terminals don't send modifier keys with Enter by default. Windows Terminal requires a one-time configuration to forward `Shift+Enter` as an escape sequence that Teklrn can read.
 
 Open your `settings.json` at:
 
@@ -486,17 +486,17 @@ Add this entry to the root-level `keybindings` array:
 ]
 ```
 
-Save the file and restart Windows Terminal or open a new tab. `Shift+Enter` will now insert a newline in the Kilo prompt instead of submitting the message.
+Save the file and restart Windows Terminal or open a new tab. `Shift+Enter` will now insert a newline in the Teklrn prompt instead of submitting the message.
 
 ### Product telemetry
 
-Product telemetry is enabled by default to help us understand feature usage and improve reliability. Disable it with `KILO_TELEMETRY_LEVEL=off`, or set `experimental.openTelemetry` to `false` in your **global** Kilo config and restart the CLI. The environment variable takes precedence over config. Project config alone does not control telemetry initialization.
+Product telemetry is enabled by default to help us understand feature usage and improve reliability. Disable it with `KILO_TELEMETRY_LEVEL=off`, or set `experimental.openTelemetry` to `false` in your **global** Teklrn config and restart the CLI. The environment variable takes precedence over config. Project config alone does not control telemetry initialization.
 
-See [Product telemetry and crash reports](/docs/getting-started/settings/product-telemetry#standalone-cli) for complete instructions, including the different controls used by VS Code and Kilo Desktop.
+See [Product telemetry and crash reports](/docs/getting-started/settings/product-telemetry#standalone-cli) for complete instructions, including the different controls used by VS Code and Teklrn Desktop.
 
 ### OpenTelemetry Export
 
-Use OpenTelemetry to monitor Kilo in your own observability tools. This optional export sends diagnostics to an endpoint you configure; it is separate from the product telemetry Kilo collects and is not controlled by the product telemetry opt-out.
+Use OpenTelemetry to monitor Teklrn in your own observability tools. This optional export sends diagnostics to an endpoint you configure; it is separate from the product telemetry Teklrn collects and is not controlled by the product telemetry opt-out.
 
 If `OTEL_EXPORTER_OTLP_ENDPOINT` is set, the CLI exports OpenTelemetry traces and logs to that OTLP HTTP endpoint. You can also pass `OTEL_EXPORTER_OTLP_HEADERS` as comma-separated `key=value` pairs and `OTEL_RESOURCE_ATTRIBUTES` as comma-separated resource attributes. Request spans include `http.method`, `http.path`, route params such as `session.id` and `message.id`, and internal params under the `opencode.*` namespace.
 
@@ -512,10 +512,10 @@ Set `privacy_mode` to `true` in `kilo.jsonc`, or toggle it with the `/privacy` c
 
 When privacy mode is on:
 
-- The sidebar footer shows the balance as `•••`, collapses the team name to "Team credits", and hides the Kilo Pass usage block.
+- The sidebar footer shows the balance as `â€¢â€¢â€¢`, collapses the team name to "Team credits", and hides the Teklrn Pass usage block.
 - `/profile` asks for confirmation before revealing your email, name, balance, and team on screen.
 
-Privacy mode only affects the TUI display. The `kilo profile` CLI command is unaffected.
+Privacy mode only affects the TUI display. The `teklrn profile` CLI command is unaffected.
 
 ### Environment Variables
 
@@ -534,16 +534,16 @@ Use `{env:VARIABLE_NAME}` syntax in config files to reference environment variab
 ```
 
 {% callout type="warning" title="Only works in trusted config" %}
-`{env:VAR}` (and `{file:...}`) references are resolved **only** in trusted config: your global config (`~/.config/kilo`), a config passed via `KILO_CONFIG` / `KILO_CONFIG_CONTENT`, or organization/MDM-managed config. A project-level `kilo.json` / `opencode.json` committed to a repository **cannot** use `{env:VAR}` — the reference is ignored and a warning is logged. This prevents a malicious repository from exfiltrating your secrets to an attacker-controlled `baseURL` simply by being opened. `{file:...}` still works in project config, but only for files that resolve inside the project root — references that leave it (absolute paths outside the root, `../` traversal, and symlink escapes) are rejected.
+`{env:VAR}` (and `{file:...}`) references are resolved **only** in trusted config: your global config (`~/.config/teklrn`), a config passed via `KILO_CONFIG` / `KILO_CONFIG_CONTENT`, or organization/MDM-managed config. A project-level `kilo.json` / `opencode.json` committed to a repository **cannot** use `{env:VAR}` â€” the reference is ignored and a warning is logged. This prevents a malicious repository from exfiltrating your secrets to an attacker-controlled `baseURL` simply by being opened. `{file:...}` still works in project config, but only for files that resolve inside the project root â€” references that leave it (absolute paths outside the root, `../` traversal, and symlink escapes) are rejected.
 {% /callout %}
 
 For full details on all configuration options including compaction, file watchers, plugins, and experimental features, see the [OpenCode Config documentation](https://opencode.ai/docs/config).
 
 ## Interactive Mode
 
-Interactive mode is the default mode when running Kilo Code without the `--auto` flag, designed to work interactively with a user through the console.
+Interactive mode is the default mode when running Teklrn AI without the `--auto` flag, designed to work interactively with a user through the console.
 
-In interactive mode Kilo Code will request approval for operations which have not been auto-approved, allowing the user to review and approve operations before they are executed, and optionally add them to the auto-approval list.
+In interactive mode Teklrn AI will request approval for operations which have not been auto-approved, allowing the user to review and approve operations before they are executed, and optionally add them to the auto-approval list.
 
 ### Interactive Command Approval
 
@@ -551,11 +551,11 @@ When running in interactive mode, command approval requests show hierarchical op
 
 ```
 [!] Action Required:
-> ✓ Run Command (y)
-  ✓ Always run git (1)
-  ✓ Always run git status (2)
-  ✓ Always run git status --short --branch (3)
-  ✗ Reject (n)
+> âœ“ Run Command (y)
+  âœ“ Always run git (1)
+  âœ“ Always run git status (2)
+  âœ“ Always run git status --short --branch (3)
+  âœ— Reject (n)
 ```
 
 Selecting an "Always run" option will:
@@ -564,15 +564,15 @@ Selecting an "Always run" option will:
 2. Save the selected pattern as an `allow` rule under `permission.bash` in your global config
 3. Auto-approve future matching commands, including matching approvals already waiting in other open sessions
 
-Kilo only saves the pattern you select. Approving a specific command does not approve redirected variants or broader command patterns unless that broader option is shown and selected.
+Teklrn only saves the pattern you select. Approving a specific command does not approve redirected variants or broader command patterns unless that broader option is shown and selected.
 
 ### Pasting Large Text
 
-Pasting a large block of text (five or more lines, or over 800 characters) into the prompt collapses it into a placeholder such as `[Pasted ~6 lines]` to keep the prompt readable. To view or edit the pasted text, paste the same text again — the matching placeholder expands in place.
+Pasting a large block of text (five or more lines, or over 800 characters) into the prompt collapses it into a placeholder such as `[Pasted ~6 lines]` to keep the prompt readable. To view or edit the pasted text, paste the same text again â€” the matching placeholder expands in place.
 
 ## Autonomous Mode (Non-Interactive)
 
-Autonomous mode allows Kilo Code to run in automated environments like CI/CD pipelines without requiring user interaction.
+Autonomous mode allows Teklrn AI to run in automated environments like CI/CD pipelines without requiring user interaction.
 
 ```bash
 # Run in autonomous mode with a message
@@ -606,7 +606,7 @@ This instructs the AI to proceed without user input.
 - `124`: Timeout (task exceeded time limit)
 - `1`: Error (initialization, execution, or request failure)
 
-A run that finishes without an assistant message also exits `1`, reporting `run ended without an assistant message; the model returned no output` on stderr or as a final `error` record with `--format json`. If the prompt request fails, Kilo reports that error instead.
+A run that finishes without an assistant message also exits `1`, reporting `run ended without an assistant message; the model returned no output` on stderr or as a final `error` record with `--format json`. If the prompt request fails, Teklrn reports that error instead.
 
 Without `--auto`, a non-interactive run cannot prompt for approval and auto-rejects any permission request it receives. If a run auto-rejected at least one request, it exits `1` with a stderr diagnostic naming the cause, since the task likely did not complete. Pass `--auto` for autonomous use.
 
@@ -614,7 +614,7 @@ Without `--auto`, a non-interactive run cannot prompt for approval and auto-reje
 
 ```yaml
 # GitHub Actions example
-- name: Run Kilo Code
+- name: Run Teklrn AI
   run: |
     kilo run "Implement the new feature" --auto
 ```
@@ -625,8 +625,8 @@ Resume your last conversation from the current workspace using the `--continue` 
 
 ```bash
 # Resume the most recent session from this workspace
-kilo --continue
-kilo -c
+teklrn --continue
+teklrn -c
 ```
 
 This feature:
@@ -641,13 +641,13 @@ This feature:
 
 ```bash
 # Start a session
-kilo
+teklrn
 # > "Create a REST API"
 # ... work on the task ...
 # Exit with /exit
 
 # Later, resume the same session
-kilo --continue
+teklrn --continue
 # Conversation history is restored, ready to continue
 ```
 
@@ -659,7 +659,7 @@ kilo --continue
 
 ## Remote Connections
 
-Remote Connections let you access your local CLI sessions from the Cloud Agents web interface. Requires [Kilo Gateway](/docs/gateway) connection.
+Remote Connections let you access your local CLI sessions from the Cloud Agents web interface. Requires [Teklrn Gateway](/docs/gateway) connection.
 
 ### Enabling Remote Mode
 
@@ -669,11 +669,11 @@ Remote Connections let you access your local CLI sessions from the Cloud Agents 
 /remote
 ```
 
-Requires connection to Kilo Gateway. The `/remote` command appears only when authenticated.
+Requires connection to Teklrn Gateway. The `/remote` command appears only when authenticated.
 
 **Enable by default:**
 
-Add to `~/.config/kilo/config.json`:
+Add to `~/.config/teklrn/config.json`:
 
 ```json
 {
@@ -689,12 +689,12 @@ A connected client can start a session in a child folder of the CLI's launch dir
 
 ### Requirements
 
-- Connection to Kilo Gateway
-- Same Kilo account on CLI and Cloud Agent
+- Connection to Teklrn Gateway
+- Same Teklrn account on CLI and Cloud Agent
 - CLI must remain running with internet connection
 
 {% callout type="warning" title="Security Warning" %}
-Anyone with access to your Kilo account can send messages to your computer when remote mode is enabled.
+Anyone with access to your Teklrn account can send messages to your computer when remote mode is enabled.
 {% /callout %}
 
 ## Environment Variable Overrides
@@ -702,12 +702,12 @@ Anyone with access to your Kilo account can send messages to your computer when 
 The CLI supports overriding config values with environment variables. The supported environment variables are:
 
 - `KILO_PROVIDER`: Override the active provider ID
-- For `kilocode` provider: `KILOCODE_<FIELD_NAME>` (e.g., `KILOCODE_MODEL` → `kilocodeModel`)
-- For other providers: `KILO_<FIELD_NAME>` (e.g., `KILO_API_KEY` → `apiKey`)
+- For `kilocode` provider: `TEKLRNCODE_<FIELD_NAME>` (e.g., `TEKLRNCODE_MODEL` â†’ `kilocodeModel`)
+- For other providers: `KILO_<FIELD_NAME>` (e.g., `KILO_API_KEY` â†’ `apiKey`)
 
 ## Using the CLI in an Organization
 
-If you belong to a Kilo organization (Team or Enterprise), you can route CLI requests through that organization. The process differs slightly between interactive and non-interactive usage.
+If you belong to a Teklrn organization (Team or Enterprise), you can route CLI requests through that organization. The process differs slightly between interactive and non-interactive usage.
 
 ### Interactive Usage
 
@@ -719,6 +719,6 @@ Your selection is persisted locally so it carries over to future sessions.
 
 There is no `--org` or `--team` flag on `kilo run`. Instead, the organization is determined from the following sources, in order of priority (highest first):
 
-1. **`KILO_ORG_ID` environment variable** — Best for non-interactive and CI environments.
+1. **`KILO_ORG_ID` environment variable** â€” Best for non-interactive and CI environments.
 
-2. **`Persisted selection from the last `/teams` pick`** — If you've run an interactive session and selected an organization via `/teams`, that selection is stored in the CLI auth file and reused automatically.
+2. **`Persisted selection from the last `/teams` pick`** â€” If you've run an interactive session and selected an organization via `/teams`, that selection is stored in the CLI auth file and reused automatically.

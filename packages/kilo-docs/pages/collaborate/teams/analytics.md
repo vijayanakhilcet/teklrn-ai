@@ -1,20 +1,20 @@
----
+﻿---
 title: "Analytics"
 description: "Track team usage and performance analytics"
 ---
 
 # Analytics
 
-Using Kilo seats with an Enterprise or Teams subscription provides detailed usage analytics to help you monitor and understand your organization’s AI usage patterns, costs, and activity through the Kilo Gateway provider.
+Using Teklrn seats with an Enterprise or Teams subscription provides detailed usage analytics to help you monitor and understand your organizationâ€™s AI usage patterns, costs, and activity through the Teklrn Gateway provider.
 
 ## Analytics Dashboard Overview
 
-Access your organization’s usage analytics through the **Usage Details** section in your dashboard. The analytics show comprehensive data about your team's usage of the Kilo Gateway provider.
+Access your organizationâ€™s usage analytics through the **Usage Details** section in your dashboard. The analytics show comprehensive data about your team's usage of the Teklrn Gateway provider.
 
 {% callout type="info" title="Usage Scope" %}
-This usage overview includes all of your usage of the Kilo Gateway provider. It does **NOT** include any usage made via the Kilo Code extension to other, non-Kilo Code providers. You can choose which API provider to use from the extension's main settings page.
+This usage overview includes all of your usage of the Teklrn Gateway provider. It does **NOT** include any usage made via the Teklrn AI extension to other, non-Teklrn AI providers. You can choose which API provider to use from the extension's main settings page.
 
-Sign in with ChatGPT requests routed through Kilo are included. Filter **Usage → Provider → `openai-chatgpt`** to isolate those requests and token totals. Cost is **$0** for every Sign in with ChatGPT request.
+Sign in with ChatGPT requests routed through Teklrn are included. Filter **Usage â†’ Provider â†’ `openai-chatgpt`** to isolate those requests and token totals. Cost is **$0** for every Sign in with ChatGPT request.
 {% /callout %}
 
 ## Analytics API
@@ -139,7 +139,7 @@ All costs are displayed in USD with detailed precision, helping you:
 
 ## Request Logs
 
-Owners, Admins, and Billing Managers can open **Request Logs** from the organization sidebar to inspect individual Kilo Gateway requests. The **Requests** tab lists the organization's requests from the hour before the selected start time, newest first, showing the time, user, model, provider, cost, input and output tokens, and whether the request used a user's own key (BYOK). Filter by start time, user, or model prefix, and select a request to see how it was routed. When a BYOK request failed over between keys, the routing detail lists every attempt in order, with each attempt's provider, HTTP status, and whether it failed over or served the request.
+Owners, Admins, and Billing Managers can open **Request Logs** from the organization sidebar to inspect individual Teklrn Gateway requests. The **Requests** tab lists the organization's requests from the hour before the selected start time, newest first, showing the time, user, model, provider, cost, input and output tokens, and whether the request used a user's own key (BYOK). Filter by start time, user, or model prefix, and select a request to see how it was routed. When a BYOK request failed over between keys, the routing detail lists every attempt in order, with each attempt's provider, HTTP status, and whether it failed over or served the request.
 
 Request Logs are available to every organization. If your organization has Enkrypt enabled, an **Enkrypt** tab appears next to **Requests**.
 

@@ -1,38 +1,38 @@
-<p align="center">
-  <a href="../README.md">English</a> | <a href="README.zh.md">简体中文</a> | <a href="README.zht.md">繁體中文</a> | <a href="README.ko.md">한국어</a> | <a href="README.de.md">Deutsch</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.it.md">Italiano</a> | <a href="README.da.md">Dansk</a> | <a href="README.ja.md">日本語</a> | Polski | <a href="README.ru.md">Русский</a> | <a href="README.bs.md">Bosanski</a> | <a href="README.ar.md">العربية</a> | <a href="README.no.md">Norsk</a> | <a href="README.br.md">Português (Brasil)</a> | <a href="README.th.md">ไทย</a> | <a href="README.tr.md">Türkçe</a> | <a href="README.uk.md">Українська</a> | <a href="README.bn.md">বাংলা</a> | <a href="README.gr.md">Ελληνικά</a> | <a href="README.vi.md">Tiếng Việt</a>
+﻿<p align="center">
+  <a href="../README.md">English</a> | <a href="README.zh.md">ç®€ä½“ä¸­æ–‡</a> | <a href="README.zht.md">ç¹é«”ä¸­æ–‡</a> | <a href="README.ko.md">í•œêµ­ì–´</a> | <a href="README.de.md">Deutsch</a> | <a href="README.es.md">EspaÃ±ol</a> | <a href="README.fr.md">FranÃ§ais</a> | <a href="README.it.md">Italiano</a> | <a href="README.da.md">Dansk</a> | <a href="README.ja.md">æ—¥æœ¬èªž</a> | Polski | <a href="README.ru.md">Ð ÑƒÑÑÐºÐ¸Ð¹</a> | <a href="README.bs.md">Bosanski</a> | <a href="README.ar.md">Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©</a> | <a href="README.no.md">Norsk</a> | <a href="README.br.md">PortuguÃªs (Brasil)</a> | <a href="README.th.md">à¹„à¸—à¸¢</a> | <a href="README.tr.md">TÃ¼rkÃ§e</a> | <a href="README.uk.md">Ð£ÐºÑ€Ð°Ñ—Ð½ÑÑŒÐºÐ°</a> | <a href="README.bn.md">à¦¬à¦¾à¦‚à¦²à¦¾</a> | <a href="README.gr.md">Î•Î»Î»Î·Î½Î¹ÎºÎ¬</a> | <a href="README.vi.md">Tiáº¿ng Viá»‡t</a>
 </p>
 
 <p align="center">
-  <a href="https://kilo.ai"><img width="250" alt="Kilo Code logo" src="https://github.com/user-attachments/assets/bdb0c174-b9fd-40ad-a47b-f3aab9b54e8d" /></a>
+  <a href="https://teklrn.ai"><img width="250" alt="Teklrn AI logo" src="https://github.com/user-attachments/assets/bdb0c174-b9fd-40ad-a47b-f3aab9b54e8d" /></a>
 </p>
 
-<p align="center">Open source'owy agent kodujący do pracy z AI w VS Code, JetBrains lub CLI.</p>
+<p align="center">Open source'owy agent kodujÄ…cy do pracy z AI w VS Code, JetBrains lub CLI.</p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code"><img src="https://raster.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace" height="20"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=kilocode.Teklrn-Code"><img src="https://raster.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace" height="20"></a>
   <a href="https://www.npmjs.com/package/@kilocode/cli"><img alt="npm" src="https://raster.shields.io/npm/v/@kilocode/cli?style=flat" height="20" /></a>
   <a href="https://x.com/kilocode"><img src="https://raster.shields.io/badge/kilocode-000000?style=flat&logo=x&logoColor=white" alt="X (Twitter)" height="20"></a>
   <a href="https://blog.kilo.ai"><img src="https://raster.shields.io/badge/Blog-555?style=flat&logo=substack&logoColor=white" alt="Blog" height="20"></a>
-  <a href="https://kilo.ai/discord"><img src="https://raster.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord" height="20"></a>
+  <a href="https://teklrn.ai/discord"><img src="https://raster.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord" height="20"></a>
   <a href="https://www.reddit.com/r/kilocode/"><img src="https://raster.shields.io/badge/Join%20r%2Fkilocode-D84315?style=flat&logo=reddit&logoColor=white" alt="Reddit" height="20"></a>
 </p>
 
-![Kilo-in-VS-Code-and-CLI](https://github.com/user-attachments/assets/0536ca59-ed81-4512-9e05-d186187a1b52)
+![Teklrn-in-VS-Code-and-CLI](https://github.com/user-attachments/assets/0536ca59-ed81-4512-9e05-d186187a1b52)
 
 ---
 
-Kilo Code to agent kodujący z AI, który działa wszędzie tam, gdzie pracujesz: w [VS Code](https://kilo.ai/landing/vs-code), [JetBrains](https://kilo.ai/features/jetbrains-native) i [CLI](https://kilo.ai/cli). Jest open source i ma otwarte ceny. Wybierasz spośród ponad 500 modeli, przełączasz się między nimi w trakcie zadania i płacisz stawkę dostawcy modelu bez narzutów. Do rozpoczęcia nie są wymagane klucze API.
+Teklrn AI to agent kodujÄ…cy z AI, ktÃ³ry dziaÅ‚a wszÄ™dzie tam, gdzie pracujesz: w [VS Code](https://teklrn.ai/landing/vs-code), [JetBrains](https://teklrn.ai/features/jetbrains-native) i [CLI](https://teklrn.ai/cli). Jest open source i ma otwarte ceny. Wybierasz spoÅ›rÃ³d ponad 500 modeli, przeÅ‚Ä…czasz siÄ™ miÄ™dzy nimi w trakcie zadania i pÅ‚acisz stawkÄ™ dostawcy modelu bez narzutÃ³w. Do rozpoczÄ™cia nie sÄ… wymagane klucze API.
 
 ### Instalacja
 
-Wybierz, gdzie chcesz uruchomić Kilo.
+Wybierz, gdzie chcesz uruchomiÄ‡ Teklrn.
 
 <details open>
 <summary><strong>VS Code</strong></summary>
 
 <br>
 
-Zainstaluj bezpośrednio [rozszerzenie Kilo Code](vscode:extension/kilocode.kilo-code) albo pobierz je z [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code). Utwórz konto, a otrzymasz dostęp do ponad 500 modeli, w tym GPT-5.5, Claude Opus 4.7, Claude Sonnet 4.6 i Gemini 3.1 Pro Preview, wszystkie w cenach dostawców.
+Zainstaluj bezpoÅ›rednio [rozszerzenie Teklrn AI](vscode:extension/kilocode.kilo-code) albo pobierz je z [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kilocode.Teklrn-Code). UtwÃ³rz konto, a otrzymasz dostÄ™p do ponad 500 modeli, w tym GPT-5.5, Claude Opus 4.7, Claude Sonnet 4.6 i Gemini 3.1 Pro Preview, wszystkie w cenach dostawcÃ³w.
 
 </details>
 
@@ -46,7 +46,7 @@ Zainstaluj bezpośrednio [rozszerzenie Kilo Code](vscode:extension/kilocode.kilo
 npm install -g @kilocode/cli
 
 # curl
-curl -fsSL https://kilo.ai/cli/install | bash
+curl -fsSL https://teklrn.ai/cli/install | bash
 
 # pnpm
 pnpm add -g @kilocode/cli
@@ -55,13 +55,13 @@ pnpm add -g @kilocode/cli
 bun add -g @kilocode/cli
 
 # Homebrew (macOS / Linux)
-brew install Kilo-Org/tap/kilo
+brew install Teklrn-Org/tap/teklrn
 
 # Arch Linux (AUR)
-paru -S kilo-bin
+paru -S teklrn-bin
 ```
 
-Następnie uruchom `kilo` w dowolnym katalogu projektu.
+NastÄ™pnie uruchom `teklrn` w dowolnym katalogu projektu.
 
 </details>
 
@@ -70,7 +70,7 @@ Następnie uruchom `kilo` w dowolnym katalogu projektu.
 
 <br>
 
-Zainstaluj [plugin Kilo Code](https://plugins.jetbrains.com/plugin/28350-kilo-code) z JetBrains Marketplace albo wyszukaj "Kilo Code" w `Settings → Plugins` w dowolnym IDE JetBrains.
+Zainstaluj [plugin Teklrn AI](https://plugins.jetbrains.com/plugin/28350-kilo-code) z JetBrains Marketplace albo wyszukaj "Teklrn AI" w `Settings â†’ Plugins` w dowolnym IDE JetBrains.
 
 </details>
 
@@ -79,90 +79,90 @@ Zainstaluj [plugin Kilo Code](https://plugins.jetbrains.com/plugin/28350-kilo-co
 
 <br>
 
-Uruchom Kilo z poziomu przeglądarki, bez lokalnej maszyny, na [app.kilo.ai/cloud](https://app.kilo.ai/cloud).
+Uruchom Teklrn z poziomu przeglÄ…darki, bez lokalnej maszyny, na [app.kilo.ai/cloud](https://app.kilo.ai/cloud).
 
 </details>
 
 <details>
-<summary><strong>Przeglądy kodu</strong></summary>
+<summary><strong>PrzeglÄ…dy kodu</strong></summary>
 
 <br>
 
-Skonfiguruj automatyczne przeglądy kodu AI dla swoich pull requestów na [app.kilo.ai/code-reviews](https://app.kilo.ai/code-reviews).
+Skonfiguruj automatyczne przeglÄ…dy kodu AI dla swoich pull requestÃ³w na [app.kilo.ai/code-reviews](https://app.kilo.ai/code-reviews).
 
 </details>
 
 <details>
 <summary>Zainstaluj CLI z GitHub Releases (pliki binarne)</summary>
 
-Pobierz najnowszy plik binarny ze [strony Releases](https://github.com/Kilo-Org/kilocode/releases).
+Pobierz najnowszy plik binarny ze [strony Releases](https://github.com/Teklrn-Org/kilocode/releases).
 
-| Platforma | Zasób |
+| Platforma | ZasÃ³b |
 |---|---|
-| Windows (większość PC) | `kilo-windows-x64.zip` |
-| macOS (Apple Silicon) | `kilo-darwin-arm64.zip` |
-| macOS (Intel) | `kilo-darwin-x64.zip` |
-| Linux x64 | `kilo-linux-x64.tar.gz` |
-| Linux ARM | `kilo-linux-arm64.tar.gz` |
+| Windows (wiÄ™kszoÅ›Ä‡ PC) | `teklrn-windows-x64.zip` |
+| macOS (Apple Silicon) | `teklrn-darwin-arm64.zip` |
+| macOS (Intel) | `teklrn-darwin-x64.zip` |
+| Linux x64 | `teklrn-linux-x64.tar.gz` |
+| Linux ARM | `teklrn-linux-arm64.tar.gz` |
 
-Uwagi: `x64-baseline` to build zgodności dla starszych CPU bez AVX. `musl` to statycznie linkowany build dla Alpine lub minimalnych obrazów Docker bez glibc. `kilo-vscode-*.vsix` to pakiet rozszerzenia VS Code, nie CLI. Archiwa `Source code` służą do budowania ze źródeł.
+Uwagi: `x64-baseline` to build zgodnoÅ›ci dla starszych CPU bez AVX. `musl` to statycznie linkowany build dla Alpine lub minimalnych obrazÃ³w Docker bez glibc. `teklrn-vscode-*.vsix` to pakiet rozszerzenia VS Code, nie CLI. Archiwa `Source code` sÅ‚uÅ¼Ä… do budowania ze ÅºrÃ³deÅ‚.
 
 </details>
 
 ### Agents
 
-Kilo zawiera wyspecjalizowane agents, między którymi możesz przełączać się zależnie od zadania. Możesz też tworzyć własne niestandardowe agents.
+Teklrn zawiera wyspecjalizowane agents, miÄ™dzy ktÃ³rymi moÅ¼esz przeÅ‚Ä…czaÄ‡ siÄ™ zaleÅ¼nie od zadania. MoÅ¼esz teÅ¼ tworzyÄ‡ wÅ‚asne niestandardowe agents.
 
-- **Code** - Domyślny. Implementuje i edytuje kod z języka naturalnego.
-- **Plan** - Projektuje architekturę i pisze plany implementacji przed napisaniem kodu.
-- **Ask** - Odpowiada na pytania o bazę kodu bez modyfikowania plików.
-- **Debug** - Diagnozuje i śledzi problemy.
-- **Review** - Przegląda zmiany i wykrywa problemy z wydajnością, bezpieczeństwem, stylem i pokryciem testami.
+- **Code** - DomyÅ›lny. Implementuje i edytuje kod z jÄ™zyka naturalnego.
+- **Plan** - Projektuje architekturÄ™ i pisze plany implementacji przed napisaniem kodu.
+- **Ask** - Odpowiada na pytania o bazÄ™ kodu bez modyfikowania plikÃ³w.
+- **Debug** - Diagnozuje i Å›ledzi problemy.
+- **Review** - PrzeglÄ…da zmiany i wykrywa problemy z wydajnoÅ›ciÄ…, bezpieczeÅ„stwem, stylem i pokryciem testami.
 
-Dowiedz się więcej o [agents i niestandardowych agents](https://kilo.ai/docs/code-with-ai/agents/using-agents).
+Dowiedz siÄ™ wiÄ™cej o [agents i niestandardowych agents](https://teklrn.ai/docs/code-with-ai/agents/using-agents).
 
 ### Co robi
 
-- **Generowanie kodu** z języka naturalnego, w wielu plikach.
-- **Autouzupełnianie inline** z sugestiami ghost-text i akceptacją przez Tab.
-- **Samokontrola**, dzięki której agent sprawdza i poprawia własną pracę.
-- **Sterowanie terminalem i przeglądarką** do uruchamiania poleceń i automatyzacji webu.
-- **Marketplace MCP** do znajdowania i podłączania serwerów MCP rozszerzających możliwości agenta.
-- **Ponad 500 modeli** z przełączaniem w trakcie zadania, aby dopasować opóźnienie, koszt i rozumowanie do pracy.
+- **Generowanie kodu** z jÄ™zyka naturalnego, w wielu plikach.
+- **AutouzupeÅ‚nianie inline** z sugestiami ghost-text i akceptacjÄ… przez Tab.
+- **Samokontrola**, dziÄ™ki ktÃ³rej agent sprawdza i poprawia wÅ‚asnÄ… pracÄ™.
+- **Sterowanie terminalem i przeglÄ…darkÄ…** do uruchamiania poleceÅ„ i automatyzacji webu.
+- **Marketplace MCP** do znajdowania i podÅ‚Ä…czania serwerÃ³w MCP rozszerzajÄ…cych moÅ¼liwoÅ›ci agenta.
+- **Ponad 500 modeli** z przeÅ‚Ä…czaniem w trakcie zadania, aby dopasowaÄ‡ opÃ³Åºnienie, koszt i rozumowanie do pracy.
 
 ### Tryb autonomiczny (CI/CD)
 
-Uruchom `kilo run` z `--auto`, aby działać w pełni autonomicznie bez promptów, z myślą o pipeline'ach CI/CD:
+Uruchom `kilo run` z `--auto`, aby dziaÅ‚aÄ‡ w peÅ‚ni autonomicznie bez promptÃ³w, z myÅ›lÄ… o pipeline'ach CI/CD:
 
 ```bash
 kilo run --auto "run tests and fix any failures"
 ```
 
-`--auto` wyłącza wszystkie pytania o uprawnienia i pozwala agentowi wykonywać dowolne działania bez potwierdzenia. Używaj tylko w zaufanych środowiskach.
+`--auto` wyÅ‚Ä…cza wszystkie pytania o uprawnienia i pozwala agentowi wykonywaÄ‡ dowolne dziaÅ‚ania bez potwierdzenia. UÅ¼ywaj tylko w zaufanych Å›rodowiskach.
 
 ### Dokumentacja
 
-Konfigurację i wszystko inne znajdziesz w [dokumentacji](https://kilo.ai/docs).
+KonfiguracjÄ™ i wszystko inne znajdziesz w [dokumentacji](https://teklrn.ai/docs).
 
-### Wkład
+### WkÅ‚ad
 
-Zapraszamy do wkładu programistów, autorów i wszystkich innych. Zacznij od [Contributing Guide](/CONTRIBUTING.md), aby skonfigurować środowisko, poznać standardy kodowania i sposób otwierania pull requestów. Zobacz [RELEASING.md](../RELEASING.md) dla procesu wydawania rozszerzenia VS Code i CLI oraz [packages/kilo-jetbrains/RELEASING.md](../packages/kilo-jetbrains/RELEASING.md) dla pluginu JetBrains.
+Zapraszamy do wkÅ‚adu programistÃ³w, autorÃ³w i wszystkich innych. Zacznij od [Contributing Guide](/CONTRIBUTING.md), aby skonfigurowaÄ‡ Å›rodowisko, poznaÄ‡ standardy kodowania i sposÃ³b otwierania pull requestÃ³w. Zobacz [RELEASING.md](../RELEASING.md) dla procesu wydawania rozszerzenia VS Code i CLI oraz [packages/teklrn-jetbrains/RELEASING.md](../packages/teklrn-jetbrains/RELEASING.md) dla pluginu JetBrains.
 
-Przed zaangażowaniem przeczytaj nasz [Code of Conduct](/CODE_OF_CONDUCT.md).
+Przed zaangaÅ¼owaniem przeczytaj nasz [Code of Conduct](/CODE_OF_CONDUCT.md).
 
 ### Licencja
 
-MIT. Możesz używać, modyfikować i dystrybuować ten kod, również komercyjnie, o ile zachowasz informacje o autorstwie i licencji. Zobacz [License](/LICENSE).
+MIT. MoÅ¼esz uÅ¼ywaÄ‡, modyfikowaÄ‡ i dystrybuowaÄ‡ ten kod, rÃ³wnieÅ¼ komercyjnie, o ile zachowasz informacje o autorstwie i licencji. Zobacz [License](/LICENSE).
 
 ### FAQ
 
 <details>
-<summary>Skąd pochodzi Kilo CLI?</summary>
+<summary>SkÄ…d pochodzi Teklrn CLI?</summary>
 
-Kilo CLI jest forkiem [OpenCode](https://github.com/anomalyco/opencode), rozszerzonym do działania w platformie agentic engineering Kilo.
+Teklrn CLI jest forkiem [OpenCode](https://github.com/anomalyco/opencode), rozszerzonym do dziaÅ‚ania w platformie agentic engineering Teklrn.
 
 </details>
 
 ---
 
-**Dołącz do społeczności** [Discord](https://kilo.ai/discord) | [X](https://x.com/kilocode) | [Reddit](https://www.reddit.com/r/kilocode/)
+**DoÅ‚Ä…cz do spoÅ‚ecznoÅ›ci** [Discord](https://teklrn.ai/discord) | [X](https://x.com/kilocode) | [Reddit](https://www.reddit.com/r/kilocode/)

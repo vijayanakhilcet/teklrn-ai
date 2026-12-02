@@ -1,30 +1,30 @@
-# Building for the Kilo Ecosystem
+﻿# Building for the Teklrn Ecosystem
 
 ## Community Branding Guidelines
 
-We love seeing what the community builds on top of Kilo! To help you launch your projects while protecting the clarity of the Kilo brand, we ask that you follow these guidelines for naming and assets.
+We love seeing what the community builds on top of Teklrn! To help you launch your projects while protecting the clarity of the Teklrn brand, we ask that you follow these guidelines for naming and assets.
 
 ## Naming Community Products
 
-If you are creating an integration, plugin, or derivative tool for the Kilo ecosystem and would like to use the Kilo name, please use the following naming format: **'[Your Product Name] for Kilo'**.
+If you are creating an integration, plugin, or derivative tool for the Teklrn ecosystem and would like to use the Teklrn name, please use the following naming format: **'[Your Product Name] for Teklrn'**.
 
 This naming convention is important because it ensures:
 
-- **Independence:** The product is recognized as an independent project, not officially connected to Kilo as a company.
-- **Maintenance:** Users understand the product is maintained and supported by you (the community creator), not the core Kilo team.
-- **Clarity:** New users can easily distinguish between official Kilo releases and the diverse range of community-built integrations.
+- **Independence:** The product is recognized as an independent project, not officially connected to Teklrn as a company.
+- **Maintenance:** Users understand the product is maintained and supported by you (the community creator), not the core Teklrn team.
+- **Clarity:** New users can easily distinguish between official Teklrn releases and the diverse range of community-built integrations.
 
 ## Maintenance Expectations
 
-To ensure a high-quality experience for all users, we ask that maintainers using the Kilo name commit to keeping their projects active and aligned with the current ecosystem. Specifically, we expect community projects to:
+To ensure a high-quality experience for all users, we ask that maintainers using the Teklrn name commit to keeping their projects active and aligned with the current ecosystem. Specifically, we expect community projects to:
 
-- **Conduct Monthly Compatibility Checks:** Verify that the integration remains functional with the latest Kilo versions and APIs at least once per month.
+- **Conduct Monthly Compatibility Checks:** Verify that the integration remains functional with the latest Teklrn versions and APIs at least once per month.
 - **Proactive Updates:** Address breaking changes promptly when core platform updates impact your project's functionality.
 - **Responsive Support:** Maintain a reasonable timeframe for responding to critical bugs or security reports from users.
-- **Version Documentation:** Clearly state which versions of Kilo are supported and list any known limitations or requirements.
+- **Version Documentation:** Clearly state which versions of Teklrn are supported and list any known limitations or requirements.
 
-Note: Projects that become abandoned, unmaintained, or persistently incompatible may be asked to remove the "Kilo" name to prevent user frustration and ensure the ecosystem remains reliable.
+Note: Projects that become abandoned, unmaintained, or persistently incompatible may be asked to remove the "Teklrn" name to prevent user frustration and ensure the ecosystem remains reliable.
 
 ## Brand Assets & Logos
 
-Developers are welcome to use any logos available in our open-source repositories to help identify their project's compatibility with Kilo. Please ensure they are used to indicate association or compatibility (e.g., "Works with Kilo") and not in a way that suggests the project is an official Kilo product.
+Developers are welcome to use any logos available in our open-source repositories to help identify their project's compatibility with Teklrn. Please ensure they are used to indicate association or compatibility (e.g., "Works with Teklrn") and not in a way that suggests the project is an official Teklrn product.

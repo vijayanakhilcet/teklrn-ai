@@ -1,27 +1,27 @@
----
-title: "Using MCP in Kilo Code"
-description: "How to use MCP servers in Kilo Code"
+﻿---
+title: "Using MCP in Teklrn AI"
+description: "How to use MCP servers in Teklrn AI"
 ---
 
-# Using MCP in Kilo Code
+# Using MCP in Teklrn AI
 
-Model Context Protocol (MCP) extends Kilo Code's capabilities by connecting to external tools and services. This guide covers everything you need to know about using MCP with Kilo Code.
+Model Context Protocol (MCP) extends Teklrn AI's capabilities by connecting to external tools and services. This guide covers everything you need to know about using MCP with Teklrn AI.
 
 ## Configuring MCP Servers
 
 {% tabs %}
 {% tab label="VSCode" %}
 
-MCP server configurations are stored inside the main Kilo config file. There are two levels:
+MCP server configurations are stored inside the main Teklrn config file. There are two levels:
 
-1. **Global Configuration**: `~/.config/kilo/kilo.jsonc` — applies to all projects.
+1. **Global Configuration**: `~/.config/teklrn/kilo.jsonc` â€” applies to all projects.
 2. **Project-level Configuration**: `kilo.jsonc` in your project root, or `.kilo/kilo.jsonc` for a cleaner setup.
 
 **Precedence**: Project-level configuration takes precedence over global configuration.
 
 ### Editing MCP Settings
 
-You can edit MCP settings from the Kilo Code settings UI:
+You can edit MCP settings from the Teklrn AI settings UI:
 
 1. Click the {% codicon name="gear" /%} icon in the sidebar toolbar to open Settings.
 2. Click the `Agent Behaviour` tab on the left side.
@@ -29,7 +29,7 @@ You can edit MCP settings from the Kilo Code settings UI:
 
 From here you can add, edit, enable/disable, and delete MCP servers. Changes are written directly to the appropriate config file.
 
-If the UI cannot add a server, edit a Kilo config file directly and add the server under the top-level `mcp` key. For project-specific servers, edit `./kilo.json` or `./kilo.jsonc` if your project already has one; otherwise use `./.kilo/kilo.json` or `./.kilo/kilo.jsonc` for a cleaner setup. For servers you want in every workspace, use `~/.config/kilo/kilo.json` or `~/.config/kilo/kilo.jsonc`.
+If the UI cannot add a server, edit a Teklrn config file directly and add the server under the top-level `mcp` key. For project-specific servers, edit `./kilo.json` or `./kilo.jsonc` if your project already has one; otherwise use `./.kilo/kilo.json` or `./.kilo/kilo.jsonc` for a cleaner setup. For servers you want in every workspace, use `~/.config/teklrn/kilo.json` or `~/.config/teklrn/kilo.jsonc`.
 
 ### Config Format
 
@@ -71,7 +71,7 @@ MCP servers are configured under the `mcp` key in `kilo.jsonc`:
 }
 ```
 
-Remote servers support OAuth 2.0 authentication. If the server supports it, Kilo Code will automatically start the OAuth flow when you connect. You can also disable OAuth with `"oauth": false`.
+Remote servers support OAuth 2.0 authentication. If the server supports it, Teklrn AI will automatically start the OAuth flow when you connect. You can also disable OAuth with `"oauth": false`.
 
 {% /tab %}
 {% tab label="CLI" %}
@@ -80,7 +80,7 @@ The CLI accepts several config filenames. The recommended file is `kilo.json`:
 
 | Scope | Recommended Path | Also supported |
 |---|---|---|
-| **Global** | `~/.config/kilo/kilo.json` | `kilo.jsonc`, `opencode.json`, `opencode.jsonc`, `config.json` |
+| **Global** | `~/.config/teklrn/kilo.json` | `kilo.jsonc`, `opencode.json`, `opencode.jsonc`, `config.json` |
 | **Project** | `./kilo.json` or `./.kilo/kilo.json` | `kilo.jsonc`, `opencode.jsonc`, `opencode.json` |
 
 {% /tab %}
@@ -91,7 +91,7 @@ The CLI accepts several config filenames. The recommended file is `kilo.json`:
 {% tabs %}
 {% tab label="VSCode" %}
 
-In the VS Code extension, open **Settings → MCP** and click **Add Server** to configure a new server through the UI. You can also edit the config files directly — see the **CLI** tab for the JSON format.
+In the VS Code extension, open **Settings â†’ MCP** and click **Add Server** to configure a new server through the UI. You can also edit the config files directly â€” see the **CLI** tab for the JSON format.
 
 {% /tab %}
 {% tab label="CLI" %}
@@ -120,7 +120,7 @@ You can disable a server by setting `enabled` to `false` without removing it fro
 MCP supports two main transport types:
 
 - **Local (STDIO)**: Servers run as a child process on your machine, communicating over stdin/stdout.
-- **Remote (HTTP/SSE)**: Servers hosted over HTTP/HTTPS. Kilo Code tries `StreamableHTTP` first, then falls back to `SSE` automatically.
+- **Remote (HTTP/SSE)**: Servers hosted over HTTP/HTTPS. Teklrn AI tries `StreamableHTTP` first, then falls back to `SSE` automatically.
 
 For more details, see [STDIO & SSE Transports](server-transports).
 
@@ -141,7 +141,7 @@ STDIO configuration example:
 {% tabs %}
 {% tab label="VSCode" %}
 
-In the VS Code extension, open **Settings → MCP**, click **Add Server**, and choose **Local (stdio)**. Fill in the command, arguments, and optional environment variables through the UI. You can also edit the config files directly — see the **CLI** tab for the JSON format.
+In the VS Code extension, open **Settings â†’ MCP**, click **Add Server**, and choose **Local (stdio)**. Fill in the command, arguments, and optional environment variables through the UI. You can also edit the config files directly â€” see the **CLI** tab for the JSON format.
 
 {% /tab %}
 {% tab label="CLI" %}
@@ -186,7 +186,7 @@ Used for remote servers accessed over HTTP/HTTPS:
 {% tabs %}
 {% tab label="VSCode" %}
 
-In the VS Code extension, open **Settings → MCP**, click **Add Server**, and choose **Remote (HTTP)**. Enter the server URL and optional headers through the UI. You can also edit the config files directly — see the **CLI** tab for the JSON format.
+In the VS Code extension, open **Settings â†’ MCP**, click **Add Server**, and choose **Remote (HTTP)**. Enter the server URL and optional headers through the UI. You can also edit the config files directly â€” see the **CLI** tab for the JSON format.
 
 {% /tab %}
 {% tab label="CLI" %}
@@ -221,7 +221,7 @@ In the VS Code extension, open **Settings → MCP**, click **Add Server**, and c
 
 ### SSE Transport
 
-    ⚠️ DEPRECATED: The SSE Transport has been deprecated as of MCP specification version 2025-03-26. Please use the HTTP Stream Transport instead, which implements the new Streamable HTTP transport specification.
+    âš ï¸ DEPRECATED: The SSE Transport has been deprecated as of MCP specification version 2025-03-26. Please use the HTTP Stream Transport instead, which implements the new Streamable HTTP transport specification.
 
 Used for remote servers accessed over HTTP/HTTPS:
 
@@ -255,7 +255,7 @@ SSE configuration example:
 {% tabs %}
 {% tab label="VSCode" %}
 
-In the VS Code extension, manage MCP servers from **Settings → MCP**:
+In the VS Code extension, manage MCP servers from **Settings â†’ MCP**:
 
 - **Add a server**: Click **Add Server** and fill in the details
 - **Enable/disable**: Toggle a server on or off without removing its configuration
@@ -270,11 +270,11 @@ The extension also supports the `{env:VARIABLE_NAME}` syntax in config files to 
 
 | Command | Description |
 |---|---|
-| `kilo mcp list` | List all configured MCP servers |
-| `kilo mcp add` | Add an MCP server |
-| `kilo mcp auth` | Authenticate with an MCP server |
-| `kilo mcp logout` | Log out from an MCP server |
-| `kilo mcp debug` | Debug an MCP server connection |
+| `teklrn mcp list` | List all configured MCP servers |
+| `teklrn mcp add` | Add an MCP server |
+| `teklrn mcp auth` | Authenticate with an MCP server |
+| `teklrn mcp logout` | Log out from an MCP server |
+| `teklrn mcp debug` | Debug an MCP server connection |
 
 ### Enabling or Disabling a Server
 
@@ -294,7 +294,7 @@ You can also edit your config directly. Set `enabled` to `false` to disable a se
 }
 ```
 
-Run `kilo mcp list` to verify the server status.
+Run `teklrn mcp list` to verify the server status.
 
 ### Environment Variables
 
@@ -383,7 +383,7 @@ Local MCP server instructions are often written as shell commands, such as `npx 
 {% tabs %}
 {% tab label="VSCode" %}
 
-In the VS Code extension, open **Settings → MCP**, click **Add Server**, and choose **Local (stdio)**.
+In the VS Code extension, open **Settings â†’ MCP**, click **Add Server**, and choose **Local (stdio)**.
 
 ### Windows
 
@@ -445,7 +445,7 @@ Use `npx` directly:
 
 ## MCP Server Examples
 
-These examples use the current `mcp` config format. In VS Code, use **Settings → MCP → Add Server** and enter the same type, URL, or command values through the UI.
+These examples use the current `mcp` config format. In VS Code, use **Settings â†’ MCP â†’ Add Server** and enter the same type, URL, or command values through the UI.
 
 ### Figma Desktop
 
@@ -494,30 +494,30 @@ Add the test MCP server for development:
 
 ## Finding and Installing MCP Servers
 
-Kilo Code does not come with any pre-installed MCP servers. You'll need to find and install them separately.
+Teklrn AI does not come with any pre-installed MCP servers. You'll need to find and install them separately.
 
-- **Kilo Marketplace:** Browse community-contributed MCP server configurations and agent skills in the [Kilo Marketplace](https://github.com/Kilo-Org/kilo-marketplace). The marketplace includes ready-to-use configs for popular tools like Figma, Sentry, and more.
+- **Teklrn Marketplace:** Browse community-contributed MCP server configurations and agent skills in the [Teklrn Marketplace](https://github.com/Teklrn-Org/teklrn-marketplace). The marketplace includes ready-to-use configs for popular tools like Figma, Sentry, and more.
 - **Community Repositories:** Check for community-maintained lists of MCP servers on GitHub
-- **Ask Kilo Code:** You can ask Kilo Code to help you find or even create MCP servers
-- **Build Your Own:** Create custom MCP servers using the SDK to extend Kilo Code with your own tools
+- **Ask Teklrn AI:** You can ask Teklrn AI to help you find or even create MCP servers
+- **Build Your Own:** Create custom MCP servers using the SDK to extend Teklrn AI with your own tools
 
 For full SDK documentation, visit the [MCP GitHub repository](https://github.com/modelcontextprotocol/).
 
 ## Using MCP Tools in Your Workflow
 
-After configuring an MCP server, Kilo Code will automatically detect available tools and resources. To use them:
+After configuring an MCP server, Teklrn AI will automatically detect available tools and resources. To use them:
 
-1. Type your request in the Kilo Code chat interface
-2. Kilo Code will identify when an MCP tool can help with your task
+1. Type your request in the Teklrn AI chat interface
+2. Teklrn AI will identify when an MCP tool can help with your task
 3. Approve the tool use when prompted (or use auto-approval)
 
 Example: "Analyze the performance of my API" might use an MCP tool that tests API endpoints.
 
 ### Server instructions and resources
 
-When a connected MCP server provides instructions, Kilo adds them to the model context so the agent can follow the server's usage guidance. Kilo omits those instructions when every tool from that server is denied.
+When a connected MCP server provides instructions, Teklrn adds them to the model context so the agent can follow the server's usage guidance. Teklrn omits those instructions when every tool from that server is denied.
 
-Resource-capable servers also make the `list_mcp_resources`, `list_mcp_resource_templates`, and `read_mcp_resource` tools available to the agent. Resource templates describe parameterized URIs; the agent fills in a template, then reads the resulting resource URI. Resource listing and reads use Kilo's normal read approval flow.
+Resource-capable servers also make the `list_mcp_resources`, `list_mcp_resource_templates`, and `read_mcp_resource` tools available to the agent. Resource templates describe parameterized URIs; the agent fills in a template, then reads the resulting resource URI. Resource listing and reads use Teklrn's normal read approval flow.
 
 ## Troubleshooting MCP Servers
 
@@ -532,7 +532,7 @@ Resource-capable servers also make the `list_mcp_resources`, `list_mcp_resource_
 {% /tab %}
 {% tab label="CLI" %}
 
-- **Server Not Responding:** Check if the server process is running. Use `kilo mcp debug <server-name>` to inspect the connection.
+- **Server Not Responding:** Check if the server process is running. Use `teklrn mcp debug <server-name>` to inspect the connection.
 - **Permission Errors:** Ensure API keys and credentials are set in your `kilo.jsonc` config or via `{env:VARIABLE_NAME}` references.
 - **Tool Not Available:** Confirm the server is properly implementing the tool and it is not disabled (`"enabled": false`) in your config.
 - **Slow Performance:** Increase the `timeout` value for the specific MCP server in your config.

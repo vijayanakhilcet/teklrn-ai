@@ -1,38 +1,38 @@
-<p align="center">
-  <a href="../README.md">English</a> | <a href="README.zh.md">简体中文</a> | <a href="README.zht.md">繁體中文</a> | <a href="README.ko.md">한국어</a> | <a href="README.de.md">Deutsch</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.it.md">Italiano</a> | <a href="README.da.md">Dansk</a> | <a href="README.ja.md">日本語</a> | <a href="README.pl.md">Polski</a> | <a href="README.ru.md">Русский</a> | <a href="README.bs.md">Bosanski</a> | <a href="README.ar.md">العربية</a> | <a href="README.no.md">Norsk</a> | <a href="README.br.md">Português (Brasil)</a> | <a href="README.th.md">ไทย</a> | <a href="README.tr.md">Türkçe</a> | <a href="README.uk.md">Українська</a> | <a href="README.bn.md">বাংলা</a> | <a href="README.gr.md">Ελληνικά</a> | Tiếng Việt
+﻿<p align="center">
+  <a href="../README.md">English</a> | <a href="README.zh.md">ç®€ä½“ä¸­æ–‡</a> | <a href="README.zht.md">ç¹é«”ä¸­æ–‡</a> | <a href="README.ko.md">í•œêµ­ì–´</a> | <a href="README.de.md">Deutsch</a> | <a href="README.es.md">EspaÃ±ol</a> | <a href="README.fr.md">FranÃ§ais</a> | <a href="README.it.md">Italiano</a> | <a href="README.da.md">Dansk</a> | <a href="README.ja.md">æ—¥æœ¬èªž</a> | <a href="README.pl.md">Polski</a> | <a href="README.ru.md">Ð ÑƒÑÑÐºÐ¸Ð¹</a> | <a href="README.bs.md">Bosanski</a> | <a href="README.ar.md">Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©</a> | <a href="README.no.md">Norsk</a> | <a href="README.br.md">PortuguÃªs (Brasil)</a> | <a href="README.th.md">à¹„à¸—à¸¢</a> | <a href="README.tr.md">TÃ¼rkÃ§e</a> | <a href="README.uk.md">Ð£ÐºÑ€Ð°Ñ—Ð½ÑÑŒÐºÐ°</a> | <a href="README.bn.md">à¦¬à¦¾à¦‚à¦²à¦¾</a> | <a href="README.gr.md">Î•Î»Î»Î·Î½Î¹ÎºÎ¬</a> | Tiáº¿ng Viá»‡t
 </p>
 
 <p align="center">
-  <a href="https://kilo.ai"><img width="250" alt="Kilo Code logo" src="https://github.com/user-attachments/assets/bdb0c174-b9fd-40ad-a47b-f3aab9b54e8d" /></a>
+  <a href="https://teklrn.ai"><img width="250" alt="Teklrn AI logo" src="https://github.com/user-attachments/assets/bdb0c174-b9fd-40ad-a47b-f3aab9b54e8d" /></a>
 </p>
 
-<p align="center">Tác nhân lập trình mã nguồn mở để xây dựng với AI trong VS Code, JetBrains hoặc CLI.</p>
+<p align="center">TÃ¡c nhÃ¢n láº­p trÃ¬nh mÃ£ nguá»“n má»Ÿ Ä‘á»ƒ xÃ¢y dá»±ng vá»›i AI trong VS Code, JetBrains hoáº·c CLI.</p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code"><img src="https://raster.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace" height="20"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=kilocode.Teklrn-Code"><img src="https://raster.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace" height="20"></a>
   <a href="https://www.npmjs.com/package/@kilocode/cli"><img alt="npm" src="https://raster.shields.io/npm/v/@kilocode/cli?style=flat" height="20" /></a>
   <a href="https://x.com/kilocode"><img src="https://raster.shields.io/badge/kilocode-000000?style=flat&logo=x&logoColor=white" alt="X (Twitter)" height="20"></a>
   <a href="https://blog.kilo.ai"><img src="https://raster.shields.io/badge/Blog-555?style=flat&logo=substack&logoColor=white" alt="Blog" height="20"></a>
-  <a href="https://kilo.ai/discord"><img src="https://raster.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord" height="20"></a>
+  <a href="https://teklrn.ai/discord"><img src="https://raster.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord" height="20"></a>
   <a href="https://www.reddit.com/r/kilocode/"><img src="https://raster.shields.io/badge/Join%20r%2Fkilocode-D84315?style=flat&logo=reddit&logoColor=white" alt="Reddit" height="20"></a>
 </p>
 
-![Kilo-in-VS-Code-and-CLI](https://github.com/user-attachments/assets/0536ca59-ed81-4512-9e05-d186187a1b52)
+![Teklrn-in-VS-Code-and-CLI](https://github.com/user-attachments/assets/0536ca59-ed81-4512-9e05-d186187a1b52)
 
 ---
 
-Kilo Code là một tác nhân lập trình AI đồng hành với bạn ở mọi nơi bạn làm việc: [VS Code](https://kilo.ai/landing/vs-code), [JetBrains](https://kilo.ai/features/jetbrains-native) và [CLI](https://kilo.ai/cli). Dự án là mã nguồn mở với giá minh bạch. Bạn chọn trong hơn 500 mô hình, chuyển đổi giữa chúng giữa chừng một tác vụ và trả theo giá của nhà cung cấp mô hình, không có phụ phí. Không cần API key để bắt đầu.
+Teklrn AI lÃ  má»™t tÃ¡c nhÃ¢n láº­p trÃ¬nh AI Ä‘á»“ng hÃ nh vá»›i báº¡n á»Ÿ má»i nÆ¡i báº¡n lÃ m viá»‡c: [VS Code](https://teklrn.ai/landing/vs-code), [JetBrains](https://teklrn.ai/features/jetbrains-native) vÃ  [CLI](https://teklrn.ai/cli). Dá»± Ã¡n lÃ  mÃ£ nguá»“n má»Ÿ vá»›i giÃ¡ minh báº¡ch. Báº¡n chá»n trong hÆ¡n 500 mÃ´ hÃ¬nh, chuyá»ƒn Ä‘á»•i giá»¯a chÃºng giá»¯a chá»«ng má»™t tÃ¡c vá»¥ vÃ  tráº£ theo giÃ¡ cá»§a nhÃ  cung cáº¥p mÃ´ hÃ¬nh, khÃ´ng cÃ³ phá»¥ phÃ­. KhÃ´ng cáº§n API key Ä‘á»ƒ báº¯t Ä‘áº§u.
 
-### Cài đặt
+### CÃ i Ä‘áº·t
 
-Chọn nơi bạn muốn chạy Kilo.
+Chá»n nÆ¡i báº¡n muá»‘n cháº¡y Teklrn.
 
 <details open>
 <summary><strong>VS Code</strong></summary>
 
 <br>
 
-Cài trực tiếp [tiện ích Kilo Code](vscode:extension/kilocode.kilo-code), hoặc tải từ [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code). Tạo tài khoản và bạn sẽ có quyền truy cập hơn 500 mô hình, bao gồm GPT-5.5, Claude Opus 4.7, Claude Sonnet 4.6 và Gemini 3.1 Pro Preview, tất cả theo giá của nhà cung cấp.
+CÃ i trá»±c tiáº¿p [tiá»‡n Ã­ch Teklrn AI](vscode:extension/kilocode.kilo-code), hoáº·c táº£i tá»« [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kilocode.Teklrn-Code). Táº¡o tÃ i khoáº£n vÃ  báº¡n sáº½ cÃ³ quyá»n truy cáº­p hÆ¡n 500 mÃ´ hÃ¬nh, bao gá»“m GPT-5.5, Claude Opus 4.7, Claude Sonnet 4.6 vÃ  Gemini 3.1 Pro Preview, táº¥t cáº£ theo giÃ¡ cá»§a nhÃ  cung cáº¥p.
 
 </details>
 
@@ -46,7 +46,7 @@ Cài trực tiếp [tiện ích Kilo Code](vscode:extension/kilocode.kilo-code),
 npm install -g @kilocode/cli
 
 # curl
-curl -fsSL https://kilo.ai/cli/install | bash
+curl -fsSL https://teklrn.ai/cli/install | bash
 
 # pnpm
 pnpm add -g @kilocode/cli
@@ -55,13 +55,13 @@ pnpm add -g @kilocode/cli
 bun add -g @kilocode/cli
 
 # Homebrew (macOS / Linux)
-brew install Kilo-Org/tap/kilo
+brew install Teklrn-Org/tap/teklrn
 
 # Arch Linux (AUR)
-paru -S kilo-bin
+paru -S teklrn-bin
 ```
 
-Sau đó chạy `kilo` trong bất kỳ thư mục dự án nào để bắt đầu.
+Sau Ä‘Ã³ cháº¡y `teklrn` trong báº¥t ká»³ thÆ° má»¥c dá»± Ã¡n nÃ o Ä‘á»ƒ báº¯t Ä‘áº§u.
 
 </details>
 
@@ -70,7 +70,7 @@ Sau đó chạy `kilo` trong bất kỳ thư mục dự án nào để bắt đ�
 
 <br>
 
-Cài [plugin Kilo Code](https://plugins.jetbrains.com/plugin/28350-kilo-code) từ JetBrains Marketplace, hoặc tìm "Kilo Code" trong `Settings → Plugins` bên trong bất kỳ JetBrains IDE nào.
+CÃ i [plugin Teklrn AI](https://plugins.jetbrains.com/plugin/28350-kilo-code) tá»« JetBrains Marketplace, hoáº·c tÃ¬m "Teklrn AI" trong `Settings â†’ Plugins` bÃªn trong báº¥t ká»³ JetBrains IDE nÃ o.
 
 </details>
 
@@ -79,7 +79,7 @@ Cài [plugin Kilo Code](https://plugins.jetbrains.com/plugin/28350-kilo-code) t�
 
 <br>
 
-Chạy Kilo từ web, không cần máy cục bộ, tại [app.kilo.ai/cloud](https://app.kilo.ai/cloud).
+Cháº¡y Teklrn tá»« web, khÃ´ng cáº§n mÃ¡y cá»¥c bá»™, táº¡i [app.kilo.ai/cloud](https://app.kilo.ai/cloud).
 
 </details>
 
@@ -88,81 +88,81 @@ Chạy Kilo từ web, không cần máy cục bộ, tại [app.kilo.ai/cloud](ht
 
 <br>
 
-Thiết lập review code tự động bằng AI cho pull request của bạn tại [app.kilo.ai/code-reviews](https://app.kilo.ai/code-reviews).
+Thiáº¿t láº­p review code tá»± Ä‘á»™ng báº±ng AI cho pull request cá»§a báº¡n táº¡i [app.kilo.ai/code-reviews](https://app.kilo.ai/code-reviews).
 
 </details>
 
 <details>
-<summary>Cài CLI từ GitHub Releases (binary)</summary>
+<summary>CÃ i CLI tá»« GitHub Releases (binary)</summary>
 
-Tải binary mới nhất từ [trang Releases](https://github.com/Kilo-Org/kilocode/releases).
+Táº£i binary má»›i nháº¥t tá»« [trang Releases](https://github.com/Teklrn-Org/kilocode/releases).
 
-| Nền tảng | Asset |
+| Ná»n táº£ng | Asset |
 |---|---|
-| Windows (hầu hết PC) | `kilo-windows-x64.zip` |
-| macOS (Apple Silicon) | `kilo-darwin-arm64.zip` |
-| macOS (Intel) | `kilo-darwin-x64.zip` |
-| Linux x64 | `kilo-linux-x64.tar.gz` |
-| Linux ARM | `kilo-linux-arm64.tar.gz` |
+| Windows (háº§u háº¿t PC) | `teklrn-windows-x64.zip` |
+| macOS (Apple Silicon) | `teklrn-darwin-arm64.zip` |
+| macOS (Intel) | `teklrn-darwin-x64.zip` |
+| Linux x64 | `teklrn-linux-x64.tar.gz` |
+| Linux ARM | `teklrn-linux-arm64.tar.gz` |
 
-Ghi chú: `x64-baseline` là build tương thích cho CPU cũ không có AVX. `musl` là build liên kết tĩnh cho Alpine hoặc image Docker tối giản không có glibc. `kilo-vscode-*.vsix` là gói tiện ích VS Code, không phải CLI. Các archive `Source code` dùng để build từ mã nguồn.
+Ghi chÃº: `x64-baseline` lÃ  build tÆ°Æ¡ng thÃ­ch cho CPU cÅ© khÃ´ng cÃ³ AVX. `musl` lÃ  build liÃªn káº¿t tÄ©nh cho Alpine hoáº·c image Docker tá»‘i giáº£n khÃ´ng cÃ³ glibc. `teklrn-vscode-*.vsix` lÃ  gÃ³i tiá»‡n Ã­ch VS Code, khÃ´ng pháº£i CLI. CÃ¡c archive `Source code` dÃ¹ng Ä‘á»ƒ build tá»« mÃ£ nguá»“n.
 
 </details>
 
 ### Agents
 
-Kilo đi kèm các agents chuyên biệt để bạn chuyển đổi tùy theo tác vụ. Bạn cũng có thể tạo agents tùy chỉnh của riêng mình.
+Teklrn Ä‘i kÃ¨m cÃ¡c agents chuyÃªn biá»‡t Ä‘á»ƒ báº¡n chuyá»ƒn Ä‘á»•i tÃ¹y theo tÃ¡c vá»¥. Báº¡n cÅ©ng cÃ³ thá»ƒ táº¡o agents tÃ¹y chá»‰nh cá»§a riÃªng mÃ¬nh.
 
-- **Code** - Mặc định. Triển khai và chỉnh sửa code từ ngôn ngữ tự nhiên.
-- **Plan** - Thiết kế kiến trúc và viết kế hoạch triển khai trước khi viết code.
-- **Ask** - Trả lời câu hỏi về codebase mà không chạm vào file.
-- **Debug** - Khắc phục và truy vết sự cố.
-- **Review** - Review thay đổi của bạn và phát hiện vấn đề về hiệu năng, bảo mật, phong cách và độ phủ test.
+- **Code** - Máº·c Ä‘á»‹nh. Triá»ƒn khai vÃ  chá»‰nh sá»­a code tá»« ngÃ´n ngá»¯ tá»± nhiÃªn.
+- **Plan** - Thiáº¿t káº¿ kiáº¿n trÃºc vÃ  viáº¿t káº¿ hoáº¡ch triá»ƒn khai trÆ°á»›c khi viáº¿t code.
+- **Ask** - Tráº£ lá»i cÃ¢u há»i vá» codebase mÃ  khÃ´ng cháº¡m vÃ o file.
+- **Debug** - Kháº¯c phá»¥c vÃ  truy váº¿t sá»± cá»‘.
+- **Review** - Review thay Ä‘á»•i cá»§a báº¡n vÃ  phÃ¡t hiá»‡n váº¥n Ä‘á» vá» hiá»‡u nÄƒng, báº£o máº­t, phong cÃ¡ch vÃ  Ä‘á»™ phá»§ test.
 
-Tìm hiểu thêm về [agents và agents tùy chỉnh](https://kilo.ai/docs/code-with-ai/agents/using-agents).
+TÃ¬m hiá»ƒu thÃªm vá» [agents vÃ  agents tÃ¹y chá»‰nh](https://teklrn.ai/docs/code-with-ai/agents/using-agents).
 
-### Nó làm gì
+### NÃ³ lÃ m gÃ¬
 
-- **Sinh code** từ ngôn ngữ tự nhiên, trên nhiều file.
-- **Tự động hoàn thành inline** với gợi ý ghost-text và Tab để chấp nhận.
-- **Tự kiểm tra** để agent review và sửa công việc của chính nó.
-- **Điều khiển terminal và trình duyệt** để chạy lệnh và tự động hóa web.
-- **MCP marketplace** để tìm và kết nối MCP server mở rộng khả năng của agent.
-- **Hơn 500 mô hình** với chuyển đổi giữa chừng tác vụ, để bạn khớp độ trễ, chi phí và reasoning với công việc.
+- **Sinh code** tá»« ngÃ´n ngá»¯ tá»± nhiÃªn, trÃªn nhiá»u file.
+- **Tá»± Ä‘á»™ng hoÃ n thÃ nh inline** vá»›i gá»£i Ã½ ghost-text vÃ  Tab Ä‘á»ƒ cháº¥p nháº­n.
+- **Tá»± kiá»ƒm tra** Ä‘á»ƒ agent review vÃ  sá»­a cÃ´ng viá»‡c cá»§a chÃ­nh nÃ³.
+- **Äiá»u khiá»ƒn terminal vÃ  trÃ¬nh duyá»‡t** Ä‘á»ƒ cháº¡y lá»‡nh vÃ  tá»± Ä‘á»™ng hÃ³a web.
+- **MCP marketplace** Ä‘á»ƒ tÃ¬m vÃ  káº¿t ná»‘i MCP server má»Ÿ rá»™ng kháº£ nÄƒng cá»§a agent.
+- **HÆ¡n 500 mÃ´ hÃ¬nh** vá»›i chuyá»ƒn Ä‘á»•i giá»¯a chá»«ng tÃ¡c vá»¥, Ä‘á»ƒ báº¡n khá»›p Ä‘á»™ trá»…, chi phÃ­ vÃ  reasoning vá»›i cÃ´ng viá»‡c.
 
-### Chế độ tự động (CI/CD)
+### Cháº¿ Ä‘á»™ tá»± Ä‘á»™ng (CI/CD)
 
-Chạy `kilo run` với `--auto` để hoạt động hoàn toàn tự động không có prompts, dành cho pipeline CI/CD:
+Cháº¡y `kilo run` vá»›i `--auto` Ä‘á»ƒ hoáº¡t Ä‘á»™ng hoÃ n toÃ n tá»± Ä‘á»™ng khÃ´ng cÃ³ prompts, dÃ nh cho pipeline CI/CD:
 
 ```bash
 kilo run --auto "run tests and fix any failures"
 ```
 
-`--auto` tắt mọi prompt xin quyền và cho phép agent thực hiện bất kỳ hành động nào mà không cần xác nhận. Chỉ dùng trong môi trường đáng tin cậy.
+`--auto` táº¯t má»i prompt xin quyá»n vÃ  cho phÃ©p agent thá»±c hiá»‡n báº¥t ká»³ hÃ nh Ä‘á»™ng nÃ o mÃ  khÃ´ng cáº§n xÃ¡c nháº­n. Chá»‰ dÃ¹ng trong mÃ´i trÆ°á»ng Ä‘Ã¡ng tin cáº­y.
 
-### Tài liệu
+### TÃ i liá»‡u
 
-Về cấu hình và mọi thứ khác, hãy xem [tài liệu](https://kilo.ai/docs).
+Vá» cáº¥u hÃ¬nh vÃ  má»i thá»© khÃ¡c, hÃ£y xem [tÃ i liá»‡u](https://teklrn.ai/docs).
 
-### Đóng góp
+### ÄÃ³ng gÃ³p
 
-Chúng tôi chào đón đóng góp từ developer, writer và tất cả mọi người. Bắt đầu với [Contributing Guide](/CONTRIBUTING.md) để thiết lập môi trường, tiêu chuẩn code và cách mở pull request. Xem [RELEASING.md](../RELEASING.md) cho quy trình release tiện ích VS Code và CLI, và [packages/kilo-jetbrains/RELEASING.md](../packages/kilo-jetbrains/RELEASING.md) cho plugin JetBrains.
+ChÃºng tÃ´i chÃ o Ä‘Ã³n Ä‘Ã³ng gÃ³p tá»« developer, writer vÃ  táº¥t cáº£ má»i ngÆ°á»i. Báº¯t Ä‘áº§u vá»›i [Contributing Guide](/CONTRIBUTING.md) Ä‘á»ƒ thiáº¿t láº­p mÃ´i trÆ°á»ng, tiÃªu chuáº©n code vÃ  cÃ¡ch má»Ÿ pull request. Xem [RELEASING.md](../RELEASING.md) cho quy trÃ¬nh release tiá»‡n Ã­ch VS Code vÃ  CLI, vÃ  [packages/teklrn-jetbrains/RELEASING.md](../packages/teklrn-jetbrains/RELEASING.md) cho plugin JetBrains.
 
-Vui lòng đọc [Code of Conduct](/CODE_OF_CONDUCT.md) trước khi tham gia.
+Vui lÃ²ng Ä‘á»c [Code of Conduct](/CODE_OF_CONDUCT.md) trÆ°á»›c khi tham gia.
 
 ### License
 
-MIT. Bạn có thể sử dụng, chỉnh sửa và phân phối code này, kể cả cho mục đích thương mại, miễn là giữ lại thông tin ghi nhận và thông báo license. Xem [License](/LICENSE).
+MIT. Báº¡n cÃ³ thá»ƒ sá»­ dá»¥ng, chá»‰nh sá»­a vÃ  phÃ¢n phá»‘i code nÃ y, ká»ƒ cáº£ cho má»¥c Ä‘Ã­ch thÆ°Æ¡ng máº¡i, miá»…n lÃ  giá»¯ láº¡i thÃ´ng tin ghi nháº­n vÃ  thÃ´ng bÃ¡o license. Xem [License](/LICENSE).
 
 ### FAQ
 
 <details>
-<summary>Kilo CLI đến từ đâu?</summary>
+<summary>Teklrn CLI Ä‘áº¿n tá»« Ä‘Ã¢u?</summary>
 
-Kilo CLI là một fork của [OpenCode](https://github.com/anomalyco/opencode), được cải tiến để hoạt động trong nền tảng Kilo agentic engineering.
+Teklrn CLI lÃ  má»™t fork cá»§a [OpenCode](https://github.com/anomalyco/opencode), Ä‘Æ°á»£c cáº£i tiáº¿n Ä‘á»ƒ hoáº¡t Ä‘á»™ng trong ná»n táº£ng Teklrn agentic engineering.
 
 </details>
 
 ---
 
-**Tham gia cộng đồng** [Discord](https://kilo.ai/discord) | [X](https://x.com/kilocode) | [Reddit](https://www.reddit.com/r/kilocode/)
+**Tham gia cá»™ng Ä‘á»“ng** [Discord](https://teklrn.ai/discord) | [X](https://x.com/kilocode) | [Reddit](https://www.reddit.com/r/kilocode/)

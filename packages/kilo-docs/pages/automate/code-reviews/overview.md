@@ -1,16 +1,16 @@
----
+﻿---
 title: "Code Reviews"
 description: "Automate code reviews with AI assistance"
 ---
 
 # Code Reviews
 
-Kilo's **Code Reviews** feature automatically analyzes your pull or merge requests using an AI model of your choice. It can review code the moment a PR/MR is opened or updated, surface issues, and provide structured feedback across performance, security, style, and test coverage.
+Teklrn's **Code Reviews** feature automatically analyzes your pull or merge requests using an AI model of your choice. It can review code the moment a PR/MR is opened or updated, surface issues, and provide structured feedback across performance, security, style, and test coverage.
 
 ## What Code Reviews Enable
 
 - Automated AI review on every pull request
-- Consistent feedback based on your team’s standards
+- Consistent feedback based on your teamâ€™s standards
 - Automatic detection of bugs, security risks, and anti-patterns
 - Deep reasoning over changed files, diffs, and repo context
 - Customizable review strictness and focus areas
@@ -28,14 +28,14 @@ Kilo's **Code Reviews** feature automatically analyzes your pull or merge reques
 Before enabling Code Reviews:
 
 - **A platform integration must be configured:** Connect your GitHub or GitLab account via the [Integrations page](https://app.kilo.ai/integrations) so that the Review Agent can access your repositories. See the [Integration setup guide](/docs/automate/integrations) for detailed instructions.
-- **Kilo Code credits:** The AI model uses credits when analyzing your code.
+- **Teklrn AI credits:** The AI model uses credits when analyzing your code.
 
 ## Cost
 
 - **Compute and review time are free during limited beta**
   - Feedback is welcome in the Code Reviews beta Discord channel:
-    - [Kilo Discord](https://discord.gg/hZnd57qN)
-- **Kilo Code credits are still used** when the agent performs model reasoning during a review.
+    - [Teklrn Discord](https://discord.gg/hZnd57qN)
+- **Teklrn AI credits are still used** when the agent performs model reasoning during a review.
 
 ## Concurrent reviews
 
@@ -60,7 +60,7 @@ Organization reviews use the organization as the owner. A member's personal bala
 1. Go to the **Code Reviews** page in your [personal dashboard](https://app.kilo.ai/profile) or [organization dashboard](https://app.kilo.ai/organizations).
 2. Toggle **Enable AI Code Review** to on.
 3. Choose an **AI Model** (e.g., Claude Sonnet 4.5).
-4. Select a **Review Style** — Strict, Balanced, or Lenient.
+4. Select a **Review Style** â€” Strict, Balanced, or Lenient.
 5. Choose which **repositories** should receive automatic reviews.
 6. Optionally select **Focus Areas** such as security, performance, bugs, style, testing, or documentation.
 7. Optionally enable **Use REVIEW.md** and add a `REVIEW.md` file at the repository root to shape how the agent reviews your code.
@@ -72,16 +72,16 @@ Once configured, the Review Agent runs automatically on PR/MR events. For platfo
 
 ## Repository Guidance with REVIEW.md
 
-Use `REVIEW.md` when review policy should live with the repository instead of only in the Kilo dashboard. This is the best place to document domain-specific rules, severity calibration, files to skip, verification expectations, summary style, and how Kilo should use sub-agents.
+Use `REVIEW.md` when review policy should live with the repository instead of only in the Teklrn dashboard. This is the best place to document domain-specific rules, severity calibration, files to skip, verification expectations, summary style, and how Teklrn should use sub-agents.
 
 To use it:
 
 1. Create `REVIEW.md` at the repository root.
 2. Commit it to the base branch used by pull requests or merge requests.
-3. Open Code Reviews settings in the [Kilo web app](https://app.kilo.ai/code-reviews) and enable **Use REVIEW.md**.
+3. Open Code Reviews settings in the [Teklrn web app](https://app.kilo.ai/code-reviews) and enable **Use REVIEW.md**.
 4. Save the configuration and run a review.
 
-Kilo reads `REVIEW.md` from the PR/MR base branch, not the feature branch. That prevents an unreviewed change from rewriting the review policy used to evaluate itself. If the file is disabled, missing, empty, or unreadable, Kilo falls back to built-in guidance. If it is longer than 10,000 characters, Kilo truncates it and notes that in the review summary footer.
+Teklrn reads `REVIEW.md` from the PR/MR base branch, not the feature branch. That prevents an unreviewed change from rewriting the review policy used to evaluate itself. If the file is disabled, missing, empty, or unreadable, Teklrn falls back to built-in guidance. If it is longer than 10,000 characters, Teklrn truncates it and notes that in the review summary footer.
 
 ### Default Sub-Agent Usage
 
@@ -97,7 +97,7 @@ The reviewer does not spawn sub-agents for a single-file or straightforward typo
 
 #### Changing Sub-Agent Behavior
 
-`REVIEW.md` can replace the default sub-agent guidance. Use it to change both how many sub-agents Kilo should use and what each one should inspect.
+`REVIEW.md` can replace the default sub-agent guidance. Use it to change both how many sub-agents Teklrn should use and what each one should inspect.
 
 Good sub-agent guidance is explicit about:
 
@@ -128,7 +128,7 @@ Use the full 6 sub-agents only for large cross-cutting changes, security-sensiti
 Each sub-agent must stay read-only, must not post comments, and must return findings with path, line, severity, rationale, and confidence. The main reviewer must verify every finding before posting it.
 ```
 
-`REVIEW.md` can change review policy and sub-agent usage, but it cannot override Kilo's hard safety constraints, read-only mode, non-interactive execution, platform API instructions, diff-line rules, duplicate-comment rules, or output formatting requirements.
+`REVIEW.md` can change review policy and sub-agent usage, but it cannot override Teklrn's hard safety constraints, read-only mode, non-interactive execution, platform API instructions, diff-line rules, duplicate-comment rules, or output formatting requirements.
 
 ## Local Code Reviews
 
@@ -139,23 +139,23 @@ Code Reviewer is also available locally. This is valuable for developers who wan
 
 Use `/review` for all local code reviews:
 
-- **`/review`** — Review uncommitted changes (staged, unstaged, and untracked) when run without arguments
-- **`/review uncommitted [guidance]`** — Review uncommitted changes with optional guidance
-- **`/review branch [base] [guidance]`** — Review your current branch vs. its detected or specified base, with optional guidance
+- **`/review`** â€” Review uncommitted changes (staged, unstaged, and untracked) when run without arguments
+- **`/review uncommitted [guidance]`** â€” Review uncommitted changes with optional guidance
+- **`/review branch [base] [guidance]`** â€” Review your current branch vs. its detected or specified base, with optional guidance
 - **`/review worktree [guidance]`** - In an Agent Manager worktree session, review committed, staged, unstaged, and untracked changes against the recorded parent branch
-- **`/review <commit-hash>`** — Review a specific commit
-- **`/review <PR URL or number>`** — Review a pull request
+- **`/review <commit-hash>`** â€” Review a specific commit
+- **`/review <PR URL or number>`** â€” Review a pull request
 
 {% /tab %}
 {% tab label="CLI" %}
 
 Use `/review` for all local code reviews:
 
-- **`/review`** — Review uncommitted changes (staged, unstaged, and untracked) when run without arguments
-- **`/review uncommitted [guidance]`** — Review uncommitted changes with optional guidance
-- **`/review branch [base] [guidance]`** — Review your current branch vs. its detected or specified base, with optional guidance
-- **`/review <commit-hash>`** — Review a specific commit
-- **`/review <PR URL or number>`** — Review a pull request
+- **`/review`** â€” Review uncommitted changes (staged, unstaged, and untracked) when run without arguments
+- **`/review uncommitted [guidance]`** â€” Review uncommitted changes with optional guidance
+- **`/review branch [base] [guidance]`** â€” Review your current branch vs. its detected or specified base, with optional guidance
+- **`/review <commit-hash>`** â€” Review a specific commit
+- **`/review <PR URL or number>`** â€” Review a pull request
 
 {% /tab %}
 {% /tabs %}
@@ -172,12 +172,12 @@ When a pull request or merge request is opened or updated:
    - Summary findings
    - Suggested fixes
    - Risk and severity tagging
-5. Only repositories you’ve selected will trigger automatic analysis.
+5. Only repositories youâ€™ve selected will trigger automatic analysis.
 
 Reviews are posted directly in your platform (GitHub or GitLab) as if coming from a team reviewer.
 
 {% callout type="info" title="Bot-generated PRs are ignored by default" %}
-Kilo does not automatically review pull or merge requests opened by bots, such as Dependabot, Renovate, or other automation accounts. This keeps review credits and notifications focused on human-authored changes.
+Teklrn does not automatically review pull or merge requests opened by bots, such as Dependabot, Renovate, or other automation accounts. This keeps review credits and notifications focused on human-authored changes.
 {% /callout %}
 
 ## Review Styles
@@ -253,7 +253,7 @@ The Review Agent is ideal for:
 ## Limitations and Guidance
 
 - Cloud reviews are limited per owner. See [Concurrent reviews](#concurrent-reviews).
-- Reviews are subject to a fixed time limit — consider splitting very large PRs into smaller ones.
+- Reviews are subject to a fixed time limit â€” consider splitting very large PRs into smaller ones.
 - The agent reviews **only the changed files**, not the entire repository.
 - Some highly dynamic or domain-specific code may require additional context in `REVIEW.md`.
 - The agent will only run on **selected repositories**.

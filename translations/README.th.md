@@ -1,38 +1,38 @@
-<p align="center">
-  <a href="../README.md">English</a> | <a href="README.zh.md">简体中文</a> | <a href="README.zht.md">繁體中文</a> | <a href="README.ko.md">한국어</a> | <a href="README.de.md">Deutsch</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.it.md">Italiano</a> | <a href="README.da.md">Dansk</a> | <a href="README.ja.md">日本語</a> | <a href="README.pl.md">Polski</a> | <a href="README.ru.md">Русский</a> | <a href="README.bs.md">Bosanski</a> | <a href="README.ar.md">العربية</a> | <a href="README.no.md">Norsk</a> | <a href="README.br.md">Português (Brasil)</a> | ไทย | <a href="README.tr.md">Türkçe</a> | <a href="README.uk.md">Українська</a> | <a href="README.bn.md">বাংলা</a> | <a href="README.gr.md">Ελληνικά</a> | <a href="README.vi.md">Tiếng Việt</a>
+﻿<p align="center">
+  <a href="../README.md">English</a> | <a href="README.zh.md">ç®€ä½“ä¸­æ–‡</a> | <a href="README.zht.md">ç¹é«”ä¸­æ–‡</a> | <a href="README.ko.md">í•œêµ­ì–´</a> | <a href="README.de.md">Deutsch</a> | <a href="README.es.md">EspaÃ±ol</a> | <a href="README.fr.md">FranÃ§ais</a> | <a href="README.it.md">Italiano</a> | <a href="README.da.md">Dansk</a> | <a href="README.ja.md">æ—¥æœ¬èªž</a> | <a href="README.pl.md">Polski</a> | <a href="README.ru.md">Ð ÑƒÑÑÐºÐ¸Ð¹</a> | <a href="README.bs.md">Bosanski</a> | <a href="README.ar.md">Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©</a> | <a href="README.no.md">Norsk</a> | <a href="README.br.md">PortuguÃªs (Brasil)</a> | à¹„à¸—à¸¢ | <a href="README.tr.md">TÃ¼rkÃ§e</a> | <a href="README.uk.md">Ð£ÐºÑ€Ð°Ñ—Ð½ÑÑŒÐºÐ°</a> | <a href="README.bn.md">à¦¬à¦¾à¦‚à¦²à¦¾</a> | <a href="README.gr.md">Î•Î»Î»Î·Î½Î¹ÎºÎ¬</a> | <a href="README.vi.md">Tiáº¿ng Viá»‡t</a>
 </p>
 
 <p align="center">
-  <a href="https://kilo.ai"><img width="250" alt="Kilo Code logo" src="https://github.com/user-attachments/assets/bdb0c174-b9fd-40ad-a47b-f3aab9b54e8d" /></a>
+  <a href="https://teklrn.ai"><img width="250" alt="Teklrn AI logo" src="https://github.com/user-attachments/assets/bdb0c174-b9fd-40ad-a47b-f3aab9b54e8d" /></a>
 </p>
 
-<p align="center">เอเจนต์เขียนโค้ดโอเพนซอร์สสำหรับสร้างด้วย AI ใน VS Code, JetBrains หรือ CLI</p>
+<p align="center">à¹€à¸­à¹€à¸ˆà¸™à¸•à¹Œà¹€à¸‚à¸µà¸¢à¸™à¹‚à¸„à¹‰à¸”à¹‚à¸­à¹€à¸žà¸™à¸‹à¸­à¸£à¹Œà¸ªà¸ªà¸³à¸«à¸£à¸±à¸šà¸ªà¸£à¹‰à¸²à¸‡à¸”à¹‰à¸§à¸¢ AI à¹ƒà¸™ VS Code, JetBrains à¸«à¸£à¸·à¸­ CLI</p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code"><img src="https://raster.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace" height="20"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=kilocode.Teklrn-Code"><img src="https://raster.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace" height="20"></a>
   <a href="https://www.npmjs.com/package/@kilocode/cli"><img alt="npm" src="https://raster.shields.io/npm/v/@kilocode/cli?style=flat" height="20" /></a>
   <a href="https://x.com/kilocode"><img src="https://raster.shields.io/badge/kilocode-000000?style=flat&logo=x&logoColor=white" alt="X (Twitter)" height="20"></a>
   <a href="https://blog.kilo.ai"><img src="https://raster.shields.io/badge/Blog-555?style=flat&logo=substack&logoColor=white" alt="Blog" height="20"></a>
-  <a href="https://kilo.ai/discord"><img src="https://raster.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord" height="20"></a>
+  <a href="https://teklrn.ai/discord"><img src="https://raster.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord" height="20"></a>
   <a href="https://www.reddit.com/r/kilocode/"><img src="https://raster.shields.io/badge/Join%20r%2Fkilocode-D84315?style=flat&logo=reddit&logoColor=white" alt="Reddit" height="20"></a>
 </p>
 
-![Kilo-in-VS-Code-and-CLI](https://github.com/user-attachments/assets/0536ca59-ed81-4512-9e05-d186187a1b52)
+![Teklrn-in-VS-Code-and-CLI](https://github.com/user-attachments/assets/0536ca59-ed81-4512-9e05-d186187a1b52)
 
 ---
 
-Kilo Code คือเอเจนต์เขียนโค้ดด้วย AI ที่ทำงานได้ทุกที่ที่คุณทำงาน: [VS Code](https://kilo.ai/landing/vs-code), [JetBrains](https://kilo.ai/features/jetbrains-native) และ [CLI](https://kilo.ai/cli) เป็นโอเพนซอร์สและมีราคาที่โปร่งใส คุณเลือกได้จากโมเดลมากกว่า 500 รายการ สลับโมเดลระหว่างทำงาน และจ่ายตามราคาของผู้ให้บริการโมเดลโดยไม่มีส่วนเพิ่ม ไม่ต้องใช้ API key เพื่อเริ่มต้น
+Teklrn AI à¸„à¸·à¸­à¹€à¸­à¹€à¸ˆà¸™à¸•à¹Œà¹€à¸‚à¸µà¸¢à¸™à¹‚à¸„à¹‰à¸”à¸”à¹‰à¸§à¸¢ AI à¸—à¸µà¹ˆà¸—à¸³à¸‡à¸²à¸™à¹„à¸”à¹‰à¸—à¸¸à¸à¸—à¸µà¹ˆà¸—à¸µà¹ˆà¸„à¸¸à¸“à¸—à¸³à¸‡à¸²à¸™: [VS Code](https://teklrn.ai/landing/vs-code), [JetBrains](https://teklrn.ai/features/jetbrains-native) à¹à¸¥à¸° [CLI](https://teklrn.ai/cli) à¹€à¸›à¹‡à¸™à¹‚à¸­à¹€à¸žà¸™à¸‹à¸­à¸£à¹Œà¸ªà¹à¸¥à¸°à¸¡à¸µà¸£à¸²à¸„à¸²à¸—à¸µà¹ˆà¹‚à¸›à¸£à¹ˆà¸‡à¹ƒà¸ª à¸„à¸¸à¸“à¹€à¸¥à¸·à¸­à¸à¹„à¸”à¹‰à¸ˆà¸²à¸à¹‚à¸¡à¹€à¸”à¸¥à¸¡à¸²à¸à¸à¸§à¹ˆà¸² 500 à¸£à¸²à¸¢à¸à¸²à¸£ à¸ªà¸¥à¸±à¸šà¹‚à¸¡à¹€à¸”à¸¥à¸£à¸°à¸«à¸§à¹ˆà¸²à¸‡à¸—à¸³à¸‡à¸²à¸™ à¹à¸¥à¸°à¸ˆà¹ˆà¸²à¸¢à¸•à¸²à¸¡à¸£à¸²à¸„à¸²à¸‚à¸­à¸‡à¸œà¸¹à¹‰à¹ƒà¸«à¹‰à¸šà¸£à¸´à¸à¸²à¸£à¹‚à¸¡à¹€à¸”à¸¥à¹‚à¸”à¸¢à¹„à¸¡à¹ˆà¸¡à¸µà¸ªà¹ˆà¸§à¸™à¹€à¸žà¸´à¹ˆà¸¡ à¹„à¸¡à¹ˆà¸•à¹‰à¸­à¸‡à¹ƒà¸Šà¹‰ API key à¹€à¸žà¸·à¹ˆà¸­à¹€à¸£à¸´à¹ˆà¸¡à¸•à¹‰à¸™
 
-### การติดตั้ง
+### à¸à¸²à¸£à¸•à¸´à¸”à¸•à¸±à¹‰à¸‡
 
-เลือกตำแหน่งที่คุณต้องการใช้งาน Kilo
+à¹€à¸¥à¸·à¸­à¸à¸•à¸³à¹à¸«à¸™à¹ˆà¸‡à¸—à¸µà¹ˆà¸„à¸¸à¸“à¸•à¹‰à¸­à¸‡à¸à¸²à¸£à¹ƒà¸Šà¹‰à¸‡à¸²à¸™ Teklrn
 
 <details open>
 <summary><strong>VS Code</strong></summary>
 
 <br>
 
-ติดตั้ง [ส่วนขยาย Kilo Code](vscode:extension/kilocode.kilo-code) โดยตรง หรือดาวน์โหลดจาก [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code) สร้างบัญชีแล้วคุณจะเข้าถึงโมเดลมากกว่า 500 รายการ รวมถึง GPT-5.5, Claude Opus 4.7, Claude Sonnet 4.6 และ Gemini 3.1 Pro Preview ทั้งหมดในราคาผู้ให้บริการ
+à¸•à¸´à¸”à¸•à¸±à¹‰à¸‡ [à¸ªà¹ˆà¸§à¸™à¸‚à¸¢à¸²à¸¢ Teklrn AI](vscode:extension/kilocode.kilo-code) à¹‚à¸”à¸¢à¸•à¸£à¸‡ à¸«à¸£à¸·à¸­à¸”à¸²à¸§à¸™à¹Œà¹‚à¸«à¸¥à¸”à¸ˆà¸²à¸ [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kilocode.Teklrn-Code) à¸ªà¸£à¹‰à¸²à¸‡à¸šà¸±à¸à¸Šà¸µà¹à¸¥à¹‰à¸§à¸„à¸¸à¸“à¸ˆà¸°à¹€à¸‚à¹‰à¸²à¸–à¸¶à¸‡à¹‚à¸¡à¹€à¸”à¸¥à¸¡à¸²à¸à¸à¸§à¹ˆà¸² 500 à¸£à¸²à¸¢à¸à¸²à¸£ à¸£à¸§à¸¡à¸–à¸¶à¸‡ GPT-5.5, Claude Opus 4.7, Claude Sonnet 4.6 à¹à¸¥à¸° Gemini 3.1 Pro Preview à¸—à¸±à¹‰à¸‡à¸«à¸¡à¸”à¹ƒà¸™à¸£à¸²à¸„à¸²à¸œà¸¹à¹‰à¹ƒà¸«à¹‰à¸šà¸£à¸´à¸à¸²à¸£
 
 </details>
 
@@ -46,7 +46,7 @@ Kilo Code คือเอเจนต์เขียนโค้ดด้วย 
 npm install -g @kilocode/cli
 
 # curl
-curl -fsSL https://kilo.ai/cli/install | bash
+curl -fsSL https://teklrn.ai/cli/install | bash
 
 # pnpm
 pnpm add -g @kilocode/cli
@@ -55,13 +55,13 @@ pnpm add -g @kilocode/cli
 bun add -g @kilocode/cli
 
 # Homebrew (macOS / Linux)
-brew install Kilo-Org/tap/kilo
+brew install Teklrn-Org/tap/teklrn
 
 # Arch Linux (AUR)
-paru -S kilo-bin
+paru -S teklrn-bin
 ```
 
-จากนั้นรัน `kilo` ในไดเรกทอรีโปรเจกต์ใดก็ได้เพื่อเริ่มต้น
+à¸ˆà¸²à¸à¸™à¸±à¹‰à¸™à¸£à¸±à¸™ `teklrn` à¹ƒà¸™à¹„à¸”à¹€à¸£à¸à¸—à¸­à¸£à¸µà¹‚à¸›à¸£à¹€à¸ˆà¸à¸•à¹Œà¹ƒà¸”à¸à¹‡à¹„à¸”à¹‰à¹€à¸žà¸·à¹ˆà¸­à¹€à¸£à¸´à¹ˆà¸¡à¸•à¹‰à¸™
 
 </details>
 
@@ -70,7 +70,7 @@ paru -S kilo-bin
 
 <br>
 
-ติดตั้ง [ปลั๊กอิน Kilo Code](https://plugins.jetbrains.com/plugin/28350-kilo-code) จาก JetBrains Marketplace หรือค้นหา "Kilo Code" ใน `Settings → Plugins` ภายใน JetBrains IDE ใดก็ได้
+à¸•à¸´à¸”à¸•à¸±à¹‰à¸‡ [à¸›à¸¥à¸±à¹Šà¸à¸­à¸´à¸™ Teklrn AI](https://plugins.jetbrains.com/plugin/28350-kilo-code) à¸ˆà¸²à¸ JetBrains Marketplace à¸«à¸£à¸·à¸­à¸„à¹‰à¸™à¸«à¸² "Teklrn AI" à¹ƒà¸™ `Settings â†’ Plugins` à¸ à¸²à¸¢à¹ƒà¸™ JetBrains IDE à¹ƒà¸”à¸à¹‡à¹„à¸”à¹‰
 
 </details>
 
@@ -79,7 +79,7 @@ paru -S kilo-bin
 
 <br>
 
-รัน Kilo จากเว็บโดยไม่ต้องใช้เครื่องภายในที่ [app.kilo.ai/cloud](https://app.kilo.ai/cloud)
+à¸£à¸±à¸™ Teklrn à¸ˆà¸²à¸à¹€à¸§à¹‡à¸šà¹‚à¸”à¸¢à¹„à¸¡à¹ˆà¸•à¹‰à¸­à¸‡à¹ƒà¸Šà¹‰à¹€à¸„à¸£à¸·à¹ˆà¸­à¸‡à¸ à¸²à¸¢à¹ƒà¸™à¸—à¸µà¹ˆ [app.kilo.ai/cloud](https://app.kilo.ai/cloud)
 
 </details>
 
@@ -88,81 +88,81 @@ paru -S kilo-bin
 
 <br>
 
-ตั้งค่าการรีวิวโค้ดด้วย AI อัตโนมัติบน pull request ของคุณที่ [app.kilo.ai/code-reviews](https://app.kilo.ai/code-reviews)
+à¸•à¸±à¹‰à¸‡à¸„à¹ˆà¸²à¸à¸²à¸£à¸£à¸µà¸§à¸´à¸§à¹‚à¸„à¹‰à¸”à¸”à¹‰à¸§à¸¢ AI à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´à¸šà¸™ pull request à¸‚à¸­à¸‡à¸„à¸¸à¸“à¸—à¸µà¹ˆ [app.kilo.ai/code-reviews](https://app.kilo.ai/code-reviews)
 
 </details>
 
 <details>
-<summary>ติดตั้ง CLI จาก GitHub Releases (ไบนารี)</summary>
+<summary>à¸•à¸´à¸”à¸•à¸±à¹‰à¸‡ CLI à¸ˆà¸²à¸ GitHub Releases (à¹„à¸šà¸™à¸²à¸£à¸µ)</summary>
 
-ดาวน์โหลดไบนารีล่าสุดจาก [หน้า Releases](https://github.com/Kilo-Org/kilocode/releases)
+à¸”à¸²à¸§à¸™à¹Œà¹‚à¸«à¸¥à¸”à¹„à¸šà¸™à¸²à¸£à¸µà¸¥à¹ˆà¸²à¸ªà¸¸à¸”à¸ˆà¸²à¸ [à¸«à¸™à¹‰à¸² Releases](https://github.com/Teklrn-Org/kilocode/releases)
 
-| แพลตฟอร์ม | Asset |
+| à¹à¸žà¸¥à¸•à¸Ÿà¸­à¸£à¹Œà¸¡ | Asset |
 |---|---|
-| Windows (พีซีส่วนใหญ่) | `kilo-windows-x64.zip` |
-| macOS (Apple Silicon) | `kilo-darwin-arm64.zip` |
-| macOS (Intel) | `kilo-darwin-x64.zip` |
-| Linux x64 | `kilo-linux-x64.tar.gz` |
-| Linux ARM | `kilo-linux-arm64.tar.gz` |
+| Windows (à¸žà¸µà¸‹à¸µà¸ªà¹ˆà¸§à¸™à¹ƒà¸«à¸à¹ˆ) | `teklrn-windows-x64.zip` |
+| macOS (Apple Silicon) | `teklrn-darwin-arm64.zip` |
+| macOS (Intel) | `teklrn-darwin-x64.zip` |
+| Linux x64 | `teklrn-linux-x64.tar.gz` |
+| Linux ARM | `teklrn-linux-arm64.tar.gz` |
 
-หมายเหตุ: `x64-baseline` คือ build ที่เข้ากันได้สำหรับ CPU รุ่นเก่าที่ไม่มี AVX ส่วน `musl` คือ build แบบ static link สำหรับ Alpine หรือ Docker image ขั้นต่ำที่ไม่มี glibc `kilo-vscode-*.vsix` คือแพ็กเกจส่วนขยาย VS Code ไม่ใช่ CLI ไฟล์ `Source code` ใช้สำหรับ build จากซอร์ส
+à¸«à¸¡à¸²à¸¢à¹€à¸«à¸•à¸¸: `x64-baseline` à¸„à¸·à¸­ build à¸—à¸µà¹ˆà¹€à¸‚à¹‰à¸²à¸à¸±à¸™à¹„à¸”à¹‰à¸ªà¸³à¸«à¸£à¸±à¸š CPU à¸£à¸¸à¹ˆà¸™à¹€à¸à¹ˆà¸²à¸—à¸µà¹ˆà¹„à¸¡à¹ˆà¸¡à¸µ AVX à¸ªà¹ˆà¸§à¸™ `musl` à¸„à¸·à¸­ build à¹à¸šà¸š static link à¸ªà¸³à¸«à¸£à¸±à¸š Alpine à¸«à¸£à¸·à¸­ Docker image à¸‚à¸±à¹‰à¸™à¸•à¹ˆà¸³à¸—à¸µà¹ˆà¹„à¸¡à¹ˆà¸¡à¸µ glibc `teklrn-vscode-*.vsix` à¸„à¸·à¸­à¹à¸žà¹‡à¸à¹€à¸à¸ˆà¸ªà¹ˆà¸§à¸™à¸‚à¸¢à¸²à¸¢ VS Code à¹„à¸¡à¹ˆà¹ƒà¸Šà¹ˆ CLI à¹„à¸Ÿà¸¥à¹Œ `Source code` à¹ƒà¸Šà¹‰à¸ªà¸³à¸«à¸£à¸±à¸š build à¸ˆà¸²à¸à¸‹à¸­à¸£à¹Œà¸ª
 
 </details>
 
 ### Agents
 
-Kilo มาพร้อม agents เฉพาะทางที่คุณสลับได้ตามงาน คุณยังสร้าง agents แบบกำหนดเองได้ด้วย
+Teklrn à¸¡à¸²à¸žà¸£à¹‰à¸­à¸¡ agents à¹€à¸‰à¸žà¸²à¸°à¸—à¸²à¸‡à¸—à¸µà¹ˆà¸„à¸¸à¸“à¸ªà¸¥à¸±à¸šà¹„à¸”à¹‰à¸•à¸²à¸¡à¸‡à¸²à¸™ à¸„à¸¸à¸“à¸¢à¸±à¸‡à¸ªà¸£à¹‰à¸²à¸‡ agents à¹à¸šà¸šà¸à¸³à¸«à¸™à¸”à¹€à¸­à¸‡à¹„à¸”à¹‰à¸”à¹‰à¸§à¸¢
 
-- **Code** - ค่าเริ่มต้น ใช้ภาษาธรรมชาติในการเขียนและแก้ไขโค้ด
-- **Plan** - ออกแบบสถาปัตยกรรมและเขียนแผนการทำงานก่อนมีการเขียนโค้ด
-- **Ask** - ตอบคำถามเกี่ยวกับ codebase โดยไม่แตะไฟล์
-- **Debug** - แก้ไขและติดตามปัญหา
-- **Review** - รีวิวการเปลี่ยนแปลงและค้นหาปัญหาด้านประสิทธิภาพ ความปลอดภัย สไตล์ และ test coverage
+- **Code** - à¸„à¹ˆà¸²à¹€à¸£à¸´à¹ˆà¸¡à¸•à¹‰à¸™ à¹ƒà¸Šà¹‰à¸ à¸²à¸©à¸²à¸˜à¸£à¸£à¸¡à¸Šà¸²à¸•à¸´à¹ƒà¸™à¸à¸²à¸£à¹€à¸‚à¸µà¸¢à¸™à¹à¸¥à¸°à¹à¸à¹‰à¹„à¸‚à¹‚à¸„à¹‰à¸”
+- **Plan** - à¸­à¸­à¸à¹à¸šà¸šà¸ªà¸–à¸²à¸›à¸±à¸•à¸¢à¸à¸£à¸£à¸¡à¹à¸¥à¸°à¹€à¸‚à¸µà¸¢à¸™à¹à¸œà¸™à¸à¸²à¸£à¸—à¸³à¸‡à¸²à¸™à¸à¹ˆà¸­à¸™à¸¡à¸µà¸à¸²à¸£à¹€à¸‚à¸µà¸¢à¸™à¹‚à¸„à¹‰à¸”
+- **Ask** - à¸•à¸­à¸šà¸„à¸³à¸–à¸²à¸¡à¹€à¸à¸µà¹ˆà¸¢à¸§à¸à¸±à¸š codebase à¹‚à¸”à¸¢à¹„à¸¡à¹ˆà¹à¸•à¸°à¹„à¸Ÿà¸¥à¹Œ
+- **Debug** - à¹à¸à¹‰à¹„à¸‚à¹à¸¥à¸°à¸•à¸´à¸”à¸•à¸²à¸¡à¸›à¸±à¸à¸«à¸²
+- **Review** - à¸£à¸µà¸§à¸´à¸§à¸à¸²à¸£à¹€à¸›à¸¥à¸µà¹ˆà¸¢à¸™à¹à¸›à¸¥à¸‡à¹à¸¥à¸°à¸„à¹‰à¸™à¸«à¸²à¸›à¸±à¸à¸«à¸²à¸”à¹‰à¸²à¸™à¸›à¸£à¸°à¸ªà¸´à¸—à¸˜à¸´à¸ à¸²à¸ž à¸„à¸§à¸²à¸¡à¸›à¸¥à¸­à¸”à¸ à¸±à¸¢ à¸ªà¹„à¸•à¸¥à¹Œ à¹à¸¥à¸° test coverage
 
-เรียนรู้เพิ่มเติมเกี่ยวกับ [agents และ agents แบบกำหนดเอง](https://kilo.ai/docs/code-with-ai/agents/using-agents)
+à¹€à¸£à¸µà¸¢à¸™à¸£à¸¹à¹‰à¹€à¸žà¸´à¹ˆà¸¡à¹€à¸•à¸´à¸¡à¹€à¸à¸µà¹ˆà¸¢à¸§à¸à¸±à¸š [agents à¹à¸¥à¸° agents à¹à¸šà¸šà¸à¸³à¸«à¸™à¸”à¹€à¸­à¸‡](https://teklrn.ai/docs/code-with-ai/agents/using-agents)
 
-### ทำอะไรได้บ้าง
+### à¸—à¸³à¸­à¸°à¹„à¸£à¹„à¸”à¹‰à¸šà¹‰à¸²à¸‡
 
-- **สร้างโค้ด** จากภาษาธรรมชาติข้ามหลายไฟล์
-- **เติมโค้ดอัตโนมัติแบบ inline** พร้อมคำแนะนำ ghost-text และกด Tab เพื่อรับ
-- **ตรวจสอบตัวเอง** เพื่อให้เอเจนต์รีวิวและแก้งานของตนเอง
-- **ควบคุม terminal และ browser** เพื่อรันคำสั่งและทำงานบนเว็บอัตโนมัติ
-- **MCP marketplace** เพื่อค้นหาและเชื่อมต่อ MCP server ที่ขยายความสามารถของเอเจนต์
-- **โมเดลมากกว่า 500 รายการ** พร้อมการสลับระหว่างงาน เพื่อให้เหมาะกับ latency, cost และ reasoning ของงาน
+- **à¸ªà¸£à¹‰à¸²à¸‡à¹‚à¸„à¹‰à¸”** à¸ˆà¸²à¸à¸ à¸²à¸©à¸²à¸˜à¸£à¸£à¸¡à¸Šà¸²à¸•à¸´à¸‚à¹‰à¸²à¸¡à¸«à¸¥à¸²à¸¢à¹„à¸Ÿà¸¥à¹Œ
+- **à¹€à¸•à¸´à¸¡à¹‚à¸„à¹‰à¸”à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´à¹à¸šà¸š inline** à¸žà¸£à¹‰à¸­à¸¡à¸„à¸³à¹à¸™à¸°à¸™à¸³ ghost-text à¹à¸¥à¸°à¸à¸” Tab à¹€à¸žà¸·à¹ˆà¸­à¸£à¸±à¸š
+- **à¸•à¸£à¸§à¸ˆà¸ªà¸­à¸šà¸•à¸±à¸§à¹€à¸­à¸‡** à¹€à¸žà¸·à¹ˆà¸­à¹ƒà¸«à¹‰à¹€à¸­à¹€à¸ˆà¸™à¸•à¹Œà¸£à¸µà¸§à¸´à¸§à¹à¸¥à¸°à¹à¸à¹‰à¸‡à¸²à¸™à¸‚à¸­à¸‡à¸•à¸™à¹€à¸­à¸‡
+- **à¸„à¸§à¸šà¸„à¸¸à¸¡ terminal à¹à¸¥à¸° browser** à¹€à¸žà¸·à¹ˆà¸­à¸£à¸±à¸™à¸„à¸³à¸ªà¸±à¹ˆà¸‡à¹à¸¥à¸°à¸—à¸³à¸‡à¸²à¸™à¸šà¸™à¹€à¸§à¹‡à¸šà¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´
+- **MCP marketplace** à¹€à¸žà¸·à¹ˆà¸­à¸„à¹‰à¸™à¸«à¸²à¹à¸¥à¸°à¹€à¸Šà¸·à¹ˆà¸­à¸¡à¸•à¹ˆà¸­ MCP server à¸—à¸µà¹ˆà¸‚à¸¢à¸²à¸¢à¸„à¸§à¸²à¸¡à¸ªà¸²à¸¡à¸²à¸£à¸–à¸‚à¸­à¸‡à¹€à¸­à¹€à¸ˆà¸™à¸•à¹Œ
+- **à¹‚à¸¡à¹€à¸”à¸¥à¸¡à¸²à¸à¸à¸§à¹ˆà¸² 500 à¸£à¸²à¸¢à¸à¸²à¸£** à¸žà¸£à¹‰à¸­à¸¡à¸à¸²à¸£à¸ªà¸¥à¸±à¸šà¸£à¸°à¸«à¸§à¹ˆà¸²à¸‡à¸‡à¸²à¸™ à¹€à¸žà¸·à¹ˆà¸­à¹ƒà¸«à¹‰à¹€à¸«à¸¡à¸²à¸°à¸à¸±à¸š latency, cost à¹à¸¥à¸° reasoning à¸‚à¸­à¸‡à¸‡à¸²à¸™
 
-### โหมดอัตโนมัติ (CI/CD)
+### à¹‚à¸«à¸¡à¸”à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´ (CI/CD)
 
-รัน `kilo run` พร้อม `--auto` เพื่อทำงานอัตโนมัติเต็มรูปแบบโดยไม่มี prompts เหมาะสำหรับ CI/CD pipelines:
+à¸£à¸±à¸™ `kilo run` à¸žà¸£à¹‰à¸­à¸¡ `--auto` à¹€à¸žà¸·à¹ˆà¸­à¸—à¸³à¸‡à¸²à¸™à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´à¹€à¸•à¹‡à¸¡à¸£à¸¹à¸›à¹à¸šà¸šà¹‚à¸”à¸¢à¹„à¸¡à¹ˆà¸¡à¸µ prompts à¹€à¸«à¸¡à¸²à¸°à¸ªà¸³à¸«à¸£à¸±à¸š CI/CD pipelines:
 
 ```bash
 kilo run --auto "run tests and fix any failures"
 ```
 
-`--auto` ปิด prompt สิทธิ์ทั้งหมดและให้เอเจนต์ดำเนินการใดก็ได้โดยไม่ต้องยืนยัน ใช้เฉพาะในสภาพแวดล้อมที่เชื่อถือได้เท่านั้น
+`--auto` à¸›à¸´à¸” prompt à¸ªà¸´à¸—à¸˜à¸´à¹Œà¸—à¸±à¹‰à¸‡à¸«à¸¡à¸”à¹à¸¥à¸°à¹ƒà¸«à¹‰à¹€à¸­à¹€à¸ˆà¸™à¸•à¹Œà¸”à¸³à¹€à¸™à¸´à¸™à¸à¸²à¸£à¹ƒà¸”à¸à¹‡à¹„à¸”à¹‰à¹‚à¸”à¸¢à¹„à¸¡à¹ˆà¸•à¹‰à¸­à¸‡à¸¢à¸·à¸™à¸¢à¸±à¸™ à¹ƒà¸Šà¹‰à¹€à¸‰à¸žà¸²à¸°à¹ƒà¸™à¸ªà¸ à¸²à¸žà¹à¸§à¸”à¸¥à¹‰à¸­à¸¡à¸—à¸µà¹ˆà¹€à¸Šà¸·à¹ˆà¸­à¸–à¸·à¸­à¹„à¸”à¹‰à¹€à¸—à¹ˆà¸²à¸™à¸±à¹‰à¸™
 
-### เอกสาร
+### à¹€à¸­à¸à¸ªà¸²à¸£
 
-สำหรับการตั้งค่าและเรื่องอื่น ๆ ดูที่ [เอกสาร](https://kilo.ai/docs)
+à¸ªà¸³à¸«à¸£à¸±à¸šà¸à¸²à¸£à¸•à¸±à¹‰à¸‡à¸„à¹ˆà¸²à¹à¸¥à¸°à¹€à¸£à¸·à¹ˆà¸­à¸‡à¸­à¸·à¹ˆà¸™ à¹† à¸”à¸¹à¸—à¸µà¹ˆ [à¹€à¸­à¸à¸ªà¸²à¸£](https://teklrn.ai/docs)
 
-### การมีส่วนร่วม
+### à¸à¸²à¸£à¸¡à¸µà¸ªà¹ˆà¸§à¸™à¸£à¹ˆà¸§à¸¡
 
-ยินดีรับการมีส่วนร่วมจากนักพัฒนา นักเขียน และทุกคน เริ่มจาก [Contributing Guide](/CONTRIBUTING.md) สำหรับการตั้งค่าสภาพแวดล้อม มาตรฐานโค้ด และวิธีเปิด pull request ดู [RELEASING.md](../RELEASING.md) สำหรับกระบวนการ release ของส่วนขยาย VS Code และ CLI และ [packages/kilo-jetbrains/RELEASING.md](../packages/kilo-jetbrains/RELEASING.md) สำหรับปลั๊กอิน JetBrains
+à¸¢à¸´à¸™à¸”à¸µà¸£à¸±à¸šà¸à¸²à¸£à¸¡à¸µà¸ªà¹ˆà¸§à¸™à¸£à¹ˆà¸§à¸¡à¸ˆà¸²à¸à¸™à¸±à¸à¸žà¸±à¸’à¸™à¸² à¸™à¸±à¸à¹€à¸‚à¸µà¸¢à¸™ à¹à¸¥à¸°à¸—à¸¸à¸à¸„à¸™ à¹€à¸£à¸´à¹ˆà¸¡à¸ˆà¸²à¸ [Contributing Guide](/CONTRIBUTING.md) à¸ªà¸³à¸«à¸£à¸±à¸šà¸à¸²à¸£à¸•à¸±à¹‰à¸‡à¸„à¹ˆà¸²à¸ªà¸ à¸²à¸žà¹à¸§à¸”à¸¥à¹‰à¸­à¸¡ à¸¡à¸²à¸•à¸£à¸à¸²à¸™à¹‚à¸„à¹‰à¸” à¹à¸¥à¸°à¸§à¸´à¸˜à¸µà¹€à¸›à¸´à¸” pull request à¸”à¸¹ [RELEASING.md](../RELEASING.md) à¸ªà¸³à¸«à¸£à¸±à¸šà¸à¸£à¸°à¸šà¸§à¸™à¸à¸²à¸£ release à¸‚à¸­à¸‡à¸ªà¹ˆà¸§à¸™à¸‚à¸¢à¸²à¸¢ VS Code à¹à¸¥à¸° CLI à¹à¸¥à¸° [packages/teklrn-jetbrains/RELEASING.md](../packages/teklrn-jetbrains/RELEASING.md) à¸ªà¸³à¸«à¸£à¸±à¸šà¸›à¸¥à¸±à¹Šà¸à¸­à¸´à¸™ JetBrains
 
-โปรดอ่าน [Code of Conduct](/CODE_OF_CONDUCT.md) ก่อนเข้าร่วม
+à¹‚à¸›à¸£à¸”à¸­à¹ˆà¸²à¸™ [Code of Conduct](/CODE_OF_CONDUCT.md) à¸à¹ˆà¸­à¸™à¹€à¸‚à¹‰à¸²à¸£à¹ˆà¸§à¸¡
 
 ### License
 
-MIT คุณสามารถใช้ แก้ไข และแจกจ่ายโค้ดนี้ รวมถึงเชิงพาณิชย์ ตราบใดที่ยังเก็บ attribution และประกาศ license ไว้ ดู [License](/LICENSE)
+MIT à¸„à¸¸à¸“à¸ªà¸²à¸¡à¸²à¸£à¸–à¹ƒà¸Šà¹‰ à¹à¸à¹‰à¹„à¸‚ à¹à¸¥à¸°à¹à¸ˆà¸à¸ˆà¹ˆà¸²à¸¢à¹‚à¸„à¹‰à¸”à¸™à¸µà¹‰ à¸£à¸§à¸¡à¸–à¸¶à¸‡à¹€à¸Šà¸´à¸‡à¸žà¸²à¸“à¸´à¸Šà¸¢à¹Œ à¸•à¸£à¸²à¸šà¹ƒà¸”à¸—à¸µà¹ˆà¸¢à¸±à¸‡à¹€à¸à¹‡à¸š attribution à¹à¸¥à¸°à¸›à¸£à¸°à¸à¸²à¸¨ license à¹„à¸§à¹‰ à¸”à¸¹ [License](/LICENSE)
 
 ### FAQ
 
 <details>
-<summary>Kilo CLI มาจากไหน?</summary>
+<summary>Teklrn CLI à¸¡à¸²à¸ˆà¸²à¸à¹„à¸«à¸™?</summary>
 
-Kilo CLI เป็น fork ของ [OpenCode](https://github.com/anomalyco/opencode) ที่ได้รับการปรับปรุงให้ทำงานในแพลตฟอร์ม Kilo agentic engineering
+Teklrn CLI à¹€à¸›à¹‡à¸™ fork à¸‚à¸­à¸‡ [OpenCode](https://github.com/anomalyco/opencode) à¸—à¸µà¹ˆà¹„à¸”à¹‰à¸£à¸±à¸šà¸à¸²à¸£à¸›à¸£à¸±à¸šà¸›à¸£à¸¸à¸‡à¹ƒà¸«à¹‰à¸—à¸³à¸‡à¸²à¸™à¹ƒà¸™à¹à¸žà¸¥à¸•à¸Ÿà¸­à¸£à¹Œà¸¡ Teklrn agentic engineering
 
 </details>
 
 ---
 
-**เข้าร่วมชุมชน** [Discord](https://kilo.ai/discord) | [X](https://x.com/kilocode) | [Reddit](https://www.reddit.com/r/kilocode/)
+**à¹€à¸‚à¹‰à¸²à¸£à¹ˆà¸§à¸¡à¸Šà¸¸à¸¡à¸Šà¸™** [Discord](https://teklrn.ai/discord) | [X](https://x.com/kilocode) | [Reddit](https://www.reddit.com/r/kilocode/)

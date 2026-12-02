@@ -1,4 +1,4 @@
-# JetBrains ↔ VS Code Settings Parity: Easy Wins
+﻿# JetBrains â†” VS Code Settings Parity: Easy Wins
 
 ## How parity works here
 
@@ -10,13 +10,13 @@ Structural gap: today JetBrains only has **Models / Providers / Agent Behavior /
 settings pages. There is **no General / Display / Experimental / Context / Checkpoints** page.
 The lift for most easy wins is:
 
-1. Add a new `Configurable` page (using existing `settings/base/` primitives —
+1. Add a new `Configurable` page (using existing `settings/base/` primitives â€”
    `BaseSettingsUi`, `SettingsRow`, `SettingsToggle`, `SettingsListPanel`), register it in
-   `kilo.jetbrains.frontend.xml`.
-2. Extend the `buildConfigPatch` allowlist in `KiloCliDataParser.kt` (currently only
+   `teklrn.jetbrains.frontend.xml`.
+2. Extend the `buildConfigPatch` allowlist in `TeklrnCliDataParser.kt` (currently only
    `model`, `small_model`, `subagent_model`, `subagent_variant`, `default_agent`) and add
-   boolean/number JSON serialization — it currently only emits strings.
-3. Add localized labels to `KiloBundle.properties`.
+   boolean/number JSON serialization â€” it currently only emits strings.
+3. Add localized labels to `TeklrnBundle.properties`.
 
 No CLI/SDK change and no new runtime feature.
 
@@ -34,7 +34,7 @@ No CLI/SDK change and no new runtime feature.
 | Commit message (`commit_message.prompt`, `languageCommitMessage`) | No commit-message generation feature in JetBrains |
 | `language`, `fontSize`, `diff.renderMarkdown`, `agentWorkStyle` | VS Code-webview/onboarding-specific |
 
-## Tier 1 — Genuinely easy (CLI does all the work; just add UI + config key)
+## Tier 1 â€” Genuinely easy (CLI does all the work; just add UI + config key)
 
 | Setting | Config key | Type | Suggested page |
 |---|---|---|---|
@@ -56,13 +56,13 @@ No CLI/SDK change and no new runtime feature.
 | Per-tool toggles | `tools.<name>` | bool | Experimental |
 
 **Claude Code compatibility**: lives under "Agent Behavior" in VS Code, but in JetBrains the
-entire backend (`KiloClaudeCompatSettings` + RPC getter/setter + spawn-env wiring) already
-exists with no UI. Exposing it is the single lowest-effort item — just a checkbox bound to the
+entire backend (`TeklrnClaudeCompatSettings` + RPC getter/setter + spawn-env wiring) already
+exists with no UI. Exposing it is the single lowest-effort item â€” just a checkbox bound to the
 existing RPC, no config plumbing.
 
-⚠️ Hold back `experimental.image_generation` (adds a tool) — arguably "enabling a feature."
+âš ï¸ Hold back `experimental.image_generation` (adds a tool) â€” arguably "enabling a feature."
 
-## Tier 2 — Config is easy, but honoring it needs JetBrains rendering work
+## Tier 2 â€” Config is easy, but honoring it needs JetBrains rendering work
 
 | Setting | Config key | Extra work |
 |---|---|---|
@@ -77,7 +77,7 @@ seeded with Tier 1 behavioral settings, plus wire the already-built **Claude Cod
 toggle. This closes most of the non-feature gap with:
 
 - zero CLI/SDK changes,
-- one allowlist extension in `KiloCliDataParser.buildConfigPatch` (add keys + boolean/number serialization),
+- one allowlist extension in `TeklrnCliDataParser.buildConfigPatch` (add keys + boolean/number serialization),
 - reuse of existing `settings/base/` UI primitives and test patterns (`FakeAppRpcApi`
   frontend test + `MockCliServer` backend body assertion).
 

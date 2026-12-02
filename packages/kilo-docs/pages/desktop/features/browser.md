@@ -1,23 +1,23 @@
----
+﻿---
 title: "In-app browser"
-description: "Browse the web next to your chat, including pages the agent opens for you, in Kilo Desktop."
+description: "Browse the web next to your chat, including pages the agent opens for you, in Teklrn Desktop."
 ---
 
 # In-app browser
 
-Browse the web in a tab next to your chat — check documentation, dashboards, or a local dev server without switching to a separate application. Because it lives inside the chat, the browser is wired into your work with the agent.
+Browse the web in a tab next to your chat â€” check documentation, dashboards, or a local dev server without switching to a separate application. Because it lives inside the chat, the browser is wired into your work with the agent.
 
 ## Pages the agent opens 
 
-The agent can open a page for you — a local dev server it just started, or documentation it's pointing you to. If a tab is already showing that URL, the agent focuses it instead of opening another. It opens the page to show it to you, but it's not able to read the page contents.
+The agent can open a page for you â€” a local dev server it just started, or documentation it's pointing you to. If a tab is already showing that URL, the agent focuses it instead of opening another. It opens the page to show it to you, but it's not able to read the page contents.
 
 ## Links from chat
 
-Selecting an `http(s)` link in a chat message opens it in a browser tab of that chat, rather than sending you to a separate app. To use your system browser instead, hold **⌘** (macOS) or **Ctrl** (Windows/Linux) as you click. Right-click any link to choose **Open Link in Default Browser**.
+Selecting an `http(s)` link in a chat message opens it in a browser tab of that chat, rather than sending you to a separate app. To use your system browser instead, hold **âŒ˜** (macOS) or **Ctrl** (Windows/Linux) as you click. Right-click any link to choose **Open Link in Default Browser**.
 
 ## Workspace HTML files
 
-HTML files you open from [Files](/docs/desktop/features/files) — including pages you save from a chat — open rendered in a browser tab.
+HTML files you open from [Files](/docs/desktop/features/files) â€” including pages you save from a chat â€” open rendered in a browser tab.
 
 ## Browse on your own
 

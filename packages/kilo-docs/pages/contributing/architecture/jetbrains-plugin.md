@@ -1,11 +1,11 @@
----
+﻿---
 title: "JetBrains Plugin Architecture"
-description: "Architecture of the Kilo JetBrains split-mode plugin"
+description: "Architecture of the Teklrn JetBrains split-mode plugin"
 ---
 
 # JetBrains Plugin Architecture
 
-The JetBrains plugin (`packages/kilo-jetbrains/`) is a split-mode Swing client of [Kilo CLI runtime](/docs/contributing/architecture/cli-runtime). Frontend module renders IDE UI. Backend module owns project-local logic and one bundled `kilo serve` server. Shared module defines cross-process RPC contracts and serializable payloads.
+The JetBrains plugin (`packages/teklrn-jetbrains/`) is a split-mode Swing client of [Teklrn CLI runtime](/docs/contributing/architecture/cli-runtime). Frontend module renders IDE UI. Backend module owns project-local logic and one bundled `kilo serve` server. Shared module defines cross-process RPC contracts and serializable payloads.
 
 {% callout type="info" title="Scope" %}
 This page describes repository-defined plugin architecture and development checks. It does not claim Marketplace rollout state or remote-host deployment configuration.
@@ -33,12 +33,12 @@ flowchart LR
   subgraph backend ["JetBrains backend"]
     rpcImpl["RPC providers"]
     app["Backend app service"]
-    conn["KiloConnectionService"]
+    conn["TeklrnConnectionService"]
     workspaces["Directory workspace cache"]
     cli["Extracted kilo serve --port 0"]
   end
 
-  runtime["Kilo CLI runtime"]
+  runtime["Teklrn CLI runtime"]
 
   swing --> rpcClient --> rpcImpl --> app
   app --> conn --> cli --> runtime
@@ -51,10 +51,10 @@ Shared RPC surfaces separate app, workspace, session, and migration behavior.
 
 | Contract | Scope | Examples |
 |---|---|---|
-| `KiloAppRpcApi` | Application | Connect, state flow, health, retry, restart, reinstall, model state, profile, login, telemetry |
-| `KiloWorkspaceRpcApi` | Directory | Resolve real backend project directory, workspace state flow, reload, file lookup, open file |
-| `KiloSessionRpcApi` | Session and directory | Create/list sessions, prompt, stream events, permission and question replies, config update |
-| `KiloMigrationRpcApi` | Legacy migration | Detect, run, and observe migration state |
+| `TeklrnAppRpcApi` | Application | Connect, state flow, health, retry, restart, reinstall, model state, profile, login, telemetry |
+| `TeklrnWorkspaceRpcApi` | Directory | Resolve real backend project directory, workspace state flow, reload, file lookup, open file |
+| `TeklrnSessionRpcApi` | Session and directory | Create/list sessions, prompt, stream events, permission and question replies, config update |
+| `TeklrnMigrationRpcApi` | Legacy migration | Detect, run, and observe migration state |
 
 Frontend calls RPC from coroutines, not Event Dispatch Thread (EDT). Swing creation, mutation, and access remain on EDT. Long-lived RPC calls and flows should use JetBrains durable patterns so UI can survive reconnect and backend restart.
 
@@ -63,17 +63,17 @@ Frontend calls RPC from coroutines, not Event Dispatch Thread (EDT). Swing creat
 Backend extracts CLI resource from plugin JAR into IntelliJ system path:
 
 ```text
-<PathManager.getSystemPath()>/kilo/bin/kilo
-<PathManager.getSystemPath()>/kilo/bin/kilo.exe   # Windows
+<PathManager.getSystemPath()>/teklrn/bin/teklrn
+<PathManager.getSystemPath()>/teklrn/bin/teklrn.exe   # Windows
 ```
 
-It chooses platform resource by OS and CPU architecture, reuses extracted binary when resource size matches, and can force re-extraction during reinstall flow. This editor-owned child is separate from detached local daemon managed by `kilo daemon`.
+It chooses platform resource by OS and CPU architecture, reuses extracted binary when resource size matches, and can force re-extraction during reinstall flow. This editor-owned child is separate from detached local daemon managed by `teklrn daemon`.
 
 | Area | Behavior |
 |---|---|
 | Spawn | Runs extracted binary as `kilo serve --port 0` |
 | Port | CLI server prefers `4096`, then asks OS for free port; backend reads listening line from stdout |
-| Authentication | Generates random 32-byte hex password and passes `KILO_SERVER_PASSWORD`; username defaults to `kilo` |
+| Authentication | Generates random 32-byte hex password and passes `KILO_SERVER_PASSWORD`; username defaults to `teklrn` |
 | Environment | Sets JetBrains client/platform metadata, question tool enablement, telemetry level, Claude Code disable flag, and default edit/bash ask permissions unless overridden |
 | Ownership | Backend app service owns CLI manager and connection lifecycle |
 | Shutdown | Kills process descendants, then process; uses forced termination after timeout when needed |
@@ -126,7 +126,7 @@ Split mode changes path and UI assumptions:
 
 JetBrains Kotlin toolchain is Java 21. Gradle commands report missing or incompatible Java clearly; check Java only when diagnosing that failure mode.
 
-| Check | Command from `packages/kilo-jetbrains/` |
+| Check | Command from `packages/teklrn-jetbrains/` |
 |---|---|
 | Typecheck | `./gradlew typecheck` |
 | Tests | `./gradlew test` |
@@ -140,21 +140,21 @@ Run `Plugin DevKit | Code | Frontend and Backend API Usage` inspection when movi
 
 ## Icon skill
 
-For plugin icon creation, modification, or review, use the `icon-jetbrains` skill at `.kilo/skills/icon-jetbrains/SKILL.md` together with `packages/kilo-jetbrains/AGENTS.md`. The skill covers IntelliJ New UI SVG roles, sizing, palette, dark variants, and icon validation guidance.
+For plugin icon creation, modification, or review, use the `icon-jetbrains` skill at `.kilo/skills/icon-jetbrains/SKILL.md` together with `packages/teklrn-jetbrains/AGENTS.md`. The skill covers IntelliJ New UI SVG roles, sizing, palette, dark variants, and icon validation guidance.
 
 ## Source map
 
-Paths below are relative to [`Kilo-Org/kilocode`](https://github.com/Kilo-Org/kilocode).
+Paths below are relative to [`Teklrn-Org/kilocode`](https://github.com/Teklrn-Org/kilocode).
 
 | Concern | Source path |
 |---|---|
-| Split modules | `packages/kilo-jetbrains/settings.gradle.kts` and module XML descriptors |
-| Contributor constraints | `packages/kilo-jetbrains/AGENTS.md` and the `jetbrains-ui`/`jetbrains-session`/`jetbrains-arch`/`jetbrains-dev` skills under `.kilo/skills/` |
-| CLI lifecycle | `packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/cli/KiloBackendCliManager.kt` |
-| Connection recovery | `packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendConnectionService.kt` |
-| Workspace cache | `packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/workspace/KiloBackendWorkspaceManager.kt` |
-| Kotlin client generation | `packages/kilo-jetbrains/backend/build.gradle.kts` |
-| RPC contracts | `packages/kilo-jetbrains/shared/src/main/kotlin/ai/kilocode/rpc/` |
+| Split modules | `packages/teklrn-jetbrains/settings.gradle.kts` and module XML descriptors |
+| Contributor constraints | `packages/teklrn-jetbrains/AGENTS.md` and the `jetbrains-ui`/`jetbrains-session`/`jetbrains-arch`/`jetbrains-dev` skills under `.kilo/skills/` |
+| CLI lifecycle | `packages/teklrn-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/cli/TeklrnBackendCliManager.kt` |
+| Connection recovery | `packages/teklrn-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/TeklrnBackendConnectionService.kt` |
+| Workspace cache | `packages/teklrn-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/workspace/TeklrnBackendWorkspaceManager.kt` |
+| Kotlin client generation | `packages/teklrn-jetbrains/backend/build.gradle.kts` |
+| RPC contracts | `packages/teklrn-jetbrains/shared/src/main/kotlin/ai/kilocode/rpc/` |
 
 ## Related pages
 

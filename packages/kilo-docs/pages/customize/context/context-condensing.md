@@ -1,4 +1,4 @@
----
+﻿---
 title: "Context Condensing"
 description: "Manage conversation context to optimize token usage and maintain long sessions"
 ---
@@ -7,11 +7,11 @@ description: "Manage conversation context to optimize token usage and maintain l
 
 ## Overview
 
-When working on complex tasks, conversations with Kilo Code can grow long and consume a significant portion of the AI model's context window. **Context Condensing** is a feature that intelligently summarizes your conversation history, reducing token usage while preserving the essential information needed to continue your work effectively.
+When working on complex tasks, conversations with Teklrn AI can grow long and consume a significant portion of the AI model's context window. **Context Condensing** is a feature that intelligently summarizes your conversation history, reducing token usage while preserving the essential information needed to continue your work effectively.
 
 ## The Problem: Context Window Limits
 
-Every AI model has a maximum context window — a limit on how much text it can process at once. As your conversation grows with code snippets, file contents, and back-and-forth discussions, you may approach this limit. When this happens, you might experience:
+Every AI model has a maximum context window â€” a limit on how much text it can process at once. As your conversation grows with code snippets, file contents, and back-and-forth discussions, you may approach this limit. When this happens, you might experience:
 
 - Slower responses as the model processes more tokens
 - Higher API costs due to increased token usage
@@ -22,7 +22,7 @@ Every AI model has a maximum context window — a limit on how much text it can 
 
 ## The Solution: Auto-Compaction
 
-Kilo Code uses a **Compaction** system to manage context automatically. When your conversation approaches the token limit, compaction kicks in and produces an anchored summary that captures:
+Teklrn AI uses a **Compaction** system to manage context automatically. When your conversation approaches the token limit, compaction kicks in and produces an anchored summary that captures:
 
 - The overall goal of the session
 - Constraints and preferences you gave along the way
@@ -30,15 +30,15 @@ Kilo Code uses a **Compaction** system to manage context automatically. When you
 - Critical context needed to continue
 - Relevant files and directories
 
-This summary replaces older conversation history while Kilo keeps the most recent turns verbatim when they fit. If a session has already been compacted, Kilo updates the previous summary instead of starting over, preserving still-relevant details and removing stale ones.
+This summary replaces older conversation history while Teklrn keeps the most recent turns verbatim when they fit. If a session has already been compacted, Teklrn updates the previous summary instead of starting over, preserving still-relevant details and removing stale ones.
 
 ## How Compaction Triggers
 
 ### Automatic trigger
 
-Kilo checks provider-reported usage after each response and estimates the outgoing text, system instructions, and tool definitions before contacting the provider. Compaction runs when either count reaches `compaction.threshold_percent`, or when the remaining window hits the reserved safety buffer, whichever happens first.
+Teklrn checks provider-reported usage after each response and estimates the outgoing text, system instructions, and tool definitions before contacting the provider. Compaction runs when either count reaches `compaction.threshold_percent`, or when the remaining window hits the reserved safety buffer, whichever happens first.
 
-How the buffer is chosen depends on what the model declares. When the model advertises a separate input limit, the buffer defaults to 20,000 tokens (or the model's maximum output size, whichever is smaller). When the model only declares a single context window, Kilo instead reserves the model's full output cap — up to 32,000 tokens.
+How the buffer is chosen depends on what the model declares. When the model advertises a separate input limit, the buffer defaults to 20,000 tokens (or the model's maximum output size, whichever is smaller). When the model only declares a single context window, Teklrn instead reserves the model's full output cap â€” up to 32,000 tokens.
 
 `compaction.threshold_percent` is optional. Set it from `1` to `100` to compact at that percentage of the model input or context window.
 
@@ -46,7 +46,7 @@ Custom models that do not declare a context window are not tracked, and auto-com
 
 ### Context Pruning
 
-Between turns, Kilo also runs a lighter **prune** pass. It walks completed tool outputs outside a 40,000-token recency window and replaces them with `"[Old tool result content cleared]"`. Pruning runs incrementally so large tool outputs don't consume space forever, even before full compaction is needed.
+Between turns, Teklrn also runs a lighter **prune** pass. It walks completed tool outputs outside a 40,000-token recency window and replaces them with `"[Old tool result content cleared]"`. Pruning runs incrementally so large tool outputs don't consume space forever, even before full compaction is needed.
 
 ### Manual Compaction
 
@@ -54,7 +54,7 @@ You can trigger compaction at any time:
 
 - **Slash command**: type `/compact` in chat (also findable by typing `smol` or `condense`)
 - **Task header button**: click the compact icon in the active task header
-- **Settings**: toggle auto-compaction in **Settings → Context**
+- **Settings**: toggle auto-compaction in **Settings â†’ Context**
 
 ## Defaults
 
@@ -95,7 +95,7 @@ Compaction is configured in your `kilo.jsonc` file:
 
 ### Use a different model for compaction
 
-Summarization can use a different model than your main agent. In VS Code, choose **Compaction model** under **Settings → Models**. The Compaction section in **Settings → Context** links to this selector. You can also configure a dedicated compaction agent in `kilo.jsonc`:
+Summarization can use a different model than your main agent. In VS Code, choose **Compaction model** under **Settings â†’ Models**. The Compaction section in **Settings â†’ Context** links to this selector. You can also configure a dedicated compaction agent in `kilo.jsonc`:
 
 ```jsonc
 {
@@ -124,7 +124,7 @@ The selection applies to automatic and manual compaction without changing your c
 
 ## The Solution: Auto-Compaction
 
-Kilo CLI uses a **Compaction** system to manage context automatically. When your conversation approaches the token limit, compaction kicks in and produces an anchored summary that captures:
+Teklrn CLI uses a **Compaction** system to manage context automatically. When your conversation approaches the token limit, compaction kicks in and produces an anchored summary that captures:
 
 - The overall goal of the session
 - Constraints and preferences you gave along the way
@@ -132,15 +132,15 @@ Kilo CLI uses a **Compaction** system to manage context automatically. When your
 - Critical context needed to continue
 - Relevant files and directories
 
-This summary replaces older conversation history while Kilo keeps the most recent turns verbatim when they fit. If a session has already been compacted, Kilo updates the previous summary instead of starting over, preserving still-relevant details and removing stale ones.
+This summary replaces older conversation history while Teklrn keeps the most recent turns verbatim when they fit. If a session has already been compacted, Teklrn updates the previous summary instead of starting over, preserving still-relevant details and removing stale ones.
 
 ## How Compaction Triggers
 
 ### Automatic trigger
 
-Kilo checks provider-reported usage after each response and estimates the outgoing text, system instructions, and tool definitions before contacting the provider. Compaction runs when either count reaches `compaction.threshold_percent`, or when the remaining window hits the reserved safety buffer, whichever happens first.
+Teklrn checks provider-reported usage after each response and estimates the outgoing text, system instructions, and tool definitions before contacting the provider. Compaction runs when either count reaches `compaction.threshold_percent`, or when the remaining window hits the reserved safety buffer, whichever happens first.
 
-How the buffer is chosen depends on what the model declares. When the model advertises a separate input limit, the buffer defaults to 20,000 tokens (or the model's maximum output size, whichever is smaller). When the model only declares a single context window, Kilo instead reserves the model's full output cap — up to 32,000 tokens.
+How the buffer is chosen depends on what the model declares. When the model advertises a separate input limit, the buffer defaults to 20,000 tokens (or the model's maximum output size, whichever is smaller). When the model only declares a single context window, Teklrn instead reserves the model's full output cap â€” up to 32,000 tokens.
 
 `compaction.threshold_percent` is optional. Set it from `1` to `100` to compact at that percentage of the model input or context window.
 
@@ -148,7 +148,7 @@ How the buffer is chosen depends on what the model declares. When the model adve
 
 ### Context Pruning
 
-Between turns, Kilo also runs a lighter **prune** pass. It walks completed tool outputs outside a 40,000-token recency window and replaces them with `"[Old tool result content cleared]"`. Pruning runs incrementally so large tool outputs don't consume space forever, even before full compaction is needed.
+Between turns, Teklrn also runs a lighter **prune** pass. It walks completed tool outputs outside a 40,000-token recency window and replaces them with `"[Old tool result content cleared]"`. Pruning runs incrementally so large tool outputs don't consume space forever, even before full compaction is needed.
 
 ### Manual Compaction
 
@@ -237,8 +237,8 @@ The reserved safety buffer still applies and can trigger compaction earlier than
 
 On models that advertise a separate input limit, the `reserved` value is a trade-off:
 
-- **Lower value** (e.g. `10000`) → compaction triggers later, you get more turns out of the raw window, but you risk a mid-turn context overflow if a single response is larger than the buffer.
-- **Higher value** (e.g. `40000`) → compaction triggers earlier, fewer overflow errors, but shorter effective conversations between summaries.
+- **Lower value** (e.g. `10000`) â†’ compaction triggers later, you get more turns out of the raw window, but you risk a mid-turn context overflow if a single response is larger than the buffer.
+- **Higher value** (e.g. `40000`) â†’ compaction triggers earlier, fewer overflow errors, but shorter effective conversations between summaries.
 
 The default of `~20K` is tuned to leave room for a full-size assistant response plus tool output. The setting has no effect on models with a single context window, which always reserve their full output cap instead.
 

@@ -1,4 +1,4 @@
-# Modes / Agents Sub-Tab Parity
+﻿# Modes / Agents Sub-Tab Parity
 
 **Priority:** P2
 
@@ -14,7 +14,7 @@ The legacy "Modes" sub-tab was a 1794-line component with comprehensive mode man
 | Select mode to configure | Popover/Command searchable combobox | Click-to-edit in agent list |
 | Create new mode | Full dialog: name, slug, save location, role definition, description, when-to-use, tool groups, custom instructions | "Create New Mode" button with form: name (validated), description, system prompt |
 | Delete custom mode | Confirmation dialog | Delete button with confirmation dialog |
-| Rename custom mode | Inline text field with save/cancel | Not available — name is immutable after creation |
+| Rename custom mode | Inline text field with save/cancel | Not available â€” name is immutable after creation |
 | Export mode | Export to file button | Not available |
 | Import mode | Import dialog (project/global) | Not available (marketplace handles this) |
 | Edit modes config (JSON) | Dropdown: "Edit Global Modes" / "Edit Project Modes" | Not available |
@@ -54,7 +54,7 @@ The legacy "Modes" sub-tab was a 1794-line component with comprehensive mode man
 
 | Feature | Legacy | New |
 |---|---|---|
-| Share modes banner | `KiloShareModesBanner` component | Not available |
+| Share modes banner | `TeklrnShareModesBanner` component | Not available |
 | Organization mode warning | Warning when mode has `source === "organization"` | Not available |
 
 ### CLI Agent Fields Not Exposed
@@ -76,7 +76,7 @@ These are CLI capabilities beyond what the legacy had:
 ### Important (P2)
 
 - **When to Use field**: Add a text area for orchestrator routing hints (if CLI supports it)
-- **System prompt preview**: Add a button to view the full rendered system prompt — requires a CLI endpoint to return the assembled prompt for an agent
+- **System prompt preview**: Add a button to view the full rendered system prompt â€” requires a CLI endpoint to return the assembled prompt for an agent
 - **Import/Export**: Add import (from file) and export (to file) for agent/mode definitions
 - **Default variant per agent**: Expose `agent[name].variant` for persistent thinking effort defaults
 - **Hidden/disable toggles**: Add visibility controls for agents

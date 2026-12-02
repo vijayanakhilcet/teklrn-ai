@@ -1,17 +1,17 @@
----
+﻿---
 title: "Autocomplete"
-description: "AI-powered code autocompletion in Kilo Code"
+description: "AI-powered code autocompletion in Teklrn AI"
 ---
 
 # Autocomplete
 
-Kilo Code's autocomplete feature provides intelligent code suggestions and completions while you're typing, helping you write code faster and more efficiently. It offers both automatic and manual triggering options.
+Teklrn AI's autocomplete feature provides intelligent code suggestions and completions while you're typing, helping you write code faster and more efficiently. It offers both automatic and manual triggering options.
 
 ## How Autocomplete Works
 
-The extension uses **Fill-in-the-Middle (FIM)** completion routed through the **Kilo Gateway**. It analyzes the code before and after your cursor to generate contextually accurate inline suggestions.
+The extension uses **Fill-in-the-Middle (FIM)** completion routed through the **Teklrn Gateway**. It analyzes the code before and after your cursor to generate contextually accurate inline suggestions.
 
-Autocomplete uses **Codestral** (`mistralai/codestral-2508`) by Mistral AI, billed through your Kilo account.
+Autocomplete uses **Codestral** (`mistralai/codestral-2508`) by Mistral AI, billed through your Teklrn account.
 
 ## Triggering Options
 
@@ -29,7 +29,7 @@ This keybinding requires `kilo-code.new.autocomplete.enableSmartInlineTaskKeybin
 
 ## Provider and Model
 
-Autocomplete requests are routed through the **Kilo Gateway** and use **Codestral** (`mistralai/codestral-2508`). It uses Kilo credits unless you add a Mistral API key via BYOK. With BYOK, your Mistral plan and usage limits apply; autocomplete is not guaranteed to be free. See [Setting up Mistral for autocomplete](/docs/code-with-ai/features/autocomplete/mistral-setup).
+Autocomplete requests are routed through the **Teklrn Gateway** and use **Codestral** (`mistralai/codestral-2508`). It uses Teklrn credits unless you add a Mistral API key via BYOK. With BYOK, your Mistral plan and usage limits apply; autocomplete is not guaranteed to be free. See [Setting up Mistral for autocomplete](/docs/code-with-ai/features/autocomplete/mistral-setup).
 
 ## Status Bar
 
@@ -44,13 +44,13 @@ You can temporarily disable autocomplete by clicking the status bar item to **sn
 
 ## Copilot Conflict Detection
 
-The extension automatically detects if **GitHub Copilot** inline suggestions are enabled and warns you about potential conflicts. Disable Copilot's inline completions for the best experience with Kilo Code autocomplete.
+The extension automatically detects if **GitHub Copilot** inline suggestions are enabled and warns you about potential conflicts. Disable Copilot's inline completions for the best experience with Teklrn AI autocomplete.
 
 ## Best Practices
 
 1. **Use Manual Autocomplete for precision**: When you need suggestions at specific moments, use the keyboard shortcut rather than relying on auto-trigger
 2. **Use chat for complex changes**: Chat is better suited for multi-file changes and substantial code modifications
-3. **Steer autocomplete with comments**: Write a comment describing what you want before triggering autocomplete, or type a function signature — autocomplete will fill in the implementation
+3. **Steer autocomplete with comments**: Write a comment describing what you want before triggering autocomplete, or type a function signature â€” autocomplete will fill in the implementation
 
 4. **Check the status bar tooltip**: Hover the status bar item to see autocomplete state and cost tracking
 
@@ -66,7 +66,7 @@ The extension automatically detects if **GitHub Copilot** inline suggestions are
 
 - Autocomplete works best with clear, well-structured code
 - Comments above functions help autocomplete understand intent
-- Variable and function names matter — descriptive names lead to better suggestions
+- Variable and function names matter â€” descriptive names lead to better suggestions
 
 ## Related Features
 

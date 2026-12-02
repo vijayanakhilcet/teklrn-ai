@@ -1,11 +1,11 @@
----
+﻿---
 title: "Using Agents"
-description: "Understanding and using different agents in Kilo Code"
+description: "Understanding and using different agents in Teklrn AI"
 ---
 
 # Using Agents
 
-Agents in Kilo Code are specialized personas that tailor the assistant's behavior to your current task. Each agent offers different capabilities, expertise, and access levels to help you accomplish specific goals.
+Agents in Teklrn AI are specialized personas that tailor the assistant's behavior to your current task. Each agent offers different capabilities, expertise, and access levels to help you accomplish specific goals.
 
 ## Why Use Different Agents?
 
@@ -50,7 +50,7 @@ There are several ways to switch agents:
 | **Description** | A skilled software engineer with expertise in programming languages, design patterns, and best practices |
 | **Tool Access** | Full access to all tools: `read`, `edit`, `glob`, `grep`, `bash`, `task`, `webfetch`, plus tools from MCP servers |
 | **Ideal For** | Writing code, implementing features, debugging, and general development |
-| **Special Features** | No tool restrictions — full flexibility for all coding tasks |
+| **Special Features** | No tool restrictions â€” full flexibility for all coding tasks |
 
 ### ask
 
@@ -89,7 +89,7 @@ There are several ways to switch agents:
 | **Special Features** | Delegates work to other agents; also has access to the **explore** subagent for codebase exploration |
 
 {% callout type="warning" %}
-Orchestrator is deprecated and will be removed in a future release. Agents with full tool access (Code, Plan, Debug) now support subagents natively — there's no need for a dedicated orchestrator. See [Orchestrator Mode (Deprecated)](/docs/code-with-ai/agents/orchestrator-mode) for migration details.
+Orchestrator is deprecated and will be removed in a future release. Agents with full tool access (Code, Plan, Debug) now support subagents natively â€” there's no need for a dedicated orchestrator. See [Orchestrator Mode (Deprecated)](/docs/code-with-ai/agents/orchestrator-mode) for migration details.
 {% /callout %}
 
 {% callout type="info" %}
@@ -106,7 +106,7 @@ The VSCode extension and CLI do not include a built-in Review agent. Code review
 | **Description** | A skilled software engineer with expertise in programming languages, design patterns, and best practices |
 | **Tool Access** | Full access to all tools: `read`, `edit`, `glob`, `grep`, `bash`, `task`, `webfetch`, plus tools from MCP servers |
 | **Ideal For** | Writing code, implementing features, debugging, and general development |
-| **Special Features** | No tool restrictions — full flexibility for all coding tasks |
+| **Special Features** | No tool restrictions â€” full flexibility for all coding tasks |
 
 ### ask
 
@@ -145,7 +145,7 @@ The VSCode extension and CLI do not include a built-in Review agent. Code review
 | **Special Features** | Delegates work to other agents; also has access to the **explore** subagent for codebase exploration |
 
 {% callout type="warning" %}
-Orchestrator is deprecated and will be removed in a future release. Agents with full tool access (Code, Plan, Debug) now support subagents natively — there's no need for a dedicated orchestrator. See [Orchestrator Mode (Deprecated)](/docs/code-with-ai/agents/orchestrator-mode) for migration details.
+Orchestrator is deprecated and will be removed in a future release. Agents with full tool access (Code, Plan, Debug) now support subagents natively â€” there's no need for a dedicated orchestrator. See [Orchestrator Mode (Deprecated)](/docs/code-with-ai/agents/orchestrator-mode) for migration details.
 {% /callout %}
 
 {% callout type="info" %}

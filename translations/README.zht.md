@@ -1,38 +1,38 @@
-<p align="center">
-  <a href="../README.md">English</a> | <a href="README.zh.md">简体中文</a> | 繁體中文 | <a href="README.ko.md">한국어</a> | <a href="README.de.md">Deutsch</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.it.md">Italiano</a> | <a href="README.da.md">Dansk</a> | <a href="README.ja.md">日本語</a> | <a href="README.pl.md">Polski</a> | <a href="README.ru.md">Русский</a> | <a href="README.bs.md">Bosanski</a> | <a href="README.ar.md">العربية</a> | <a href="README.no.md">Norsk</a> | <a href="README.br.md">Português (Brasil)</a> | <a href="README.th.md">ไทย</a> | <a href="README.tr.md">Türkçe</a> | <a href="README.uk.md">Українська</a> | <a href="README.bn.md">বাংলা</a> | <a href="README.gr.md">Ελληνικά</a> | <a href="README.vi.md">Tiếng Việt</a>
+﻿<p align="center">
+  <a href="../README.md">English</a> | <a href="README.zh.md">ç®€ä½“ä¸­æ–‡</a> | ç¹é«”ä¸­æ–‡ | <a href="README.ko.md">í•œêµ­ì–´</a> | <a href="README.de.md">Deutsch</a> | <a href="README.es.md">EspaÃ±ol</a> | <a href="README.fr.md">FranÃ§ais</a> | <a href="README.it.md">Italiano</a> | <a href="README.da.md">Dansk</a> | <a href="README.ja.md">æ—¥æœ¬èªž</a> | <a href="README.pl.md">Polski</a> | <a href="README.ru.md">Ð ÑƒÑÑÐºÐ¸Ð¹</a> | <a href="README.bs.md">Bosanski</a> | <a href="README.ar.md">Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©</a> | <a href="README.no.md">Norsk</a> | <a href="README.br.md">PortuguÃªs (Brasil)</a> | <a href="README.th.md">à¹„à¸—à¸¢</a> | <a href="README.tr.md">TÃ¼rkÃ§e</a> | <a href="README.uk.md">Ð£ÐºÑ€Ð°Ñ—Ð½ÑÑŒÐºÐ°</a> | <a href="README.bn.md">à¦¬à¦¾à¦‚à¦²à¦¾</a> | <a href="README.gr.md">Î•Î»Î»Î·Î½Î¹ÎºÎ¬</a> | <a href="README.vi.md">Tiáº¿ng Viá»‡t</a>
 </p>
 
 <p align="center">
-  <a href="https://kilo.ai"><img width="250" alt="Kilo Code logo" src="https://github.com/user-attachments/assets/bdb0c174-b9fd-40ad-a47b-f3aab9b54e8d" /></a>
+  <a href="https://teklrn.ai"><img width="250" alt="Teklrn AI logo" src="https://github.com/user-attachments/assets/bdb0c174-b9fd-40ad-a47b-f3aab9b54e8d" /></a>
 </p>
 
-<p align="center">用於在 VS Code、JetBrains 或 CLI 中運用 AI 建構的開源編碼代理。</p>
+<p align="center">ç”¨æ–¼åœ¨ VS Codeã€JetBrains æˆ– CLI ä¸­é‹ç”¨ AI å»ºæ§‹çš„é–‹æºç·¨ç¢¼ä»£ç†ã€‚</p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code"><img src="https://raster.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace" height="20"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=kilocode.Teklrn-Code"><img src="https://raster.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace" height="20"></a>
   <a href="https://www.npmjs.com/package/@kilocode/cli"><img alt="npm" src="https://raster.shields.io/npm/v/@kilocode/cli?style=flat" height="20" /></a>
   <a href="https://x.com/kilocode"><img src="https://raster.shields.io/badge/kilocode-000000?style=flat&logo=x&logoColor=white" alt="X (Twitter)" height="20"></a>
   <a href="https://blog.kilo.ai"><img src="https://raster.shields.io/badge/Blog-555?style=flat&logo=substack&logoColor=white" alt="Blog" height="20"></a>
-  <a href="https://kilo.ai/discord"><img src="https://raster.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord" height="20"></a>
+  <a href="https://teklrn.ai/discord"><img src="https://raster.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord" height="20"></a>
   <a href="https://www.reddit.com/r/kilocode/"><img src="https://raster.shields.io/badge/Join%20r%2Fkilocode-D84315?style=flat&logo=reddit&logoColor=white" alt="Reddit" height="20"></a>
 </p>
 
-![Kilo-in-VS-Code-and-CLI](https://github.com/user-attachments/assets/0536ca59-ed81-4512-9e05-d186187a1b52)
+![Teklrn-in-VS-Code-and-CLI](https://github.com/user-attachments/assets/0536ca59-ed81-4512-9e05-d186187a1b52)
 
 ---
 
-Kilo Code 是一個 AI 編碼代理，可在你工作的任何地方使用：[VS Code](https://kilo.ai/landing/vs-code)、[JetBrains](https://kilo.ai/features/jetbrains-native) 和 [CLI](https://kilo.ai/cli)。它是開源專案，並採用開放定價。你可以從 500 多個模型中選擇，在任務中途切換模型，並按模型供應商的價格付費，沒有加價。開始使用不需要 API 金鑰。
+Teklrn AI æ˜¯ä¸€å€‹ AI ç·¨ç¢¼ä»£ç†ï¼Œå¯åœ¨ä½ å·¥ä½œçš„ä»»ä½•åœ°æ–¹ä½¿ç”¨ï¼š[VS Code](https://teklrn.ai/landing/vs-code)ã€[JetBrains](https://teklrn.ai/features/jetbrains-native) å’Œ [CLI](https://teklrn.ai/cli)ã€‚å®ƒæ˜¯é–‹æºå°ˆæ¡ˆï¼Œä¸¦æŽ¡ç”¨é–‹æ”¾å®šåƒ¹ã€‚ä½ å¯ä»¥å¾ž 500 å¤šå€‹æ¨¡åž‹ä¸­é¸æ“‡ï¼Œåœ¨ä»»å‹™ä¸­é€”åˆ‡æ›æ¨¡åž‹ï¼Œä¸¦æŒ‰æ¨¡åž‹ä¾›æ‡‰å•†çš„åƒ¹æ ¼ä»˜è²»ï¼Œæ²’æœ‰åŠ åƒ¹ã€‚é–‹å§‹ä½¿ç”¨ä¸éœ€è¦ API é‡‘é‘°ã€‚
 
-### 安裝
+### å®‰è£
 
-選擇你想執行 Kilo 的位置。
+é¸æ“‡ä½ æƒ³åŸ·è¡Œ Teklrn çš„ä½ç½®ã€‚
 
 <details open>
 <summary><strong>VS Code</strong></summary>
 
 <br>
 
-直接安裝 [Kilo Code 擴充功能](vscode:extension/kilocode.kilo-code)，或從 [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code) 取得。建立帳戶後，你可以按供應商價格使用 500 多個模型，包括 GPT-5.5、Claude Opus 4.7、Claude Sonnet 4.6 和 Gemini 3.1 Pro Preview。
+ç›´æŽ¥å®‰è£ [Teklrn AI æ“´å……åŠŸèƒ½](vscode:extension/kilocode.kilo-code)ï¼Œæˆ–å¾ž [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kilocode.Teklrn-Code) å–å¾—ã€‚å»ºç«‹å¸³æˆ¶å¾Œï¼Œä½ å¯ä»¥æŒ‰ä¾›æ‡‰å•†åƒ¹æ ¼ä½¿ç”¨ 500 å¤šå€‹æ¨¡åž‹ï¼ŒåŒ…æ‹¬ GPT-5.5ã€Claude Opus 4.7ã€Claude Sonnet 4.6 å’Œ Gemini 3.1 Pro Previewã€‚
 
 </details>
 
@@ -46,7 +46,7 @@ Kilo Code 是一個 AI 編碼代理，可在你工作的任何地方使用：[VS
 npm install -g @kilocode/cli
 
 # curl
-curl -fsSL https://kilo.ai/cli/install | bash
+curl -fsSL https://teklrn.ai/cli/install | bash
 
 # pnpm
 pnpm add -g @kilocode/cli
@@ -55,13 +55,13 @@ pnpm add -g @kilocode/cli
 bun add -g @kilocode/cli
 
 # Homebrew (macOS / Linux)
-brew install Kilo-Org/tap/kilo
+brew install Teklrn-Org/tap/teklrn
 
 # Arch Linux (AUR)
-paru -S kilo-bin
+paru -S teklrn-bin
 ```
 
-然後在任何專案目錄中執行 `kilo` 即可開始。
+ç„¶å¾Œåœ¨ä»»ä½•å°ˆæ¡ˆç›®éŒ„ä¸­åŸ·è¡Œ `teklrn` å³å¯é–‹å§‹ã€‚
 
 </details>
 
@@ -70,7 +70,7 @@ paru -S kilo-bin
 
 <br>
 
-從 JetBrains Marketplace 安裝 [Kilo Code 外掛](https://plugins.jetbrains.com/plugin/28350-kilo-code)，或在任何 JetBrains IDE 的 `Settings → Plugins` 中搜尋 "Kilo Code"。
+å¾ž JetBrains Marketplace å®‰è£ [Teklrn AI å¤–æŽ›](https://plugins.jetbrains.com/plugin/28350-kilo-code)ï¼Œæˆ–åœ¨ä»»ä½• JetBrains IDE çš„ `Settings â†’ Plugins` ä¸­æœå°‹ "Teklrn AI"ã€‚
 
 </details>
 
@@ -79,90 +79,90 @@ paru -S kilo-bin
 
 <br>
 
-無需本機電腦，在 Web 上透過 [app.kilo.ai/cloud](https://app.kilo.ai/cloud) 執行 Kilo。
+ç„¡éœ€æœ¬æ©Ÿé›»è…¦ï¼Œåœ¨ Web ä¸Šé€éŽ [app.kilo.ai/cloud](https://app.kilo.ai/cloud) åŸ·è¡Œ Teklrnã€‚
 
 </details>
 
 <details>
-<summary><strong>程式碼審查</strong></summary>
+<summary><strong>ç¨‹å¼ç¢¼å¯©æŸ¥</strong></summary>
 
 <br>
 
-在 [app.kilo.ai/code-reviews](https://app.kilo.ai/code-reviews) 為你的 Pull Request 設定自動 AI 程式碼審查。
+åœ¨ [app.kilo.ai/code-reviews](https://app.kilo.ai/code-reviews) ç‚ºä½ çš„ Pull Request è¨­å®šè‡ªå‹• AI ç¨‹å¼ç¢¼å¯©æŸ¥ã€‚
 
 </details>
 
 <details>
-<summary>從 GitHub Releases 安裝 CLI（二進位檔）</summary>
+<summary>å¾ž GitHub Releases å®‰è£ CLIï¼ˆäºŒé€²ä½æª”ï¼‰</summary>
 
-從 [Releases 頁面](https://github.com/Kilo-Org/kilocode/releases) 下載最新二進位檔。
+å¾ž [Releases é é¢](https://github.com/Teklrn-Org/kilocode/releases) ä¸‹è¼‰æœ€æ–°äºŒé€²ä½æª”ã€‚
 
-| 平台 | 資源 |
+| å¹³å° | è³‡æº |
 |---|---|
-| Windows（大多數 PC） | `kilo-windows-x64.zip` |
-| macOS（Apple Silicon） | `kilo-darwin-arm64.zip` |
-| macOS（Intel） | `kilo-darwin-x64.zip` |
-| Linux x64 | `kilo-linux-x64.tar.gz` |
-| Linux ARM | `kilo-linux-arm64.tar.gz` |
+| Windowsï¼ˆå¤§å¤šæ•¸ PCï¼‰ | `teklrn-windows-x64.zip` |
+| macOSï¼ˆApple Siliconï¼‰ | `teklrn-darwin-arm64.zip` |
+| macOSï¼ˆIntelï¼‰ | `teklrn-darwin-x64.zip` |
+| Linux x64 | `teklrn-linux-x64.tar.gz` |
+| Linux ARM | `teklrn-linux-arm64.tar.gz` |
 
-注意：`x64-baseline` 是面向不支援 AVX 的舊 CPU 的相容性建置。`musl` 是面向 Alpine 或沒有 glibc 的極簡 Docker 映像的靜態連結建置。`kilo-vscode-*.vsix` 是 VS Code 擴充功能套件，不是 CLI。`Source code` 封存檔用於從原始碼建置。
+æ³¨æ„ï¼š`x64-baseline` æ˜¯é¢å‘ä¸æ”¯æ´ AVX çš„èˆŠ CPU çš„ç›¸å®¹æ€§å»ºç½®ã€‚`musl` æ˜¯é¢å‘ Alpine æˆ–æ²’æœ‰ glibc çš„æ¥µç°¡ Docker æ˜ åƒçš„éœæ…‹é€£çµå»ºç½®ã€‚`teklrn-vscode-*.vsix` æ˜¯ VS Code æ“´å……åŠŸèƒ½å¥—ä»¶ï¼Œä¸æ˜¯ CLIã€‚`Source code` å°å­˜æª”ç”¨æ–¼å¾žåŽŸå§‹ç¢¼å»ºç½®ã€‚
 
 </details>
 
 ### Agents
 
-Kilo 內建可依任務切換的專用 Agents。你也可以建立自己的自訂 Agents。
+Teklrn å…§å»ºå¯ä¾ä»»å‹™åˆ‡æ›çš„å°ˆç”¨ Agentsã€‚ä½ ä¹Ÿå¯ä»¥å»ºç«‹è‡ªå·±çš„è‡ªè¨‚ Agentsã€‚
 
-- **Code** - 預設。根據自然語言實作和編輯程式碼。
-- **Plan** - 在撰寫任何程式碼之前設計架構並撰寫實作計畫。
-- **Ask** - 回答關於程式碼庫的問題，不修改任何檔案。
-- **Debug** - 疑難排解並追蹤問題。
-- **Review** - 審查你的變更，並找出效能、安全性、風格和測試覆蓋率方面的問題。
+- **Code** - é è¨­ã€‚æ ¹æ“šè‡ªç„¶èªžè¨€å¯¦ä½œå’Œç·¨è¼¯ç¨‹å¼ç¢¼ã€‚
+- **Plan** - åœ¨æ’°å¯«ä»»ä½•ç¨‹å¼ç¢¼ä¹‹å‰è¨­è¨ˆæž¶æ§‹ä¸¦æ’°å¯«å¯¦ä½œè¨ˆç•«ã€‚
+- **Ask** - å›žç­”é—œæ–¼ç¨‹å¼ç¢¼åº«çš„å•é¡Œï¼Œä¸ä¿®æ”¹ä»»ä½•æª”æ¡ˆã€‚
+- **Debug** - ç–‘é›£æŽ’è§£ä¸¦è¿½è¹¤å•é¡Œã€‚
+- **Review** - å¯©æŸ¥ä½ çš„è®Šæ›´ï¼Œä¸¦æ‰¾å‡ºæ•ˆèƒ½ã€å®‰å…¨æ€§ã€é¢¨æ ¼å’Œæ¸¬è©¦è¦†è“‹çŽ‡æ–¹é¢çš„å•é¡Œã€‚
 
-深入了解 [agents 和自訂 agents](https://kilo.ai/docs/code-with-ai/agents/using-agents)。
+æ·±å…¥äº†è§£ [agents å’Œè‡ªè¨‚ agents](https://teklrn.ai/docs/code-with-ai/agents/using-agents)ã€‚
 
-### 功能
+### åŠŸèƒ½
 
-- **程式碼產生**：以自然語言跨多個檔案產生程式碼。
-- **行內自動完成**：提供 ghost-text 建議，按 Tab 接受。
-- **自我檢查**：讓代理審查並修正自己的工作。
-- **終端機和瀏覽器控制**：執行命令並自動化網頁操作。
-- **MCP 市集**：尋找並連接 MCP 伺服器，擴充代理能力。
-- **500 多個模型**：支援任務中途切換，讓你根據延遲、成本和推理能力匹配任務。
+- **ç¨‹å¼ç¢¼ç”¢ç”Ÿ**ï¼šä»¥è‡ªç„¶èªžè¨€è·¨å¤šå€‹æª”æ¡ˆç”¢ç”Ÿç¨‹å¼ç¢¼ã€‚
+- **è¡Œå…§è‡ªå‹•å®Œæˆ**ï¼šæä¾› ghost-text å»ºè­°ï¼ŒæŒ‰ Tab æŽ¥å—ã€‚
+- **è‡ªæˆ‘æª¢æŸ¥**ï¼šè®“ä»£ç†å¯©æŸ¥ä¸¦ä¿®æ­£è‡ªå·±çš„å·¥ä½œã€‚
+- **çµ‚ç«¯æ©Ÿå’Œç€è¦½å™¨æŽ§åˆ¶**ï¼šåŸ·è¡Œå‘½ä»¤ä¸¦è‡ªå‹•åŒ–ç¶²é æ“ä½œã€‚
+- **MCP å¸‚é›†**ï¼šå°‹æ‰¾ä¸¦é€£æŽ¥ MCP ä¼ºæœå™¨ï¼Œæ“´å……ä»£ç†èƒ½åŠ›ã€‚
+- **500 å¤šå€‹æ¨¡åž‹**ï¼šæ”¯æ´ä»»å‹™ä¸­é€”åˆ‡æ›ï¼Œè®“ä½ æ ¹æ“šå»¶é²ã€æˆæœ¬å’ŒæŽ¨ç†èƒ½åŠ›åŒ¹é…ä»»å‹™ã€‚
 
-### 自主模式（CI/CD）
+### è‡ªä¸»æ¨¡å¼ï¼ˆCI/CDï¼‰
 
-使用 `--auto` 執行 `kilo run`，可在 CI/CD 管線中進行無提示的完全自主操作：
+ä½¿ç”¨ `--auto` åŸ·è¡Œ `kilo run`ï¼Œå¯åœ¨ CI/CD ç®¡ç·šä¸­é€²è¡Œç„¡æç¤ºçš„å®Œå…¨è‡ªä¸»æ“ä½œï¼š
 
 ```bash
 kilo run --auto "run tests and fix any failures"
 ```
 
-`--auto` 會停用所有權限提示，並允許代理在無需確認的情況下執行任何操作。僅在可信任環境中使用。
+`--auto` æœƒåœç”¨æ‰€æœ‰æ¬Šé™æç¤ºï¼Œä¸¦å…è¨±ä»£ç†åœ¨ç„¡éœ€ç¢ºèªçš„æƒ…æ³ä¸‹åŸ·è¡Œä»»ä½•æ“ä½œã€‚åƒ…åœ¨å¯ä¿¡ä»»ç’°å¢ƒä¸­ä½¿ç”¨ã€‚
 
-### 文件
+### æ–‡ä»¶
 
-關於設定和其他內容，請查看[文件](https://kilo.ai/docs)。
+é—œæ–¼è¨­å®šå’Œå…¶ä»–å…§å®¹ï¼Œè«‹æŸ¥çœ‹[æ–‡ä»¶](https://teklrn.ai/docs)ã€‚
 
-### 貢獻
+### è²¢ç»
 
-歡迎開發者、作者以及所有人參與貢獻。請先閱讀 [Contributing Guide](/CONTRIBUTING.md)，了解環境設定、程式碼標準以及如何建立 Pull Request。VS Code 擴充功能和 CLI 的發布流程請參閱 [RELEASING.md](../RELEASING.md)，JetBrains 外掛請參閱 [packages/kilo-jetbrains/RELEASING.md](../packages/kilo-jetbrains/RELEASING.md)。
+æ­¡è¿Žé–‹ç™¼è€…ã€ä½œè€…ä»¥åŠæ‰€æœ‰äººåƒèˆ‡è²¢ç»ã€‚è«‹å…ˆé–±è®€ [Contributing Guide](/CONTRIBUTING.md)ï¼Œäº†è§£ç’°å¢ƒè¨­å®šã€ç¨‹å¼ç¢¼æ¨™æº–ä»¥åŠå¦‚ä½•å»ºç«‹ Pull Requestã€‚VS Code æ“´å……åŠŸèƒ½å’Œ CLI çš„ç™¼å¸ƒæµç¨‹è«‹åƒé–± [RELEASING.md](../RELEASING.md)ï¼ŒJetBrains å¤–æŽ›è«‹åƒé–± [packages/teklrn-jetbrains/RELEASING.md](../packages/teklrn-jetbrains/RELEASING.md)ã€‚
 
-參與前請閱讀我們的 [Code of Conduct](/CODE_OF_CONDUCT.md)。
+åƒèˆ‡å‰è«‹é–±è®€æˆ‘å€‘çš„ [Code of Conduct](/CODE_OF_CONDUCT.md)ã€‚
 
-### 授權
+### æŽˆæ¬Š
 
-MIT。你可以使用、修改和散布此程式碼，包括商業用途，只要保留署名和授權聲明。請參閱 [License](/LICENSE)。
+MITã€‚ä½ å¯ä»¥ä½¿ç”¨ã€ä¿®æ”¹å’Œæ•£å¸ƒæ­¤ç¨‹å¼ç¢¼ï¼ŒåŒ…æ‹¬å•†æ¥­ç”¨é€”ï¼Œåªè¦ä¿ç•™ç½²åå’ŒæŽˆæ¬Šè²æ˜Žã€‚è«‹åƒé–± [License](/LICENSE)ã€‚
 
 ### FAQ
 
 <details>
-<summary>Kilo CLI 從何而來？</summary>
+<summary>Teklrn CLI å¾žä½•è€Œä¾†ï¼Ÿ</summary>
 
-Kilo CLI 是 [OpenCode](https://github.com/anomalyco/opencode) 的 fork，並增強為可在 Kilo agentic engineering 平台中使用。
+Teklrn CLI æ˜¯ [OpenCode](https://github.com/anomalyco/opencode) çš„ forkï¼Œä¸¦å¢žå¼·ç‚ºå¯åœ¨ Teklrn agentic engineering å¹³å°ä¸­ä½¿ç”¨ã€‚
 
 </details>
 
 ---
 
-**加入社群** [Discord](https://kilo.ai/discord) | [X](https://x.com/kilocode) | [Reddit](https://www.reddit.com/r/kilocode/)
+**åŠ å…¥ç¤¾ç¾¤** [Discord](https://teklrn.ai/discord) | [X](https://x.com/kilocode) | [Reddit](https://www.reddit.com/r/kilocode/)

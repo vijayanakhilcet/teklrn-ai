@@ -1,0 +1,59 @@
+<UserControl x:Class="TeklrnAI.VsExtension.ToolWindow.ChatControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="400">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Margin="0,0,0,6"
+                   Text="{Binding Status}"
+                   FontStyle="Italic" Opacity="0.7" />
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Transcript}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,0,8" Padding="8" CornerRadius="4"
+                                Background="{DynamicResource {x:Static SystemColors.InfoBrushKey}}">
+                            <StackPanel>
+                                <TextBlock FontWeight="Bold" Margin="0,0,0,2">
+                                    <TextBlock.Text>
+                                        <Binding Path="Role" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" Margin="0,8,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBox x:Name="InputBox"
+                     Grid.Row="0"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     MinHeight="60"
+                     VerticalScrollBarVisibility="Auto"
+                     PreviewKeyDown="InputBox_PreviewKeyDown" />
+            <StackPanel Grid.Row="1" Orientation="Horizontal"
+                        HorizontalAlignment="Right" Margin="0,6,0,0">
+                <Button Content="Cancel" Padding="12,4" Margin="0,0,6,0"
+                        Click="Cancel_Click" />
+                <Button Content="Send" Padding="12,4" Click="Send_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

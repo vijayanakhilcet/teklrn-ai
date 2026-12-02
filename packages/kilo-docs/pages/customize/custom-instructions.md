@@ -1,26 +1,26 @@
----
+﻿---
 title: "Custom Instructions"
-description: "Provide custom instructions to guide Kilo Code"
+description: "Provide custom instructions to guide Teklrn AI"
 ---
 
 # Custom Instructions
 
-Custom Instructions allow you to personalize how Kilo Code behaves, providing specific guidance that shapes responses, coding style, and decision-making processes. Both the **VSCode** and **CLI** versions support custom instructions, though the mechanisms differ.
+Custom Instructions allow you to personalize how Teklrn AI behaves, providing specific guidance that shapes responses, coding style, and decision-making processes. Both the **VSCode** and **CLI** versions support custom instructions, though the mechanisms differ.
 
 ## What Are Custom Instructions?
 
-Custom Instructions define specific Extension behaviors, preferences, and constraints beyond Kilo's basic role definition. Examples include coding style, documentation standards, testing requirements, and workflow guidelines.
+Custom Instructions define specific Extension behaviors, preferences, and constraints beyond Teklrn's basic role definition. Examples include coding style, documentation standards, testing requirements, and workflow guidelines.
 
 {% tabs %}
 {% tab label="VSCode" %}
 
-The extension provides multiple layers of instruction configuration — from per-agent prompts in the Settings UI to auto-discovered files in your project and global config.
+The extension provides multiple layers of instruction configuration â€” from per-agent prompts in the Settings UI to auto-discovered files in your project and global config.
 
 ## Per-Agent Prompts
 
 Each agent can have its own custom prompt configured through the settings UI:
 
-1. Open **Settings → Agent Behaviour → Agents** subtab
+1. Open **Settings â†’ Agent Behaviour â†’ Agents** subtab
 2. Select the agent you want to customize
 3. Enter your instructions in the markdown text area under the agent's `prompt` field
 4. Save your changes
@@ -29,11 +29,11 @@ These prompts are injected into the agent's system prompt and apply across all s
 
 ## Instruction Files
 
-Kilo automatically discovers instruction files at your project root and in parent directories (via `findUp`). The following filenames are recognized:
+Teklrn automatically discovers instruction files at your project root and in parent directories (via `findUp`). The following filenames are recognized:
 
-- **`AGENTS.md`** — The primary instruction file for Kilo
-- **`CLAUDE.md`** — Also supported for compatibility
-- **`CONTEXT.md`** — Additional project context
+- **`AGENTS.md`** â€” The primary instruction file for Teklrn
+- **`CLAUDE.md`** â€” Also supported for compatibility
+- **`CONTEXT.md`** â€” Additional project context
 
 Place any of these files at your project root to provide project-wide instructions to the agent.
 
@@ -41,20 +41,20 @@ Place any of these files at your project root to provide project-wide instructio
 
 For instructions that apply across all your projects, place an `AGENTS.md` file in your global config directory:
 
-- **Kilo:** `~/.config/kilo/AGENTS.md`
+- **Teklrn:** `~/.config/teklrn/AGENTS.md`
 - **Claude-compatible:** `~/.claude/CLAUDE.md`, until [Claude Code Migration](/docs/getting-started/settings#claude-code-migration) has been attempted. Migration ends this global fallback; project-level `CLAUDE.md` files keep working.
 
 Project-level instructions are loaded before global instructions and apply to every session.
 
 ### Per-Directory Instructions
 
-You can place `AGENTS.md` files in any subdirectory of your project. These are loaded dynamically — when the agent's Read tool accesses a file in that directory, the corresponding `AGENTS.md` is discovered and its contents are injected into the conversation as `<system-reminder>` tags.
+You can place `AGENTS.md` files in any subdirectory of your project. These are loaded dynamically â€” when the agent's Read tool accesses a file in that directory, the corresponding `AGENTS.md` is discovered and its contents are injected into the conversation as `<system-reminder>` tags.
 
 This is useful for providing context-specific guidance for different parts of a monorepo or project. The subdirectory file does not need to duplicate root-level instructions; it supplements them for tasks within that directory.
 
 ## Additional Instruction Sources
 
-The `instructions` key in `kilo.jsonc` accepts an array of paths, globs, or URLs pointing to additional instruction files. You can manage these in **Settings → Agent Behaviour → Rules** subtab.
+The `instructions` key in `kilo.jsonc` accepts an array of paths, globs, or URLs pointing to additional instruction files. You can manage these in **Settings â†’ Agent Behaviour â†’ Rules** subtab.
 
 ```yaml
 # Examples of instruction sources
@@ -75,7 +75,7 @@ If your project contains `.kilocoderules` files from the VSCode extension, these
 {% /tab %}
 {% tab label="CLI" %}
 
-The CLI provides multiple layers of instruction configuration — from per-agent prompts in agent definition files to auto-discovered files in your project and global config.
+The CLI provides multiple layers of instruction configuration â€” from per-agent prompts in agent definition files to auto-discovered files in your project and global config.
 
 ## Per-Agent Prompts
 
@@ -106,11 +106,11 @@ These prompts are injected into the agent's system prompt and apply across all s
 
 ## Instruction Files
 
-Kilo automatically discovers instruction files at your project root and in parent directories (via `findUp`). The following filenames are recognized:
+Teklrn automatically discovers instruction files at your project root and in parent directories (via `findUp`). The following filenames are recognized:
 
-- **`AGENTS.md`** — The primary instruction file for Kilo
-- **`CLAUDE.md`** — Also supported for compatibility
-- **`CONTEXT.md`** — Additional project context
+- **`AGENTS.md`** â€” The primary instruction file for Teklrn
+- **`CLAUDE.md`** â€” Also supported for compatibility
+- **`CONTEXT.md`** â€” Additional project context
 
 Place any of these files at your project root to provide project-wide instructions to the agent.
 
@@ -118,14 +118,14 @@ Place any of these files at your project root to provide project-wide instructio
 
 For instructions that apply across all your projects, place an `AGENTS.md` file in your global config directory:
 
-- **Kilo:** `~/.config/kilo/AGENTS.md`
+- **Teklrn:** `~/.config/teklrn/AGENTS.md`
 - **Claude-compatible:** `~/.claude/CLAUDE.md`, until [Claude Code Migration](/docs/getting-started/settings#claude-code-migration) has been attempted. Migration ends this global fallback; project-level `CLAUDE.md` files keep working.
 
 Project-level instructions are loaded before global instructions and apply to every session.
 
 ### Per-Directory Instructions
 
-You can place `AGENTS.md` files in any subdirectory of your project. These are loaded dynamically — when the agent's Read tool accesses a file in that directory, the corresponding `AGENTS.md` is discovered and its contents are injected into the conversation as `<system-reminder>` tags.
+You can place `AGENTS.md` files in any subdirectory of your project. These are loaded dynamically â€” when the agent's Read tool accesses a file in that directory, the corresponding `AGENTS.md` is discovered and its contents are injected into the conversation as `<system-reminder>` tags.
 
 This is useful for providing context-specific guidance for different parts of a monorepo or project. The subdirectory file does not need to duplicate root-level instructions; it supplements them for tasks within that directory.
 

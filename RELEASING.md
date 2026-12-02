@@ -1,10 +1,10 @@
-# Releasing Kilo Code
+﻿# Releasing Teklrn AI
 
-Kilo Code uses a fully automated CI pipeline triggered via GitHub Actions `workflow_dispatch`. A single workflow handles version bumping, building all artifacts, publishing to every distribution channel, and updating package registries.
+Teklrn AI uses a fully automated CI pipeline triggered via GitHub Actions `workflow_dispatch`. A single workflow handles version bumping, building all artifacts, publishing to every distribution channel, and updating package registries.
 
 ## How to Trigger a Release
 
-1. Go to the [`publish` workflow](https://github.com/Kilo-Org/kilocode/actions/workflows/publish.yml) in GitHub Actions.
+1. Go to the [`publish` workflow](https://github.com/Teklrn-Org/kilocode/actions/workflows/publish.yml) in GitHub Actions.
 2. Click **"Run workflow"**.
 3. Select the `main` branch. On any other branch the `release-draft` job fails in its first step, before it creates the draft release, and the `publish` job runs in the `release` environment, which only accepts `main`.
 4. Fill in the inputs:
@@ -12,8 +12,8 @@ Kilo Code uses a fully automated CI pipeline triggered via GitHub Actions `workf
    - **`version`** (string, optional): Override the version explicitly instead of using `bump`. Leave empty to use the bump-based calculation.
    - **`oidc_check`** (boolean, default off): Only check VS Code Marketplace trusted publishing. See [Checking Marketplace Trusted Publishing](#checking-marketplace-trusted-publishing).
 
-   > **⚠️ Do not fill in `version` unless you have a specific reason to.**
-   > The default behavior — leaving `version` empty and selecting a `bump` level — is almost always what you want. The automated bump logic computes the correct next version from the current state of the repo. Only use the `version` override for exceptional cases like skipping versions or publishing a release candidate (e.g. `1.5.0-rc.1`, with `pre_release` on). `release-draft` accepts only `x.y.z` and `x.y.z-rc.n`, the forms the JetBrains CLI pin accepts.
+   > **âš ï¸ Do not fill in `version` unless you have a specific reason to.**
+   > The default behavior â€” leaving `version` empty and selecting a `bump` level â€” is almost always what you want. The automated bump logic computes the correct next version from the current state of the repo. Only use the `version` override for exceptional cases like skipping versions or publishing a release candidate (e.g. `1.5.0-rc.1`, with `pre_release` on). `release-draft` accepts only `x.y.z` and `x.y.z-rc.n`, the forms the JetBrains CLI pin accepts.
 
 5. Click **"Run workflow"** to start the release.
 
@@ -31,14 +31,14 @@ The `publish.yml` workflow starts with `release-draft`, which decides the versio
 
 ### 2. Build CLI (`build-cli`)
 
-- Runs `packages/opencode/script/build.ts` to compile the Kilo CLI binary.
+- Runs `packages/opencode/script/build.ts` to compile the Teklrn CLI binary.
 - Builds native binaries for **all supported platforms and architectures**:
   - Linux: x64, arm64 (glibc and musl), plus baseline (non-AVX2) variants
   - macOS: x64, arm64, plus baseline variants
   - Windows: x64 (plus baseline variant), arm64
 - Patches ELF interpreters on Linux binaries for broad compatibility.
 - Creates platform archives (`.tar.gz` for Linux, `.zip` for macOS/Windows) with SBOM sidecars, an evidence manifest and a checksum file.
-- Uploads the `dist/` directory as a workflow artifact (`kilo-cli`) for subsequent jobs.
+- Uploads the `dist/` directory as a workflow artifact (`teklrn-cli`) for subsequent jobs.
 
 ### Sign, describe and upload the CLI (`sign-cli-windows`, `sbom-cli-windows`, `upload-cli`, `attest-cli`)
 
@@ -46,20 +46,20 @@ The `publish.yml` workflow starts with `release-draft`, which decides the versio
 - `sbom-cli-windows` describes the signed zips again: new SBOM sidecars, manifest entries and checksum lines. Every other evidence file stays as `build-cli` wrote it.
 - `upload-cli` checks every archive and evidence file against the digests recorded by the job that produced it, then uploads them to the draft GitHub Release.
 - `attest-cli` attests each archive's SBOM under the digest of the uploaded bytes (the signed digest for the Windows zips).
-- `smoke-cli` (job token `contents: write`, nothing checked out or installed) downloads `kilo-linux-x64.tar.gz` from the draft by its release id, checks it against the digest the CLI evidence manifest records and hands it to the smoke test (`smoke-test.yml`, read access only) as an artifact with that digest, which the smoke test checks again.
+- `smoke-cli` (job token `contents: write`, nothing checked out or installed) downloads `teklrn-linux-x64.tar.gz` from the draft by its release id, checks it against the digest the CLI evidence manifest records and hands it to the smoke test (`smoke-test.yml`, read access only) as an artifact with that digest, which the smoke test checks again.
 
 ### 3. Build VS Code Extension (`build-vscode`)
 
 - Downloads the CLI artifacts from the previous job.
-- Runs `packages/kilo-vscode/script/build.ts` to build VSIX packages for all target platforms:
+- Runs `packages/teklrn-vscode/script/build.ts` to build VSIX packages for all target platforms:
   - `linux-x64`, `linux-arm64`, `alpine-x64`, `alpine-arm64`, `darwin-x64`, `darwin-arm64`, `win32-x64`, `win32-arm64`
 - Each VSIX bundles the platform-specific CLI binary.
-- Uploads the VSIX files as a workflow artifact (`kilo-vscode`).
+- Uploads the VSIX files as a workflow artifact (`teklrn-vscode`).
 
 ### 4. Release Commit (`release-commit`, then `release-push`)
 
 - `release-commit` runs right after `release-draft`, holds no secret and no OIDC permission, and checks out the dispatch commit with its commit history. It updates the `version` field in the `package.json` files (not the JetBrains CLI pin, and none under `.github/`, `script/`, `bin/` or `nix/`), updates the Zed extension manifest (`extension.toml`), consumes the changesets into the changelogs, updates `bun.lock`, and commits only those changes as `release: v<version>` with the tag `v<version>`. Other changes in the working tree, tracked or new, stay out of the commit, with a warning. It uploads the commit and tag as a git bundle (artifact `release-commit`) and records the bundle's sha256.
-- `release-push` runs once every check before publishing has passed (the validation jobs, the smoke test and `release-assets`' check of the draft), in the `release-keys` environment, and installs nothing. It checks the bundle's sha256 and the bundled commit (see "Release commit check" in `.github/actions/kilo-credentials/README.md`): one parent, the dispatch commit; only version and changelog lines and paths. It then writes the release commit itself from the checked tree (parent the dispatch commit, the kilo-maintainer identity) and pushes it to `main` with the tag in one atomic push, with the kilo-maintainer app key from the STS bundle of `ci-kilocode-release`. If `main` moved since the dispatch, it merges `main` and the release commit with git alone, refuses a conflict, checks the merge the same way, and pushes the merge; the tag stays on the release commit, which is exactly the built source plus the version commit. A re-run that finds the tag on origin at that commit pushes nothing.
+- `release-push` runs once every check before publishing has passed (the validation jobs, the smoke test and `release-assets`' check of the draft), in the `release-keys` environment, and installs nothing. It checks the bundle's sha256 and the bundled commit (see "Release commit check" in `.github/actions/teklrn-credentials/README.md`): one parent, the dispatch commit; only version and changelog lines and paths. It then writes the release commit itself from the checked tree (parent the dispatch commit, the teklrn-maintainer identity) and pushes it to `main` with the tag in one atomic push, with the teklrn-maintainer app key from the STS bundle of `ci-kilocode-release`. If `main` moved since the dispatch, it merges `main` and the release commit with git alone, refuses a conflict, checks the merge the same way, and pushes the merge; the tag stays on the release commit, which is exactly the built source plus the version commit. A re-run that finds the tag on origin at that commit pushes nothing.
 
 ### 5. Release Assets (`release-assets`)
 
@@ -70,8 +70,8 @@ Runs before `release-push` with the job token (`contents: write`) and installs n
 Checks out the pushed tag (and checks that it is the commit `release-push` pushed), with read access to the repository and write access to GHCR only:
 
 - Packs the platform-specific CLI npm packages (e.g. `@kilocode/cli-linux-x64`) and the main `@kilocode/cli` package, and describes each exact tarball.
-- Builds and pushes a multi-arch **Docker image** (`ghcr.io/kilo-org/kilocode`) to GitHub Container Registry (linux/amd64 + linux/arm64).
-- Builds and pushes the image's **OpenShell variant** (`ghcr.io/kilo-org/kilocode:<version>-openshell` and `:latest-openshell`) from the Dockerfile's `openshell` stage, for the same platforms.
+- Builds and pushes a multi-arch **Docker image** (`ghcr.io/teklrn-org/kilocode`) to GitHub Container Registry (linux/amd64 + linux/arm64).
+- Builds and pushes the image's **OpenShell variant** (`ghcr.io/teklrn-org/kilocode:<version>-openshell` and `:latest-openshell`) from the Dockerfile's `openshell` stage, for the same platforms.
 - Writes the npm and container SBOM evidence and hands it to the next jobs as the artifact `publish-build` (the stage file and the evidence, whose stage file's sha256 it records), and the tarballs as `publish-tarballs`, which only `publish` downloads.
 
 ### 7. GitHub Release (`release-undraft`)
@@ -82,19 +82,19 @@ With the job token (`contents: write`) and nothing installed: checks that the ev
 
 Checks out the pushed tag, in the `release` environment, with read access to the repository and OIDC only, and publishes in this order:
 
-- **CLI**: the packed tarballs to **npm**, each with the sha256 `publish-build` recorded: the platform packages, then `@kilocode/cli`. The installer and `kilo upgrade` take the version from npm and download the archives from the GitHub Release, so npm gets the version only once the release is public.
+- **CLI**: the packed tarballs to **npm**, each with the sha256 `publish-build` recorded: the platform packages, then `@kilocode/cli`. The installer and `teklrn upgrade` take the version from npm and download the archives from the GitHub Release, so npm gets the version only once the release is public.
 - **SDK** (`@kilocode/sdk`): builds and publishes the TypeScript SDK to **npm**.
 - **Plugin** (`@kilocode/plugin`): builds and publishes the plugin interface package to **npm**.
-- **VS Code Extension**: publishes platform-specific VSIX packages to the **VS Code Marketplace** via `vsce publish --oidc`. The `publish` job runs in the `release` GitHub Actions environment, and the `kilocode` publisher trusts `Kilo-Org/kilocode`'s `publish.yml` workflow in that environment, so no Marketplace token is stored. It publishes the same packages to **Open VSX** via `ovsx publish --trusted-publishing`, using GitHub Actions OIDC instead of a PAT.
+- **VS Code Extension**: publishes platform-specific VSIX packages to the **VS Code Marketplace** via `vsce publish --oidc`. The `publish` job runs in the `release` GitHub Actions environment, and the `kilocode` publisher trusts `Teklrn-Org/kilocode`'s `publish.yml` workflow in that environment, so no Marketplace token is stored. It publishes the same packages to **Open VSX** via `ovsx publish --trusted-publishing`, using GitHub Actions OIDC instead of a PAT.
 
 The user-visible order is unchanged: the release commit and tag, the images, the GitHub Release, npm (CLI, SDK, plugin), the VS Code Marketplace and Open VSX, then, in parallel, AUR and Homebrew (stable releases only) and the JetBrains pin pull request.
 
 ### 9. AUR and Homebrew (`package-managers`, stable releases only)
 
-Runs after `publish`, once the release is public, in the `release-keys` environment. It installs no packages and runs only `script/kilocode/package-managers.ts` on Node. It reads the AUR key and the kilo-maintainer app key from the STS bundle of `ci-kilocode-release` (see `.github/actions/kilo-credentials/README.md`), and takes the archive digests from the CLI evidence manifest `build-cli` recorded, after checking that manifest's digest.
+Runs after `publish`, once the release is public, in the `release-keys` environment. It installs no packages and runs only `script/kilocode/package-managers.ts` on Node. It reads the AUR key and the teklrn-maintainer app key from the STS bundle of `ci-kilocode-release` (see `.github/actions/teklrn-credentials/README.md`), and takes the archive digests from the CLI evidence manifest `build-cli` recorded, after checking that manifest's digest.
 
-- **AUR (Arch Linux)**: Clones `kilo-bin` from the AUR over SSH (host keys pinned in the script), writes the `PKGBUILD` and `.SRCINFO` with the new version and SHA256 checksums, and pushes.
-- **Homebrew**: Clones `Kilo-Org/homebrew-tap` with an app token that may write only that repository, updates the `kilo.rb` formula with the new version, download URLs, and SHA256 checksums, and pushes.
+- **AUR (Arch Linux)**: Clones `teklrn-bin` from the AUR over SSH (host keys pinned in the script), writes the `PKGBUILD` and `.SRCINFO` with the new version and SHA256 checksums, and pushes.
+- **Homebrew**: Clones `Teklrn-Org/homebrew-tap` with an app token that may write only that repository, updates the `teklrn.rb` formula with the new version, download URLs, and SHA256 checksums, and pushes.
 
 Each update is retried from a new clone up to three times. A repository that already has the files of this version is left unchanged, so the job can be re-run on its own (**Re-run failed jobs**). A repository that already publishes a newer version is left alone, in one of three ways:
 
@@ -108,7 +108,7 @@ A failure fails the job but does not touch the release or the npm packages.
 
 ### 10. JetBrains CLI Pin (`jetbrains-pin`)
 
-Runs after `publish` in the `release-keys` environment and installs nothing. With a kilo-maintainer app token (the key comes from the STS bundle of `ci-kilocode-release`), `.kilo/skills/release-jetbrains/script/set-pin.ts` opens or updates the pull request that bumps the JetBrains CLI pin to this release. A pull request opened with the job token would start no checks. The pin accepts CLI versions of the form `x.y.z` and `x.y.z-rc.n` only. A failure leaves the release as it is and reports a warning; the job stays green.
+Runs after `publish` in the `release-keys` environment and installs nothing. With a teklrn-maintainer app token (the key comes from the STS bundle of `ci-kilocode-release`), `.kilo/skills/release-jetbrains/script/set-pin.ts` opens or updates the pull request that bumps the JetBrains CLI pin to this release. A pull request opened with the job token would start no checks. The pin accepts CLI versions of the form `x.y.z` and `x.y.z-rc.n` only. A failure leaves the release as it is and reports a warning; the job stays green.
 
 ### Job Permissions
 
@@ -118,7 +118,7 @@ Runs after `publish` in the `release-keys` environment and installs nothing. Wit
 | `smoke-cli` | `contents: write` | none |
 | `smoke-test` | `contents: read` | the smoke test's secrets |
 | `release-commit` | `contents: read`, `pull-requests: read` | none |
-| `release-push` | `contents: read` | `id-token: write`, environment `release-keys` (kilo-maintainer app key from STS) |
+| `release-push` | `contents: read` | `id-token: write`, environment `release-keys` (teklrn-maintainer app key from STS) |
 | `release-assets` | `contents: write` | none |
 | `publish-build` | `contents: read` | `packages: write` (GHCR) |
 | `release-undraft` | `contents: write` | none |
@@ -145,7 +145,7 @@ Immutable releases are turned on for this repository: once a GitHub Release is p
 
 ### Repository Access
 
-- The workflow only runs in the `Kilo-Org/kilocode` repository (guarded by `if: github.repository == 'Kilo-Org/kilocode'`).
+- The workflow only runs in the `Teklrn-Org/kilocode` repository (guarded by `if: github.repository == 'Teklrn-Org/kilocode'`).
 - You must have **write access** to the repository to trigger a `workflow_dispatch` event.
 
 ### Workflow Permissions
@@ -153,14 +153,14 @@ Immutable releases are turned on for this repository: once a GitHub Release is p
 The workflow requires these GitHub token permissions:
 
 - `id-token: write` -- for VS Code Marketplace and Open VSX Trusted Publishing, npm provenance attestation, and the STS bundle (`ci-kilocode-release`) that `release-push`, `package-managers` and `jetbrains-pin` read
-- `contents: write` -- for the draft release in `release-assets` and `release-undraft` (uploads, checks, publishing); the release commit and tag are pushed with the kilo-maintainer app token
+- `contents: write` -- for the draft release in `release-assets` and `release-undraft` (uploads, checks, publishing); the release commit and tag are pushed with the teklrn-maintainer app token
 - `packages: write` -- for publishing Docker images to GHCR
 
 ### Open VSX Trusted Publishing
 
 Before publishing the stable extension `kilocode.kilo-code`, configure its Open VSX trusted publisher registration to match the `publish` job:
 
-- Repository: `Kilo-Org/kilocode`
+- Repository: `Teklrn-Org/kilocode`
 - Workflow filename: `publish.yml`
 - Environment name: `release`
 
@@ -168,23 +168,23 @@ The `publish` job inherits the workflow's `id-token: write` permission. The Open
 
 ### Required Secrets
 
-The following secrets must be configured in the repository. The VS Code Marketplace needs no secret (see [Checking Marketplace Trusted Publishing](#checking-marketplace-trusted-publishing)). The AUR key and the kilo-maintainer app key come from Kilo STS, not from GitHub secrets; no job reads `KILO_MAINTAINER_APP_SECRET`.
+The following secrets must be configured in the repository. The VS Code Marketplace needs no secret (see [Checking Marketplace Trusted Publishing](#checking-marketplace-trusted-publishing)). The AUR key and the teklrn-maintainer app key come from Teklrn STS, not from GitHub secrets; no job reads `KILO_MAINTAINER_APP_SECRET`.
 
 | Secret | Purpose |
 |---|---|
-| `KILO_API_KEY` | Kilo Gateway key for the pre-publish smoke test (`smoke-test.yml`) |
-| `KILO_ORG_ID` | Kilo organization ID for the pre-publish smoke test |
-| `BENCH_GITHUB_TOKEN` | Read access to `Kilo-Org/kilo-bench` for the pre-publish smoke test |
+| `KILO_API_KEY` | Teklrn Gateway key for the pre-publish smoke test (`smoke-test.yml`) |
+| `KILO_ORG_ID` | Teklrn organization ID for the pre-publish smoke test |
+| `BENCH_GITHUB_TOKEN` | Read access to `Teklrn-Org/teklrn-bench` for the pre-publish smoke test |
 | `NPM_TOKEN` | npm authentication token for publishing packages |
 
-The repository variable `KILO_MAINTAINER_APP_ID` holds the kilo-maintainer app id, which is public.
+The repository variable `KILO_MAINTAINER_APP_ID` holds the teklrn-maintainer app id, which is public.
 
 ### Environments
 
 | Environment | Jobs | Purpose |
 |---|---|---|
 | `release` | `publish`, `oidc-check` | npm, VS Code Marketplace and Open VSX trusted publishing |
-| `release-keys` | `release-push`, `package-managers`, `jetbrains-pin` | The only environment the STS policy `ci-kilocode-release` accepts; no job of the workflow that installs packages may use it (see `.github/actions/kilo-credentials/README.md`) |
+| `release-keys` | `release-push`, `package-managers`, `jetbrains-pin` | The only environment the STS policy `ci-kilocode-release` accepts; no job of the workflow that installs packages may use it (see `.github/actions/teklrn-credentials/README.md`) |
 
 Both allow only `main`.
 
@@ -195,7 +195,7 @@ A trusted publishing check (`oidc_check`) uses `<workflow>-<ref>-oidc-check`, so
 
 ### Checking Marketplace Trusted Publishing
 
-The VS Code Marketplace publisher `kilocode` has a trusted publishing policy for the `Kilo-Org/kilocode` repository, the `publish.yml` workflow, and the `release` environment. If you rename the workflow file or the environment, update the policy in the Marketplace publisher management page first.
+The VS Code Marketplace publisher `kilocode` has a trusted publishing policy for the `Teklrn-Org/kilocode` repository, the `publish.yml` workflow, and the `release` environment. If you rename the workflow file or the environment, update the policy in the Marketplace publisher management page first.
 
 To check the policy without building or publishing anything, run the `publish` workflow on `main` with **`oidc_check`** enabled. Only the `oidc-check` job runs: it exchanges the GitHub OIDC token for a short-lived Marketplace credential, the same way `vsce publish --oidc` does, and asks the Marketplace for that credential's roles on `kilocode` (the request `vsce verify-pat kilocode` makes). It uses only `curl` and `jq` from the runner image. All other jobs are skipped.
 

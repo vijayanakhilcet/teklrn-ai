@@ -1,11 +1,11 @@
----
+﻿---
 title: "Auto Triage"
 description: "Automate GitHub issue triage with AI assistance"
 ---
 
 # Auto-Triage
 
-Kilo's **Auto-Triage** automatically analyses every new GitHub issue the moment it is opened. Within minutes of a reporter submitting an issue, Auto-Triage reads the title and body, checks whether the issue is a duplicate of something already reported, classifies it as a **bug**, **feature request**, **question**, or **unclear**, and applies the appropriate labels — all without any manual effort from your team.
+Teklrn's **Auto-Triage** automatically analyses every new GitHub issue the moment it is opened. Within minutes of a reporter submitting an issue, Auto-Triage reads the title and body, checks whether the issue is a duplicate of something already reported, classifies it as a **bug**, **feature request**, **question**, or **unclear**, and applies the appropriate labels â€” all without any manual effort from your team.
 
 ---
 
@@ -16,7 +16,7 @@ Kilo's **Auto-Triage** automatically analyses every new GitHub issue the moment 
 When an issue arrives, Auto-Triage compares it against every previously-triaged issue in your repository using vector-similarity search. If it finds a match, it:
 
 - Posts a comment on the new issue linking to the original, including its title and similarity score.
-- Labels the issue `kilo-triaged` and `kilo-duplicate`.
+- Labels the issue `teklrn-triaged` and `teklrn-duplicate`.
 - Marks the triage ticket as actioned.
 
 ### 2. Classification
@@ -30,19 +30,19 @@ An AI model of your choice reads the full title and body and assigns one of four
 | **question** | The reporter is asking for help, clarification, or pointing to a gap in documentation. |
 | **unclear** | The issue does not contain enough information to determine intent. |
 
-Along with the classification, the model produces a confidence score (0–1), a short summary of what the reporter wants, and its reasoning.
+Along with the classification, the model produces a confidence score (0â€“1), a short summary of what the reporter wants, and its reasoning.
 
 ### 3. Automatic labelling
 
 After classification, Auto-Triage applies labels to the issue on GitHub:
 
-- `kilo-triaged` is always applied to every issue that completes triage.
-- The AI selects zero or more **additional labels** from your repository's existing label set — it will only ever choose labels that already exist in your repo, never invent new ones.
+- `teklrn-triaged` is always applied to every issue that completes triage.
+- The AI selects zero or more **additional labels** from your repository's existing label set â€” it will only ever choose labels that already exist in your repo, never invent new ones.
 - Labels you have configured as **skip labels** or **required labels** (see [Configuration](#configuration-reference) below) are excluded from the AI's choices so they remain under your control.
 
 ### 4. Ticket history
 
-Every triage run is recorded as a ticket in the Kilo dashboard. You can:
+Every triage run is recorded as a ticket in the Teklrn dashboard. You can:
 
 - Filter tickets by status, classification, or repository.
 - View the AI's classification, confidence score, intent summary, and reasoning.
@@ -54,16 +54,16 @@ Every triage run is recorded as a ticket in the Kilo dashboard. You can:
 
 ### Prerequisites
 
-- A GitHub integration connected to your Kilo account or organisation.
+- A GitHub integration connected to your Teklrn account or organisation.
 - The repositories you want to triage must be accessible via that integration.
 
 ### Steps
 
-1. Go to **Auto-Triage -> Config** in the Kilo dashboard.
+1. Go to **Auto-Triage -> Config** in the Teklrn dashboard.
 2. Toggle **Enable AI Auto-Triage** on.
 3. Choose which repositories to triage:
-   - **All repositories** — every repository accessible via your GitHub integration.
-   - **Selected repositories** — only the repositories you explicitly choose.
+   - **All repositories** â€” every repository accessible via your GitHub integration.
+   - **Selected repositories** â€” only the repositories you explicitly choose.
 4. Click **Save**.
 
 From this point, any new issue opened (or reopened) in a configured repository will be automatically queued for triage.
@@ -78,7 +78,7 @@ All settings are found under **Auto-Triage -> Config**.
 
 | Setting | Description |
 |---|---|
-| **Repository selection mode** | `all` — triage every accessible repository. `selected` — triage only the repositories you pick from the list. |
+| **Repository selection mode** | `all` â€” triage every accessible repository. `selected` â€” triage only the repositories you pick from the list. |
 
 ### Label filters
 
@@ -115,7 +115,7 @@ Auto-Triage uses two reserved labels for tracking. You should create these in yo
 
 | Label | Meaning |
 |---|---|
-| `kilo-triaged` | Applied to every issue that completes triage successfully. |
-| `kilo-duplicate` | Applied alongside `kilo-triaged` when the issue is identified as a duplicate. |
+| `teklrn-triaged` | Applied to every issue that completes triage successfully. |
+| `teklrn-duplicate` | Applied alongside `teklrn-triaged` when the issue is identified as a duplicate. |
 
-These labels are managed by Kilo and should not be added to your **skip labels** list.
+These labels are managed by Teklrn and should not be added to your **skip labels** list.

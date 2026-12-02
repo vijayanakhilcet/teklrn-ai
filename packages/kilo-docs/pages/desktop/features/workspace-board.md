@@ -1,6 +1,6 @@
----
+﻿---
 title: "Workspace board"
-description: "Sort your sessions into columns you name, such as Backlog, In progress, Review, and Done, and follow them on a board in Kilo Desktop."
+description: "Sort your sessions into columns you name, such as Backlog, In progress, Review, and Done, and follow them on a board in Teklrn Desktop."
 ---
 
 # Workspace board
@@ -21,10 +21,10 @@ The popped-out board works like the board in the main window. Opening a session 
 
 A new board starts with four columns: **Backlog**, **In progress**, **Review**, and **Done**. Each column shows how many cards it holds. Columns are only labels: a session's column doesn't change anything about the session itself.
 
-- **Add a column** — select {% svgIcon src="/docs/img/desktop/plus.svg" /%} **Add column** in the board's header. Kilo Desktop adds a **New column** at the end and opens its name for editing. A board can have up to 20 columns.
-- **Rename a column** — double-click its name, or choose **Rename** from its {% svgIcon src="/docs/img/desktop/ellipsis.svg" /%} menu. Press Enter to save or Esc to cancel. Names can be up to 40 characters.
-- **Reorder columns** — drag a column by its header, or choose **Move left** or **Move right** from its menu.
-- **Delete a column** — choose **Delete** from its menu. If the column has cards, Kilo Desktop asks **Delete *column*?** and moves its cards to the next column (or the previous one, for the last column). Select **Delete column** to confirm. The sessions themselves aren't deleted. A board always keeps at least one column.
+- **Add a column** â€” select {% svgIcon src="/docs/img/desktop/plus.svg" /%} **Add column** in the board's header. Teklrn Desktop adds a **New column** at the end and opens its name for editing. A board can have up to 20 columns.
+- **Rename a column** â€” double-click its name, or choose **Rename** from its {% svgIcon src="/docs/img/desktop/ellipsis.svg" /%} menu. Press Enter to save or Esc to cancel. Names can be up to 40 characters.
+- **Reorder columns** â€” drag a column by its header, or choose **Move left** or **Move right** from its menu.
+- **Delete a column** â€” choose **Delete** from its menu. If the column has cards, Teklrn Desktop asks **Delete *column*?** and moves its cards to the next column (or the previous one, for the last column). Select **Delete column** to confirm. The sessions themselves aren't deleted. A board always keeps at least one column.
 
 ## Cards
 
@@ -47,9 +47,9 @@ To take a session off the board, choose **Remove from board** from its menu. Thi
 
 ## Work with a card
 
-- **Open the session** — select the card. The board closes and the session opens.
-- **Open the pull request** — select the card's pull request badge to open the pull request in your browser.
-- **Use the session menu** — hover the card and select {% svgIcon src="/docs/img/desktop/ellipsis.svg" /%} for the same actions as the session list: **Pin** or **Unpin**, **Rename**, **Archive** or **Restore**, **Move on board**, **Remove from board**, and **Delete**.
+- **Open the session** â€” select the card. The board closes and the session opens.
+- **Open the pull request** â€” select the card's pull request badge to open the pull request in your browser.
+- **Use the session menu** â€” hover the card and select {% svgIcon src="/docs/img/desktop/ellipsis.svg" /%} for the same actions as the session list: **Pin** or **Unpin**, **Rename**, **Archive** or **Restore**, **Move on board**, **Remove from board**, and **Delete**.
 
 ## Filter by workspace
 
@@ -57,8 +57,8 @@ The board follows the **Workspace filter** in the sidebar. Choose **All workspac
 
 ## Clear the board
 
-To start fresh, select **Clear board** in the board's header. Kilo Desktop asks **Clear the board?** and tells you how many sessions it takes off, including cards hidden by the workspace filter. Select **Clear board** to confirm. Your columns and the sessions themselves are kept.
+To start fresh, select **Clear board** in the board's header. Teklrn Desktop asks **Clear the board?** and tells you how many sessions it takes off, including cards hidden by the workspace filter. Select **Clear board** to confirm. Your columns and the sessions themselves are kept.
 
 ## Where the board is saved
 
-There's one board on each device, with its columns and every card from every workspace. Kilo Desktop keeps it across restarts. The board isn't synced to your other devices.
+There's one board on each device, with its columns and every card from every workspace. Teklrn Desktop keeps it across restarts. The board isn't synced to your other devices.

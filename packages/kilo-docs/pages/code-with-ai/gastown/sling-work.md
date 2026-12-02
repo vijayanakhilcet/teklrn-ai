@@ -1,4 +1,4 @@
----
+﻿---
 title: "Sling Work"
 description: "Creating tasks and convoys for agents to work on"
 ---
@@ -9,11 +9,11 @@ description: "Creating tasks and convoys for agents to work on"
 
 ## Single Tasks
 
-The simplest way to use Gas Town — describe what needs to be done, and an agent picks it up.
+The simplest way to use Gas Town â€” describe what needs to be done, and an agent picks it up.
 
 Ask the Mayor:
 
-> *"Fix the 404 error on the /settings page — the route is missing from the router config"*
+> *"Fix the 404 error on the /settings page â€” the route is missing from the router config"*
 
 Or use the **Sling Work** action in the town header. Either way, the reconciler assigns the bead to an available polecat. The agent reads the relevant code, makes the fix, runs any tests, and pushes a branch.
 
@@ -24,7 +24,7 @@ The quality of agent output directly correlates with the clarity of your descrip
 | Approach | Example |
 |---|---|
 | **Vague** (avoid) | "Fix the auth" |
-| **Specific** (better) | "Fix the JWT token expiration — tokens should last 24h, not 1h. The constant is in `src/auth/config.ts`" |
+| **Specific** (better) | "Fix the JWT token expiration â€” tokens should last 24h, not 1h. The constant is in `src/auth/config.ts`" |
 | **Contextual** (best) | "Fix #142: users are getting logged out after 1 hour. The issue is the JWT expiration in `src/auth/config.ts` is set to 3600 (1h) but should be 86400 (24h). Add a test to verify." |
 
 Include:
@@ -35,7 +35,7 @@ Include:
 
 ## Convoys
 
-Convoys are where Gas Town really shines. Instead of one agent doing everything in one pass, convoys break complex work into stages where each builds on the last — with adversarial review at every step.
+Convoys are where Gas Town really shines. Instead of one agent doing everything in one pass, convoys break complex work into stages where each builds on the last â€” with adversarial review at every step.
 
 ### Why Convoys?
 
@@ -44,7 +44,7 @@ Single-pass agent output has a quality ceiling. The longer an agent works on one
 1. **Decomposing** complex work into focused, reviewable chunks
 2. **Sequencing** so later steps build on reviewed, merged code
 3. **Reviewing** each chunk independently before it becomes the foundation for the next step
-4. **Containing failures** — if step 3 fails, steps 1 and 2 are already safely merged
+4. **Containing failures** â€” if step 3 fails, steps 1 and 2 are already safely merged
 
 {% flowDiagram name="convoy-execution" height="200px" /%}
 
@@ -55,7 +55,7 @@ Single-pass agent output has a quality ceiling. The longer an agent works on one
 
 The Mayor converts this into a convoy with proper dependencies.
 
-{% browserFrame url="app.kilo.ai/gastown/town/rigs/main" caption="A staged convoy — review the task breakdown before agents begin" %}
+{% browserFrame url="app.kilo.ai/gastown/town/rigs/main" caption="A staged convoy â€” review the task breakdown before agents begin" %}
 {% image src="/docs/img/gastown/gt-rig-page-staged-convoy-detail.png" alt="Gas Town staged convoy detail showing task dependencies" /%}
 {% /browserFrame %}
 
@@ -63,7 +63,7 @@ The Mayor converts this into a convoy with proper dependencies.
 
 Once started, the reconciler manages the convoy:
 
-{% browserFrame url="app.kilo.ai/gastown/town/rigs/main" caption="Convoy in progress — review bead detail showing the refinery at work" %}
+{% browserFrame url="app.kilo.ai/gastown/town/rigs/main" caption="Convoy in progress â€” review bead detail showing the refinery at work" %}
 {% image src="/docs/img/gastown/gt-rig-page-convoy-review-bead-detail.png" alt="Gas Town convoy review bead detail" /%}
 {% /browserFrame %}
 
@@ -77,16 +77,16 @@ Key behaviors:
 
 The convoy pattern creates **layered adversarial review**:
 
-1. **Per-bead review** — refinery critiques each individual contribution
-2. **Context accumulation** — each agent builds on verified, reviewed code
-3. **Landing review** — the complete feature is reviewed holistically
-4. **Combined with Kilo Code Review** — if configured, human reviewers see the final PR too
+1. **Per-bead review** â€” refinery critiques each individual contribution
+2. **Context accumulation** â€” each agent builds on verified, reviewed code
+3. **Landing review** â€” the complete feature is reviewed holistically
+4. **Combined with Teklrn AI Review** â€” if configured, human reviewers see the final PR too
 
 This means code goes through **3-4 review passes** before landing in your main branch. Bugs get caught at the smallest possible scope where they're cheapest to fix.
 
 ### Staged Convoys
 
-By default, convoys are created **staged** — the plan exists but agents don't start until you un-stage it. This lets you:
+By default, convoys are created **staged** â€” the plan exists but agents don't start until you un-stage it. This lets you:
 
 - Review the task breakdown before execution
 - Adjust descriptions, add context, reorder
@@ -105,19 +105,19 @@ Higher priority beads are dispatched first when multiple beads are waiting for a
 
 ## Watching Progress
 
-### Rig Page — Convoy Tracker
+### Rig Page â€” Convoy Tracker
 
-The best place to observe your town in action is the **rig page**. At the top, active convoys show their progress as a visual tracker — each bead in the convoy displayed with its current status and dependency relationships. You can see exactly where in the DAG execution has reached and which beads are blocking downstream work.
+The best place to observe your town in action is the **rig page**. At the top, active convoys show their progress as a visual tracker â€” each bead in the convoy displayed with its current status and dependency relationships. You can see exactly where in the DAG execution has reached and which beads are blocking downstream work.
 
-{% browserFrame url="app.kilo.ai/gastown/town/rigs/main" caption="Convoy tracker — see exactly where execution has reached" %}
+{% browserFrame url="app.kilo.ai/gastown/town/rigs/main" caption="Convoy tracker â€” see exactly where execution has reached" %}
 {% image src="/docs/img/gastown/gt-rig-page-convoy-in-progress.png" alt="Gas Town rig page convoy tracker with beads in various states" /%}
 {% /browserFrame %}
 
-### Rig Page — Kanban Board
+### Rig Page â€” Kanban Board
 
-Below the convoy tracker, a kanban board shows beads organized by status — open, in progress, in review, and closed — updating in real-time as agents move work through the pipeline.
+Below the convoy tracker, a kanban board shows beads organized by status â€” open, in progress, in review, and closed â€” updating in real-time as agents move work through the pipeline.
 
-{% browserFrame url="app.kilo.ai/gastown/town/rigs/main" caption="Kanban board — beads flow through columns as agents work" %}
+{% browserFrame url="app.kilo.ai/gastown/town/rigs/main" caption="Kanban board â€” beads flow through columns as agents work" %}
 {% image src="/docs/img/gastown/gt-rig-page-convoy-bead-in-review.png" alt="Gas Town rig page kanban board with a bead in review" /%}
 {% /browserFrame %}
 
@@ -136,13 +136,13 @@ For a more detailed, filterable view across all rigs, the beads page shows every
 - Type (issue, merge_request, convoy)
 - Rig (if you have multiple repos)
 
-{% browserFrame url="app.kilo.ai/gastown/town/beads" caption="Beads page — filterable list of all work items" %}
+{% browserFrame url="app.kilo.ai/gastown/town/beads" caption="Beads page â€” filterable list of all work items" %}
 {% image src="/docs/img/gastown/gt-beads-page.png" alt="Gas Town beads page" /%}
 {% /browserFrame %}
 
-Click any bead to see its full detail — description, event history, agent activity, and review feedback:
+Click any bead to see its full detail â€” description, event history, agent activity, and review feedback:
 
-{% browserFrame url="app.kilo.ai/gastown/town/beads/detail" caption="Bead detail — full history and status" %}
+{% browserFrame url="app.kilo.ai/gastown/town/beads/detail" caption="Bead detail â€” full history and status" %}
 {% image src="/docs/img/gastown/gt-beads-page-detail.png" alt="Gas Town bead detail view" /%}
 {% /browserFrame %}
 
@@ -155,4 +155,4 @@ The town overview shows a high-level summary:
 
 ### Real-Time Events
 
-The event timeline shows every state transition as it happens — bead dispatched, review submitted, merge completed. Useful for understanding the flow when you want to see exactly what's happening under the hood.
+The event timeline shows every state transition as it happens â€” bead dispatched, review submitted, merge completed. Useful for understanding the flow when you want to see exactly what's happening under the hood.

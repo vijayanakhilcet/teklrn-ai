@@ -1,13 +1,13 @@
----
+﻿---
 title: "Settings"
 description: "Configure models, merge strategies, and agent behavior"
 ---
 
 # {% $markdoc.frontmatter.title %}
 
-Gas Town settings control how your agents behave — which models they use, how they review code, and how they interact with your repositories.
+Gas Town settings control how your agents behave â€” which models they use, how they review code, and how they interact with your repositories.
 
-Access settings from your town dashboard → **Settings**.
+Access settings from your town dashboard â†’ **Settings**.
 
 ## Models
 
@@ -16,27 +16,27 @@ Access settings from your town dashboard → **Settings**.
 The primary model used by all agents (polecats, refinery, mayor). This affects quality, speed, and cost.
 
 Popular choices:
-- **Kilo Auto Frontier** — highest quality models, best results (recommended)
-- **Kilo Auto Efficient** — cheapest model proven accurate enough for each task, with capability matched to difficulty
+- **Teklrn Auto Frontier** â€” highest quality models, best results (recommended)
+- **Teklrn Auto Efficient** â€” cheapest model proven accurate enough for each task, with capability matched to difficulty
 
 ### Role-Specific Models
 
-Override the default model for specific agent roles — **mayor**, **refinery**, and **polecat**. By default, all roles use the town-level default model. You can override per-role if you want to optimize cost vs quality for different tasks (e.g., a faster model for the mayor, a stronger model for the refinery).
+Override the default model for specific agent roles â€” **mayor**, **refinery**, and **polecat**. By default, all roles use the town-level default model. You can override per-role if you want to optimize cost vs quality for different tasks (e.g., a faster model for the mayor, a stronger model for the refinery).
 
 ### Small Model
 
-Used for session title generation and the `explore` subagent inside your town's containers — not general classification, routing, or summarization. This is a lighter-weight model than your default, and it's independent of the `small_model` config used elsewhere in Kilo Code (see [Model Routing and Configuration](/docs/code-with-ai/agents/model-selection#model-routing-and-configuration)). If left unset, it defaults to Claude Haiku.
+Used for session title generation and the `explore` subagent inside your town's containers â€” not general classification, routing, or summarization. This is a lighter-weight model than your default, and it's independent of the `small_model` config used elsewhere in Teklrn AI (see [Model Routing and Configuration](/docs/code-with-ai/agents/model-selection#model-routing-and-configuration)). If left unset, it defaults to Claude Haiku.
 
 ## Git & Authentication
 
 ### GitHub Personal Access Token
 
 {% callout type="tip" title="Strongly Recommended" %}
-Adding a GitHub PAT ensures that all commits, branches, and PRs created by your agents appear as **you** in git history. Without it, activity shows up under the Kilo GitHub App bot account.
+Adding a GitHub PAT ensures that all commits, branches, and PRs created by your agents appear as **you** in git history. Without it, activity shows up under the Teklrn GitHub App bot account.
 {% /callout %}
 
 **To add a PAT:**
-1. Go to **Settings** → **Git & Authentication**
+1. Go to **Settings** â†’ **Git & Authentication**
 2. Generate a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) scoped to the connected repository
 3. Required permissions: **Contents** (read/write), **Pull requests** (read/write), **Metadata** (read)
 4. Optional: add **Actions** (read/write) if your repo uses GitHub Actions workflows
@@ -54,14 +54,14 @@ Use a fine-grained token limited to only the repository your town is connected t
 
 **Without a PAT:**
 - The GitHub App installation token is used (functional but less personal)
-- PRs show as created by the Kilo bot
+- PRs show as created by the Teklrn bot
 - Some `gh` CLI operations may not work
 
 ### GitHub App Installation
 
-The [Kilo GitHub App](https://github.com/apps/kilo-code) provides base-level repository access. It's installed per-organization or per-repository and gives agents read/write access to code, PRs, and issues.
+The [Teklrn GitHub App](https://github.com/apps/kilo-code) provides base-level repository access. It's installed per-organization or per-repository and gives agents read/write access to code, PRs, and issues.
 
-The GitHub App is **required** — it's how Gastown gets installation tokens for cloning and pushing. The PAT is **optional but recommended** — it provides user-level attribution.
+The GitHub App is **required** â€” it's how Gastown gets installation tokens for cloning and pushing. The PAT is **optional but recommended** â€” it provides user-level attribution.
 
 ## Merge Strategy
 
@@ -73,8 +73,8 @@ Controls how reviewed code lands in your repository:
 | `pr` | Refinery creates a PR | Audit trail, team visibility, CI integration |
 
 For `pr` mode, you can also configure:
-- **Auto-merge** — PRs merge automatically after refinery approval
-- **Require human approval** — PRs wait for a human reviewer
+- **Auto-merge** â€” PRs merge automatically after refinery approval
+- **Require human approval** â€” PRs wait for a human reviewer
 
 ## Refinery Configuration
 
@@ -83,7 +83,7 @@ For `pr` mode, you can also configure:
 | Mode | Behavior |
 |---|---|
 | `always` | Every completed bead goes through review (default, recommended) |
-| `never` | Skip review entirely — merge on polecat completion |
+| `never` | Skip review entirely â€” merge on polecat completion |
 | `pr_only` | Only review work that generates a PR |
 
 ### Review Gates
@@ -92,7 +92,7 @@ Strictness level from 1 (lenient) to 5 (strict). Higher levels mean the refinery
 
 ### Max Review Cycles
 
-How many write → review → revise cycles before a bead fails and escalates. Default: 3.
+How many write â†’ review â†’ revise cycles before a bead fails and escalates. Default: 3.
 
 ## Agent Limits
 
@@ -101,15 +101,15 @@ How many write → review → revise cycles before a bead fails and escalates. D
 How many coding agents can work simultaneously on a single rig. Default: 2.
 
 Higher values mean more parallel work but also more resource consumption. Consider:
-- **1-2** — conservative, good for small repos or limited budgets
-- **3-4** — moderate parallelism, good for medium projects
-- **5+** — aggressive, best for large repos with lots of independent work
+- **1-2** â€” conservative, good for small repos or limited budgets
+- **3-4** â€” moderate parallelism, good for medium projects
+- **5+** â€” aggressive, best for large repos with lots of independent work
 
 ### Alarm Intervals
 
 Controls how frequently the reconciler checks for work:
-- **Active interval** — when agents are working (default: 5s)
-- **Idle interval** — when no work is pending (default: 60s)
+- **Active interval** â€” when agents are working (default: 5s)
+- **Idle interval** â€” when no work is pending (default: 60s)
 
 Lower active intervals mean faster response to events but more compute usage.
 
@@ -121,7 +121,7 @@ Add environment variables that are available to all agents in the container. Use
 - Feature flags or configuration values
 
 {% callout type="warning" %}
-Environment variables are visible to all agents in the town. Do not store production secrets here — use test/development credentials only.
+Environment variables are visible to all agents in the town. Do not store production secrets here â€” use test/development credentials only.
 {% /callout %}
 
 ## Custom Instructions
@@ -134,7 +134,7 @@ Free-form text injected into every agent's system prompt. Use this to communicat
 - Constraints: *"Do not modify files in the `vendor/` directory"*
 - Testing requirements: *"Every new function must have a corresponding unit test"*
 
-Custom instructions are powerful — they let you encode institutional knowledge that agents follow consistently.
+Custom instructions are powerful â€” they let you encode institutional knowledge that agents follow consistently.
 
 ## Convoy Settings
 
@@ -159,4 +159,4 @@ Any town-level setting can be overridden at the rig level. This lets you:
 - Allow more polecats on a repo with many independent modules
 - Disable review for a documentation-only repo
 
-Access per-rig settings from the rig detail page → **Settings**.
+Access per-rig settings from the rig detail page â†’ **Settings**.

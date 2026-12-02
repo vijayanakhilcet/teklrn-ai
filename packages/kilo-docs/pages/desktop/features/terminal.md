@@ -1,6 +1,6 @@
----
+﻿---
 title: "Terminal"
-description: "Run commands in an interactive shell scoped to your workspace in Kilo Desktop."
+description: "Run commands in an interactive shell scoped to your workspace in Teklrn Desktop."
 ---
 
 # Terminal
@@ -16,7 +16,7 @@ The terminal is yours to drive, but it's connected to the chat:
 
 ## Work in multiple terminals
 
-Open more than one terminal at a time — each is numbered and runs independently, so a command in one doesn't affect another. The tab title updates to show the command that's currently running.
+Open more than one terminal at a time â€” each is numbered and runs independently, so a command in one doesn't affect another. The tab title updates to show the command that's currently running.
 
 ## Select and copy
 
@@ -28,10 +28,10 @@ Drag to select text, double-click to select a word, or triple-click to select a 
 |---|---|---|
 | Copy selection | **Cmd+C** | **Ctrl+Shift+C** |
 | Select all | **Cmd+A** | **Ctrl+Shift+A** |
-| Clear screen and scrollback | **Cmd+K** | — |
-| Move to start / end of line | **Cmd+←** / **Cmd+→** | — |
-| Move back / forward one word | **Option+←** / **Option+→** | — |
-| Delete to start of line | **Cmd+Backspace** | — |
+| Clear screen and scrollback | **Cmd+K** | â€” |
+| Move to start / end of line | **Cmd+â†** / **Cmd+â†’** | â€” |
+| Move back / forward one word | **Option+â†** / **Option+â†’** | â€” |
+| Delete to start of line | **Cmd+Backspace** | â€” |
 | Scroll to top / bottom | **Cmd+Home** / **Cmd+End** | **Shift+Home** / **Shift+End** |
 | Scroll one page up / down | **Cmd+Page Up** / **Cmd+Page Down** | **Shift+Page Up** / **Shift+Page Down** |
 

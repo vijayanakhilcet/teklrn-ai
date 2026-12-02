@@ -1,4 +1,4 @@
----
+﻿---
 title: "Troubleshooting"
 description: "Common issues and how to resolve them"
 ---
@@ -17,9 +17,9 @@ Gas Town is a complex system with multiple agents, containers, and external inte
 |---|---|
 | All polecats at max dispatch attempts | Ask the Mayor: *"Reset agent dispatch attempts"* |
 | Reconciler paused (draining) | Wait for drain to complete |
-| No available polecats | Check `max_polecats_per_rig` — you may need to increase it |
+| No available polecats | Check `max_polecats_per_rig` â€” you may need to increase it |
 
-**Quick fix:** Ask the Mayor: *"Why aren't beads getting picked up?"* — it can diagnose and often resolve the issue.
+**Quick fix:** Ask the Mayor: *"Why aren't beads getting picked up?"* â€” it can diagnose and often resolve the issue.
 
 ## Container Not Starting
 
@@ -31,7 +31,7 @@ Gas Town is a complex system with multiple agents, containers, and external inte
 - Environment variables causing startup crash
 
 **Fix:**
-1. Check that the [Kilo GitHub App](https://github.com/apps/kilo-code) is installed on your repository
+1. Check that the [Teklrn GitHub App](https://github.com/apps/kilo-code) is installed on your repository
 2. Verify your GitHub PAT is valid (if configured)
 3. Remove any environment variables that might cause issues during container init
 4. Try a container restart from town settings
@@ -45,11 +45,11 @@ Gas Town is a complex system with multiple agents, containers, and external inte
 | Cause | Fix |
 |---|---|
 | GitHub App uninstalled | Reinstall at [github.com/apps/kilo-code](https://github.com/apps/kilo-code) |
-| PAT expired or revoked | Generate a new token and update in Settings → Git & Authentication |
+| PAT expired or revoked | Generate a new token and update in Settings â†’ Git & Authentication |
 | Repository visibility changed | Ensure the GitHub App has access to the repo |
 | Org SSO not authorized | Authorize the token for your organization's SSO |
 
-**Diagnosis:** The Mayor may report *"git credential refresh failed: no_installation_found"* — this definitively means the GitHub App needs to be reinstalled.
+**Diagnosis:** The Mayor may report *"git credential refresh failed: no_installation_found"* â€” this definitively means the GitHub App needs to be reinstalled.
 
 ## Review Loop / Stuck in Review
 
@@ -62,7 +62,7 @@ Gas Town is a complex system with multiple agents, containers, and external inte
 
 **Fix:**
 1. Check the bead's event history for review feedback
-2. If the feedback is a dead end, ask the Mayor to close the bead: *"Close bead [id] — the approach isn't working"*
+2. If the feedback is a dead end, ask the Mayor to close the bead: *"Close bead [id] â€” the approach isn't working"*
 3. For stuck convoys, the Mayor can force-close: *"Force close convoy [name]"*
 
 {% callout type="info" %}
@@ -75,12 +75,12 @@ Beads automatically escalate after 3 failed review cycles. If a bead is genuinel
 
 **Common causes:**
 - Container sleeping (wakes up after ~30 seconds)
-- KILOCODE_TOKEN expired
+- TEKLRNCODE_TOKEN expired
 - Gateway authentication failure
 
 **Fix:**
-1. Wait 30 seconds — the container may be waking from sleep
-2. If persistent: go to Settings → refresh the container token
+1. Wait 30 seconds â€” the container may be waking from sleep
+2. If persistent: go to Settings â†’ refresh the container token
 3. If still failing: go to settings, force container shutdown
 
 ## Convoy Stuck / Never Completes
@@ -122,15 +122,15 @@ Beads automatically escalate after 3 failed review cycles. If a bead is genuinel
 - Model quality is too low for the complexity of the work
 
 **Fix:**
-1. Review failed bead descriptions — make them more specific
+1. Review failed bead descriptions â€” make them more specific
 2. Ensure the repo builds cleanly (agents struggle with pre-existing broken builds)
-3. Consider upgrading the model (Auto Efficient → Auto Frontier for complex work)
+3. Consider upgrading the model (Auto Efficient â†’ Auto Frontier for complex work)
 4. Add custom instructions to guide agents: test commands, build steps, conventions
 
 ## Getting Help
 
 If you can't resolve an issue:
 
-1. **Ask the Mayor** — it can diagnose most problems
-2. **Check the event timeline** — see exactly what happened and when
-3. **Contact support** — reach out at [kilo.ai/discord](https://kilo.ai/discord) with your town ID
+1. **Ask the Mayor** â€” it can diagnose most problems
+2. **Check the event timeline** â€” see exactly what happened and when
+3. **Contact support** â€” reach out at [teklrn.ai/discord](https://teklrn.ai/discord) with your town ID

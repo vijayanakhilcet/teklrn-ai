@@ -1,4 +1,4 @@
----
+﻿---
 title: "Manage sub-organizations"
 description: "Manage people, usage, credits, model policy, and permissions across enterprise sub-organizations"
 ---
@@ -15,7 +15,7 @@ The hierarchy has one level. A parent organization can have direct sub-organizat
 
 ## Access sub-organization management
 
-1. Sign in to the [Kilo Web App](https://app.kilo.ai).
+1. Sign in to the [Teklrn Web App](https://app.kilo.ai).
 2. Open the parent organization.
 3. Select **Sub-organizations** in the organization navigation, or select **Manage Sub-Organizations** from the Sub-organizations card on the organization overview.
 
@@ -35,7 +35,7 @@ Parent organization Owners and Admins can create direct sub-organizations.
 
 The new sub-organization starts empty. It does not automatically copy parent members, model policy, or organization settings. Parent Owners, Admins, and Billing Managers receive inherited management access without becoming members of the new sub-organization.
 
-A new sub-organization starts on the parent organization's current plan — an Enterprise parent creates an Enterprise child, and a Teams parent creates a Teams child. This is a one-time default at creation: changing either organization's plan later does not change the other.
+A new sub-organization starts on the parent organization's current plan â€” an Enterprise parent creates an Enterprise child, and a Teams parent creates a Teams child. This is a one-time default at creation: changing either organization's plan later does not change the other.
 
 {% callout type="note" %}
 Billing Managers can view sub-organizations and manage financial operations, but they cannot create a sub-organization.
@@ -52,7 +52,7 @@ The sub-organization area separates reporting and administrative tasks into focu
 | **Overview** | Membership, seats, balances, and recent spend for each direct sub-organization. |
 | **People** | One row per identity across the parent and its sub-organizations, including parent roles, accepted memberships, and pending invitations. |
 | **Usage** | Requests, tokens, cost, and active users for a selected time range. |
-| **Credits** | Credit balances, acquired and used credits, expirations, auto top-up status, Kilo Pass allocation, recent spend, and estimated runway. |
+| **Credits** | Credit balances, acquired and used credits, expirations, auto top-up status, Teklrn Pass allocation, recent spend, and estimated runway. |
 | **Distribute funds** | Transfer organization credits from the parent to one or more sub-organizations. |
 | **Models** | Compare configured model, provider, group, automatic routing, and data-collection policy across organizations. |
 | **Permissions** | Review ownership, roles, SSO policy, feature settings, daily spend limits, and inherited parent access. |
@@ -75,11 +75,11 @@ The People section reports current membership. To invite a new person, change a 
 
 Use **Usage** to compare activity across sub-organizations for the same period. Filter the results by model or provider and switch between cost, requests, tokens, and active users.
 
-Use **Credits** to compare financial state across sub-organizations. Kilo Pass allocation represents pooled credit capacity for an organization, not passes assigned to individual people. If a future allocation differs from the current allocation, the table shows the transition separately.
+Use **Credits** to compare financial state across sub-organizations. Teklrn Pass allocation represents pooled credit capacity for an organization, not passes assigned to individual people. If a future allocation differs from the current allocation, the table shows the transition separately.
 
-Use **Distribute funds** when you need to transfer credit balance. Kilo Pass capacity and credit balance are separate quantities and are managed separately.
+Use **Distribute funds** when you need to transfer credit balance. Teklrn Pass capacity and credit balance are separate quantities and are managed separately.
 
-{% image src="/docs/img/enterprise/sub-organizations-credits.webp" alt="Sub-organization Credits section comparing balances, expirations, Kilo Pass allocation, spend, and runway" width="100%" caption="Compare credit state and Kilo Pass allocation across sub-organizations." /%}
+{% image src="/docs/img/enterprise/sub-organizations-credits.webp" alt="Sub-organization Credits section comparing balances, expirations, Teklrn Pass allocation, spend, and runway" width="100%" caption="Compare credit state and Teklrn Pass allocation across sub-organizations." /%}
 
 ### Compare models and permissions
 

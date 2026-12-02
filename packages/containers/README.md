@@ -1,4 +1,4 @@
-# CI containers
+﻿# CI containers
 
 Prebuilt images intended to speed up GitHub Actions jobs by baking in
 large, slow-to-install dependencies. These are designed for Linux jobs
@@ -16,8 +16,8 @@ Images
 Build
 
 ```
-REGISTRY=ghcr.io/kilo-org TAG=24.04 bun ./packages/containers/script/build.ts
-REGISTRY=ghcr.io/kilo-org TAG=24.04 bun ./packages/containers/script/build.ts --push
+REGISTRY=ghcr.io/teklrn-org TAG=24.04 bun ./packages/containers/script/build.ts
+REGISTRY=ghcr.io/teklrn-org TAG=24.04 bun ./packages/containers/script/build.ts --push
 ```
 
 Workflow usage
@@ -27,7 +27,7 @@ jobs:
   build-cli:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/kilo-org/build/bun-node:24.04
+      image: ghcr.io/teklrn-org/build/bun-node:24.04
 ```
 
 Notes

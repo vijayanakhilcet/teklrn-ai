@@ -1,21 +1,21 @@
----
+﻿---
 title: "Product telemetry and crash reports"
-description: "Choose whether to share product telemetry and crash reports, with instructions for each Kilo client."
+description: "Choose whether to share product telemetry and crash reports, with instructions for each Teklrn client."
 ---
 
 # Product telemetry and crash reports
 
-Product telemetry helps us understand how Kilo is used so we can improve it: which features to prioritize, which errors come up most often, and what is slow. It includes information about feature usage, performance, and errors. Kilo Desktop also sends crash reports to help diagnose crashes.
+Product telemetry helps us understand how Teklrn is used so we can improve it: which features to prioritize, which errors come up most often, and what is slow. It includes information about feature usage, performance, and errors. Teklrn Desktop also sends crash reports to help diagnose crashes.
 
-Not everyone wants to share this data, so you can turn it off. Product telemetry is enabled by default in the standalone CLI and Kilo Desktop. In VS Code, Kilo follows the editor's telemetry preference. Use the instructions for your client below; these clients do not share one telemetry preference.
+Not everyone wants to share this data, so you can turn it off. Product telemetry is enabled by default in the standalone CLI and Teklrn Desktop. In VS Code, Teklrn follows the editor's telemetry preference. Use the instructions for your client below; these clients do not share one telemetry preference.
 
-This page covers product telemetry shared with Kilo. [OpenTelemetry export](#optional-opentelemetry-export) is a separate feature for monitoring Kilo in your own observability tools.
+This page covers product telemetry shared with Teklrn. [OpenTelemetry export](#optional-opentelemetry-export) is a separate feature for monitoring Teklrn in your own observability tools.
 
 | Client | Where to disable product telemetry | Precedence |
 |---|---|---|
-| Standalone CLI | `KILO_TELEMETRY_LEVEL=off`, or `experimental.openTelemetry: false` in global Kilo config | The environment variable overrides global config. |
-| VS Code | VS Code's **Telemetry: Telemetry Level** setting: any level other than **all** | VS Code's preference overrides the CLI controls for its managed Kilo backend. |
-| Kilo Desktop | **Settings > General > Privacy > Share usage analytics and crash reports** | Desktop's preference overrides the CLI controls for its embedded Kilo service. |
+| Standalone CLI | `KILO_TELEMETRY_LEVEL=off`, or `experimental.openTelemetry: false` in global Teklrn config | The environment variable overrides global config. |
+| VS Code | VS Code's **Telemetry: Telemetry Level** setting: any level other than **all** | VS Code's preference overrides the CLI controls for its managed Teklrn backend. |
+| Teklrn Desktop | **Settings > General > Privacy > Share usage analytics and crash reports** | Desktop's preference overrides the CLI controls for its embedded Teklrn service. |
 | JetBrains | Not available; see [JetBrains](#jetbrains) | Product telemetry is currently always on in the plugin. |
 
 ## VS Code
@@ -31,13 +31,13 @@ Alternatively, add this to your **VS Code user settings JSON**, not `kilo.jsonc`
 }
 ```
 
-You can also open this setting from Kilo's **Settings > About Kilo Code > Telemetry > Open Telemetry Settings**.
+You can also open this setting from Teklrn's **Settings > About Teklrn AI > Telemetry > Open Telemetry Settings**.
 
-Kilo sends product telemetry only when the level is **all**. The **error** and **crash** levels also turn Kilo's product telemetry off, so you can use one of them to keep sharing error or crash reports with VS Code itself.
+Teklrn sends product telemetry only when the level is **all**. The **error** and **crash** levels also turn Teklrn's product telemetry off, so you can use one of them to keep sharing error or crash reports with VS Code itself.
 
-The change applies to the running Kilo backend right away, and backends started later follow the setting too. You do not need to restart VS Code.
+The change applies to the running Teklrn backend right away, and backends started later follow the setting too. You do not need to restart VS Code.
 
-This is VS Code's editor-wide telemetry preference, not a Kilo-only switch. Kilo uses it for the extension and its managed backend, including the sidebar and Agent Manager. Setting only `experimental.openTelemetry: false` in Kilo config or inheriting `KILO_TELEMETRY_LEVEL=off` does not override an enabled VS Code telemetry preference. A standalone CLI started separately still uses its own controls below.
+This is VS Code's editor-wide telemetry preference, not a Teklrn-only switch. Teklrn uses it for the extension and its managed backend, including the sidebar and Agent Manager. Setting only `experimental.openTelemetry: false` in Teklrn config or inheriting `KILO_TELEMETRY_LEVEL=off` does not override an enabled VS Code telemetry preference. A standalone CLI started separately still uses its own controls below.
 
 ## Standalone CLI
 
@@ -46,17 +46,17 @@ Product telemetry is enabled by default. To disable it for a CLI process, set `K
 On macOS or Linux:
 
 ```bash
-KILO_TELEMETRY_LEVEL=off kilo
+KILO_TELEMETRY_LEVEL=off teklrn
 ```
 
 In PowerShell:
 
 ```powershell
 $env:KILO_TELEMETRY_LEVEL = "off"
-kilo
+teklrn
 ```
 
-For a persistent config-based opt-out, merge this into your **global** `~/.config/kilo/kilo.jsonc`:
+For a persistent config-based opt-out, merge this into your **global** `~/.config/teklrn/kilo.jsonc`:
 
 ```json
 {
@@ -66,7 +66,7 @@ For a persistent config-based opt-out, merge this into your **global** `~/.confi
 }
 ```
 
-The default Windows location is `%USERPROFILE%\.config\kilo\kilo.jsonc`. If you set `XDG_CONFIG_HOME`, use its `kilo` subdirectory instead.
+The default Windows location is `%USERPROFILE%\.config\teklrn\kilo.jsonc`. If you set `XDG_CONFIG_HOME`, use its `teklrn` subdirectory instead.
 
 Despite its name, `experimental.openTelemetry` controls the CLI's **product telemetry** default. Telemetry initialization reads global config, so putting this setting only in a project config, a custom `KILO_CONFIG` file, or `KILO_CONFIG_CONTENT` is not sufficient.
 
@@ -74,12 +74,12 @@ Despite its name, `experimental.openTelemetry` controls the CLI's **product tele
 
 Restart existing CLI and server processes after changing the environment or config. If you attach to an already-running server, apply the setting to that server's environment or global config and restart it; changing only the attaching client's environment does not change the running server.
 
-## Kilo Desktop
+## Teklrn Desktop
 
 1. Open **Settings > General > Privacy**.
 2. Turn off **Share usage analytics and crash reports**.
 
-This preference is enabled by default and covers Desktop's product telemetry and crash reports, the embedded Kilo service, and the conda environment manager. Desktop supplies its own telemetry preference to the embedded service, overriding standalone CLI environment and config settings.
+This preference is enabled by default and covers Desktop's product telemetry and crash reports, the embedded Teklrn service, and the conda environment manager. Desktop supplies its own telemetry preference to the embedded service, overriding standalone CLI environment and config settings.
 
 To ensure every embedded service uses the new preference, finish any active work, fully quit Desktop, and reopen it after turning the toggle off. This also applies if Desktop reports an error applying the change to a running service.
 
@@ -104,6 +104,6 @@ The mobile app has its own optional-telemetry consent during onboarding and in S
 
 ## Optional OpenTelemetry export
 
-OpenTelemetry/OTLP export lets you send logs and traces to your own configured observability endpoint. It is not the mechanism for Kilo's product telemetry collection. If you set `OTEL_EXPORTER_OTLP_ENDPOINT`, that export operates independently of the product telemetry preferences above. To stop your configured export, remove the endpoint from the service's environment and restart it.
+OpenTelemetry/OTLP export lets you send logs and traces to your own configured observability endpoint. It is not the mechanism for Teklrn's product telemetry collection. If you set `OTEL_EXPORTER_OTLP_ENDPOINT`, that export operates independently of the product telemetry preferences above. To stop your configured export, remove the endpoint from the service's environment and restart it.
 
 See [CLI OpenTelemetry export](/docs/code-with-ai/platforms/cli#opentelemetry-export) for exporter configuration. You do not need to configure an OTLP endpoint to disable product telemetry.

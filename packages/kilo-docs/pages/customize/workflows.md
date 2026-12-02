@@ -1,23 +1,23 @@
----
+﻿---
 title: "Workflows"
-description: "Create automated workflows with Kilo Code"
+description: "Create automated workflows with Teklrn AI"
 platform: new
 ---
 
 # Workflows
 
-Workflows (also called **slash commands** in the new extension) automate repetitive tasks by defining step-by-step instructions for Kilo Code to execute.
+Workflows (also called **slash commands** in the new extension) automate repetitive tasks by defining step-by-step instructions for Teklrn AI to execute.
 
-{% image src="/docs/img/screenshot-tests/kilo-vscode/visual-regression/settings/agent-behaviour-workflows-chromium-linux.png" alt="Workflows tab in Kilo Code" width="420" caption="Workflows tab in Kilo Code" /%}
+{% image src="/docs/img/screenshot-tests/teklrn-vscode/visual-regression/settings/agent-behaviour-workflows-chromium-linux.png" alt="Workflows tab in Teklrn AI" width="420" caption="Workflows tab in Teklrn AI" /%}
 
 ## Creating Workflows
 
 Workflows are Markdown files stored as **slash commands** in `.kilo/commands/`:
 
-- **Global commands**: `~/.config/kilo/commands/` (available in all projects)
+- **Global commands**: `~/.config/teklrn/commands/` (available in all projects)
 - **Project commands**: `[project]/.kilo/commands/` (project-specific)
 
-If `.kilo/commands/` is a symlink to a directory outside the project, allow that exact source in your global `~/.config/kilo/kilo.jsonc`:
+If `.kilo/commands/` is a symlink to a directory outside the project, allow that exact source in your global `~/.config/teklrn/kilo.jsonc`:
 
 ```jsonc
 {
@@ -62,13 +62,13 @@ You are helping submit a pull request...
 
 ### Reserved Names
 
-`goal` is reserved for [session goals](/docs/code-with-ai/agents/goals). A command named `goal` in your config or from a plugin is ignored under that name — Kilo reports a configuration warning and keeps `/goal` for its own command, but the command you defined is still reachable as `/goal:command`, the same way a skill that collides with a command is offered as `/name:skill`.
+`goal` is reserved for [session goals](/docs/code-with-ai/agents/goals). A command named `goal` in your config or from a plugin is ignored under that name â€” Teklrn reports a configuration warning and keeps `/goal` for its own command, but the command you defined is still reachable as `/goal:command`, the same way a skill that collides with a command is offered as `/name:skill`.
 
 ### Model and Reasoning Variant
 
-Each workflow can run with its own model and reasoning effort variant. In the VS Code extension, open **Settings → Agent Behaviour → Workflows**, expand a workflow, and choose a model and variant. The selection is saved as a command override in your global config, so the workflow's template file stays unchanged.
+Each workflow can run with its own model and reasoning effort variant. In the VS Code extension, open **Settings â†’ Agent Behaviour â†’ Workflows**, expand a workflow, and choose a model and variant. The selection is saved as a command override in your global config, so the workflow's template file stays unchanged.
 
-You can also set `model` and `variant` in the command's frontmatter or in the `command` section of `kilo.jsonc`.  A variant only applies when the selected model supports it — picking a different model clears a variant the new model does not offer.
+You can also set `model` and `variant` in the command's frontmatter or in the `command` section of `kilo.jsonc`.  A variant only applies when the selected model supports it â€” picking a different model clears a variant the new model does not offer.
 
 ### Workflow Capabilities
 
@@ -138,7 +138,7 @@ Parameters needed (ask if not provided):
 
 Trigger this workflow by typing `/submit-pr` in the chat.
 
-Kilo Code will:
+Teklrn AI will:
 
 - Scan your code for common issues before committing
 - Run your test suite to catch problems early

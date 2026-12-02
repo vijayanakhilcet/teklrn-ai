@@ -1,4 +1,4 @@
-Send a push notification to the user's phone (Kilo mobile app).
+﻿Send a push notification to the user's phone (Teklrn mobile app).
 
 Use this tool ONLY for:
 - Notifications the user explicitly asked for ("ping me when the build finishes")
@@ -6,8 +6,8 @@ Use this tool ONLY for:
   would want to know about before the task finishes
 
 Do NOT use this tool:
-- To ask a question or request permission — the platform already notifies the user
-- To announce that the task is finished — the platform already sends a completion notification
+- To ask a question or request permission â€” the platform already notifies the user
+- To announce that the task is finished â€” the platform already sends a completion notification
 - For routine progress updates
 
 The message must be one short, concrete sentence. The notification automatically

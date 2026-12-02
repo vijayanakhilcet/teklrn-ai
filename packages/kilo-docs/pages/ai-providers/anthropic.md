@@ -1,34 +1,34 @@
----
-title: "Using Anthropic Claude with Kilo Code"
-description: "Configure Anthropic's Claude models in Kilo Code. Guide to getting an API key, setting up Claude Sonnet and Opus in VS Code and the CLI."
+﻿---
+title: "Using Anthropic Claude with Teklrn AI"
+description: "Configure Anthropic's Claude models in Teklrn AI. Guide to getting an API key, setting up Claude Sonnet and Opus in VS Code and the CLI."
 sidebar_label: Anthropic
 ---
 
-# Using Anthropic With Kilo Code
+# Using Anthropic With Teklrn AI
 
 Anthropic is an AI safety and research company that builds reliable, interpretable, and steerable AI systems. Their Claude models are known for their strong reasoning abilities, helpfulness, and honesty.
 
 **Website:** [https://www.anthropic.com/](https://www.anthropic.com/)
 
 {% callout type="tip" title="Recommended: link Claude billing instead of sharing an API key" %}
-Kilo recommends using [Claude linked billing](/docs/ai-providers/claude-linked-billing), where Anthropic bills your Claude API organization directly for Claude usage through the Kilo Gateway with no API key required.
+Teklrn recommends using [Claude linked billing](/docs/ai-providers/claude-linked-billing), where Anthropic bills your Claude API organization directly for Claude usage through the Teklrn Gateway with no API key required.
 {% /callout %}
 
 ## Getting an API Key
 
 1.  **Sign Up/Sign In:** Go to the [Anthropic Console](https://console.anthropic.com/). Create an account or sign in.
 2.  **Navigate to API Keys:** Go to the [API keys](https://console.anthropic.com/settings/keys) section.
-3.  **Create a Key:** Click "Create Key". Give your key a descriptive name (e.g., "Kilo Code").
+3.  **Create a Key:** Click "Create Key". Give your key a descriptive name (e.g., "Teklrn AI").
 4.  **Copy the Key:** **Important:** Copy the API key _immediately_. You will not be able to see it again. Store it securely.
 
-## Configuration in Kilo Code
+## Configuration in Teklrn AI
 
 {% tabs %}
 {% tab label="VSCode" %}
 
 Open **Settings** (gear icon) and go to the **Providers** tab to add Anthropic and enter your API key.
 
-The extension stores this in your `kilo.json` config file. You can also edit the config file directly — see the **CLI** tab for the file format.
+The extension stores this in your `kilo.json` config file. You can also edit the config file directly â€” see the **CLI** tab for the file format.
 
 {% /tab %}
 {% tab label="CLI" %}
@@ -41,7 +41,7 @@ Set the API key as an environment variable or configure it in your `kilo.json` c
 export ANTHROPIC_API_KEY="your-api-key"
 ```
 
-**Config file** (`~/.config/kilo/kilo.json` or `./kilo.json`):
+**Config file** (`~/.config/teklrn/kilo.json` or `./kilo.json`):
 
 ```jsonc
 {

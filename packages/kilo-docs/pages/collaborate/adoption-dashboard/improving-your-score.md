@@ -1,4 +1,4 @@
----
+﻿---
 title: "Improving Your Score"
 description: "Tips and strategies to improve your AI adoption score"
 ---
@@ -13,9 +13,9 @@ This guide provides actionable strategies to improve each dimension of your AI A
 
 ### Expand Beyond the IDE
 
-A lot of development work happens in the terminal—git operations, debugging, scripting. Bringing AI to those contexts increases daily touchpoints.
+A lot of development work happens in the terminalâ€”git operations, debugging, scripting. Bringing AI to those contexts increases daily touchpoints.
 
-**Action:** Install the Kilo CLI to enable AI-assisted terminal workflows:
+**Action:** Install the Teklrn CLI to enable AI-assisted terminal workflows:
 
 ```bash
 npm install -g @kilocode/cli
@@ -25,7 +25,7 @@ Teams that use both IDE and CLI surfaces tend to show higher daily engagement be
 
 ### Start with Autocomplete
 
-Autocomplete is low-friction by design. It doesn't require explicit prompting—it just works in the background.
+Autocomplete is low-friction by design. It doesn't require explicit promptingâ€”it just works in the background.
 
 **Action:** Encourage your team to lean on autocomplete for:
 
@@ -38,14 +38,14 @@ Building muscle memory with autocomplete leads to consistent daily usage without
 
 ### Tie AI to Existing Routines
 
-The teams with the strongest Frequency scores usually aren't doing anything flashy—they've woven AI into things they already do.
+The teams with the strongest Frequency scores usually aren't doing anything flashyâ€”they've woven AI into things they already do.
 
 **Action:** Identify daily tasks where AI can help:
 
-- **Stand-up prep** — Summarize recent changes or generate status updates
-- **Context checks** — Quickly understand unfamiliar code
-- **PR descriptions** — Generate first drafts of pull request descriptions
-- **Documentation** — Create or update inline comments
+- **Stand-up prep** â€” Summarize recent changes or generate status updates
+- **Context checks** â€” Quickly understand unfamiliar code
+- **PR descriptions** â€” Generate first drafts of pull request descriptions
+- **Documentation** â€” Create or update inline comments
 
 Small, repeated use cases add up faster than occasional heavy lifts.
 
@@ -61,12 +61,12 @@ Depth increases when AI touches multiple stages of the same task. Each handoff r
 
 **Action:** Adopt the "chain" workflow pattern:
 
-1. **Plan** — Use Architect mode to design a feature
-2. **Build** — Use Code mode to implement it
-3. **Review** — Use Code Reviews to critique it
+1. **Plan** â€” Use Architect mode to design a feature
+2. **Build** â€” Use Code mode to implement it
+3. **Review** â€” Use Code Reviews to critique it
 
 {% callout type="tip" %}
-Linking coding → review → deploy actions significantly boosts your Depth score.
+Linking coding â†’ review â†’ deploy actions significantly boosts your Depth score.
 {% /callout %}
 
 ### Give AI Better Context
@@ -86,7 +86,7 @@ Better context leads to:
 
 Generated code that never runs is hard to trust. Teams that can verify AI output against live environments tend to retain more of that code long-term.
 
-**Action:** Use [Kilo Deploy](/docs/deploy-secure/deploy) to spin up live URLs for branches, allowing your team to verify changes before merging.
+**Action:** Use [Teklrn Deploy](/docs/deploy-secure/deploy) to spin up live URLs for branches, allowing your team to verify changes before merging.
 
 ---
 
@@ -96,7 +96,7 @@ Generated code that never runs is hard to trust. Teams that can verify AI output
 
 ### Introduce Specialist Agents
 
-Most teams start with Code mode and stop there. But Kilo's other modes unlock additional value.
+Most teams start with Code mode and stop there. But Teklrn's other modes unlock additional value.
 
 **Action:** Introduce your team to specialized modes:
 
@@ -122,7 +122,7 @@ Coverage is partly a numbers game. If you have team members who haven't logged i
 
 ### Spread Usage Across the Week
 
-Spiky usage—heavy on Mondays, quiet the rest of the week—limits your Coverage score.
+Spiky usageâ€”heavy on Mondays, quiet the rest of the weekâ€”limits your Coverage score.
 
 **Action:** Make [Code Reviews](/docs/automate/code-reviews/overview) part of your PR process. Reviews happen throughout the week, so AI usage naturally follows.
 
@@ -160,30 +160,30 @@ Other ways to spread usage:
 
 ## Quick Wins by Score Range
 
-### If You're at 0–20 (Minimal Adoption)
+### If You're at 0â€“20 (Minimal Adoption)
 
 1. Ensure all team members have access and are logged in
 2. Run a 30-minute "Getting Started" session
 3. Ask everyone to try autocomplete for one week
 4. Check back on completion rates
 
-### If You're at 21–50 (Early Adoption)
+### If You're at 21â€“50 (Early Adoption)
 
 1. Identify your most active users and learn what they're doing
 2. Introduce Code Reviews to spread usage
 3. Enable Codebase Indexing for better context
 4. Set a monthly score goal (e.g., "reach 55 by next month")
 
-### If You're at 51–75 (Growing Adoption)
+### If You're at 51â€“75 (Growing Adoption)
 
-1. Introduce chained workflows (plan → build → review)
-2. Focus on Depth—are suggestions being accepted and retained?
+1. Introduce chained workflows (plan â†’ build â†’ review)
+2. Focus on Depthâ€”are suggestions being accepted and retained?
 3. Address any inactive seats or low-usage pockets
-4. Consider Kilo Deploy to validate AI output
+4. Consider Teklrn Deploy to validate AI output
 
-### If You're at 76–90 (Strong Adoption)
+### If You're at 76â€“90 (Strong Adoption)
 
-1. You're doing well—maintain momentum
+1. You're doing wellâ€”maintain momentum
 2. Look at retention rates: what percentage of AI code ships unaltered?
 3. Expand to edge cases: CI/CD, documentation, testing
 4. Share your practices with other teams

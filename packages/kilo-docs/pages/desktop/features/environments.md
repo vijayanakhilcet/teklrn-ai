@@ -1,6 +1,6 @@
----
+﻿---
 title: "Conda Environments"
-description: "Create, import, and manage conda environments and their packages from Kilo Desktop."
+description: "Create, import, and manage conda environments and their packages from Teklrn Desktop."
 ---
 
 # Conda environments
@@ -8,7 +8,7 @@ description: "Create, import, and manage conda environments and their packages f
 Manage conda environments and their packages from within the app, so you can set up the Python environment your work needs without dropping to a separate terminal. You'll find **Conda Environments** in [Settings](/docs/desktop/settings/general#conda-environments), under **General**.
 
 {% callout type="info" %}
-Conda environments require a [Kilo account](/docs/desktop/settings/general#account). Sign in to create and manage them.
+Conda environments require a [Teklrn account](/docs/desktop/settings/general#account). Sign in to create and manage them.
 
 If you're signed out when the agent tries to use conda, the chat asks you to sign in (*Enable use of secure & governed Anaconda packages for Python environments?*). Select **Sign in** and the agent continues, or **Not now** to turn off the agent's conda tools until you sign in or restart the app. Other features still ask on their own.
 {% /callout %}
@@ -17,13 +17,13 @@ While the conda backend starts up, the page shows *Starting the conda backend*. 
 
 ## Why conda?
 
-Scientific computing, machine learning, and AI work depends on more than Python packages. Libraries like NumPy, PyTorch, and TensorFlow rely on compiled code and native libraries — such as CUDA for GPUs, BLAS or MKL for linear algebra, and C, C++, and Fortran runtimes — that Python-only tools aren't designed to manage. Conda manages the full stack:
+Scientific computing, machine learning, and AI work depends on more than Python packages. Libraries like NumPy, PyTorch, and TensorFlow rely on compiled code and native libraries â€” such as CUDA for GPUs, BLAS or MKL for linear algebra, and C, C++, and Fortran runtimes â€” that Python-only tools aren't designed to manage. Conda manages the full stack:
 
-- **Beyond Python** — install native libraries, GPU toolkits, compilers, and packages for other languages such as R, alongside your Python packages. Conda manages the Python version itself, too.
-- **Prebuilt binaries** — many packages arrive precompiled for Windows, macOS, and Linux, reducing the need to build from source. Availability varies by platform.
-- **Compatible dependencies** — conda's solver resolves package requirements together, though a successful solve doesn't guarantee every workload will run.
-- **Isolation** — each conda environment keeps its own packages, so projects can use different versions of Python, PyTorch, or CUDA.
-- **Reproducibility** — share an `environment.yml` to recreate an environment's requirements on another machine. It's not an exact cross-platform lockfile; exporting requires a separate conda workflow.
+- **Beyond Python** â€” install native libraries, GPU toolkits, compilers, and packages for other languages such as R, alongside your Python packages. Conda manages the Python version itself, too.
+- **Prebuilt binaries** â€” many packages arrive precompiled for Windows, macOS, and Linux, reducing the need to build from source. Availability varies by platform.
+- **Compatible dependencies** â€” conda's solver resolves package requirements together, though a successful solve doesn't guarantee every workload will run.
+- **Isolation** â€” each conda environment keeps its own packages, so projects can use different versions of Python, PyTorch, or CUDA.
+- **Reproducibility** â€” share an `environment.yml` to recreate an environment's requirements on another machine. It's not an exact cross-platform lockfile; exporting requires a separate conda workflow.
 
 To learn more, see [12 reasons to choose conda](https://www.anaconda.com/blog/12-reasons-to-choose-conda).
 
@@ -31,14 +31,14 @@ To learn more, see [12 reasons to choose conda](https://www.anaconda.com/blog/12
 
 New to conda? Learn more about fundamental conda concepts in the official Anaconda documentation:
 
-- **[Environment](https://www.anaconda.com/docs/getting-started/concepts/what-is-an-environment)** — an isolated set of packages (and a Python version) for a project.
-- **[Package](https://www.anaconda.com/docs/getting-started/concepts/what-is-a-package)** — an installable library or tool.
-- **[Channel](https://www.anaconda.com/docs/getting-started/concepts/what-is-a-channel)** — where packages are downloaded from.
-- **[environment.yml](https://www.anaconda.com/docs/getting-started/working-with-conda/environments#sharing-an-environment)** — a file that describes an environment so it can be recreated or shared.
+- **[Environment](https://www.anaconda.com/docs/getting-started/concepts/what-is-an-environment)** â€” an isolated set of packages (and a Python version) for a project.
+- **[Package](https://www.anaconda.com/docs/getting-started/concepts/what-is-a-package)** â€” an installable library or tool.
+- **[Channel](https://www.anaconda.com/docs/getting-started/concepts/what-is-a-channel)** â€” where packages are downloaded from.
+- **[environment.yml](https://www.anaconda.com/docs/getting-started/working-with-conda/environments#sharing-an-environment)** â€” a file that describes an environment so it can be recreated or shared.
 
 ## Use a conda environment in your work
 
-Managing a conda environment here doesn't automatically activate it — there's no activate switch in the app. Ask the agent to help configure a project environment for your work.
+Managing a conda environment here doesn't automatically activate it â€” there's no activate switch in the app. Ask the agent to help configure a project environment for your work.
 
 Notebooks discover supported project environments when they start. An `environment.yml` in the workspace can define one, but other project files may take precedence, and already-running notebooks don't automatically switch. See [Notebooks](/docs/desktop/features/notebooks) for environment setup.
 
@@ -46,7 +46,7 @@ Notebooks discover supported project environments when they start. An `environme
 
 The agent can create environments and install, update, or remove packages for you. Managed conda requests ask for approval and name the environment being changed; a clone shows both **Clone from** and **New environment**. They list requested channels, or indicate that configured channels will be used. These tools reject packages from local files and URL or local-path channels; that restriction doesn't cover shell commands. When you're signed in, the agent prefers Anaconda's channels (`defaults` or your organization's channels) and uses `conda-forge` only when a package isn't available there.
 
-The agent can also add or remove conda channels for you, but only named channels (such as `defaults` or `conda-forge`). Because a channel change affects every later install, Kilo Desktop asks you each time: **Allow adding a conda channel?** or **Allow removing a conda channel?**, with the channel listed under **Channels**. Choose **Allow once** or **Reject** — there's no **Always allow** for channel changes. A warning appears when the channel isn't `main`, `defaults`, or `conda-forge`, and when a new channel would take priority over all your existing ones. Approved changes update your user conda settings (`~/.condarc`). If no channels are configured and you haven't named one, the agent asks whether to use Anaconda's `defaults` channel before it continues. It doesn't pick a channel on its own.
+The agent can also add or remove conda channels for you, but only named channels (such as `defaults` or `conda-forge`). Because a channel change affects every later install, Teklrn Desktop asks you each time: **Allow adding a conda channel?** or **Allow removing a conda channel?**, with the channel listed under **Channels**. Choose **Allow once** or **Reject** â€” there's no **Always allow** for channel changes. A warning appears when the channel isn't `main`, `defaults`, or `conda-forge`, and when a new channel would take priority over all your existing ones. Approved changes update your user conda settings (`~/.condarc`). If no channels are configured and you haven't named one, the agent asks whether to use Anaconda's `defaults` channel before it continues. It doesn't pick a channel on its own.
 
 ## If installs fail
 
@@ -62,11 +62,11 @@ Click **New environment**, then select **Create new** to open the Create environ
 
 On the Create environment page, configure your environment:
 
-- **Location** — where the environment is created.
-- **Name** — the environment's name.
-- **Python version** — choose a specific version to include Python. **Latest** leaves the Python requirement unspecified; it doesn't guarantee Python will be installed.
+- **Location** â€” where the environment is created.
+- **Name** â€” the environment's name.
+- **Python version** â€” choose a specific version to include Python. **Latest** leaves the Python requirement unspecified; it doesn't guarantee Python will be installed.
 
-As you type, Kilo checks that the name and location are available and that you can write there. **Create environment** stays disabled until the check passes. If an environment already exists at that path, or you don't have permission, the dialog tells you.
+As you type, Teklrn checks that the name and location are available and that you can write there. **Create environment** stays disabled until the check passes. If an environment already exists at that path, or you don't have permission, the dialog tells you.
 
 Search the packages list (**Search packages**) and check the packages to include. Each package has a version dropdown (defaulting to **latest**), and your choices collect in the **Selected packages** panel. Use the {% svgIcon src="/docs/img/desktop/list-filter.svg" /%} **Channels** control to choose where packages come from (see [Choose a channel](#choose-a-channel)). Select **Create environment** to build it.
 
@@ -84,7 +84,7 @@ When updates are detected, select **Update *N* packages** to open the Update dia
 
 Turn on **Back up before updating** to make a separate clone first. It isn't an automatic rollback; if backup fails, you can cancel or choose **Update anyway**.
 
-On a package's row, use the {% svgIcon src="/docs/img/desktop/ellipsis.svg" /%} menu for **Update…** or **Remove**. Update checks exclude pip packages and may not cover every installed conda package. Removing a package can also remove packages that depend on it.
+On a package's row, use the {% svgIcon src="/docs/img/desktop/ellipsis.svg" /%} menu for **Updateâ€¦** or **Remove**. Update checks exclude pip packages and may not cover every installed conda package. Removing a package can also remove packages that depend on it.
 
 ### Add packages
 
@@ -96,7 +96,7 @@ Review the **Dependency changes** preview for upgrades, downgrades, additions, r
 
 When you select packages, you choose which channels they install from with the {% svgIcon src="/docs/img/desktop/list-filter.svg" /%} **Channels** control:
 
-- **conda-forge** — community-maintained, open-source.
-- **Anaconda** (**Main**) — secure, vetted packages hosted by Anaconda.
+- **conda-forge** â€” community-maintained, open-source.
+- **Anaconda** (**Main**) â€” secure, vetted packages hosted by Anaconda.
 
 Eligible custom channels from your conda settings are listed too; recognized Anaconda channels are grouped under **Anaconda**. Offered channels are selected by default. Review your sources before installing packages.

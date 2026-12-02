@@ -1,19 +1,19 @@
----
+﻿---
 title: "MCP Overview"
 description: "Overview of the Model Context Protocol"
 ---
 
 # Model Context Protocol (MCP)
 
-The Model Context Protocol (MCP) is a standard for extending Kilo Code's capabilities by connecting to external tools and services. MCP servers provide additional tools and resources that help Kilo Code accomplish tasks beyond its built-in capabilities, such as accessing databases, custom APIs, and specialized functionality.
+The Model Context Protocol (MCP) is a standard for extending Teklrn AI's capabilities by connecting to external tools and services. MCP servers provide additional tools and resources that help Teklrn AI accomplish tasks beyond its built-in capabilities, such as accessing databases, custom APIs, and specialized functionality.
 
-You can install curated MCP servers from the Kilo Marketplace. See the [Marketplace guide](/docs/customize/marketplace) to understand project and global installs, which files change, and what to review before installing.
+You can install curated MCP servers from the Teklrn Marketplace. See the [Marketplace guide](/docs/customize/marketplace) to understand project and global installs, which files change, and what to review before installing.
 
 ## MCP Documentation
 
 This documentation is organized into several sections:
 
-- [**Using MCP in Kilo Code**](using-in-kilo-code) - Comprehensive guide to configuring, enabling, and managing MCP servers with Kilo Code. Includes server settings, tool approval, and troubleshooting.
+- [**Using MCP in Teklrn AI**](using-in-kilo-code) - Comprehensive guide to configuring, enabling, and managing MCP servers with Teklrn AI. Includes server settings, tool approval, and troubleshooting.
 
 - [**MCP Tool Permissions**](using-in-kilo-code#auto-approve-tools) - Control which MCP tools auto-approve, prompt, or are blocked entirely using the same `allow` / `ask` / `deny` permission system as built-in tools.
 
@@ -25,13 +25,13 @@ This documentation is organized into several sections:
 
 ## Contributing to the Marketplace
 
-Have you created an MCP server that others might find useful? Share it with the community by contributing to the [Kilo Marketplace](https://github.com/Kilo-Org/kilo-marketplace)!
+Have you created an MCP server that others might find useful? Share it with the community by contributing to the [Teklrn Marketplace](https://github.com/Teklrn-Org/teklrn-marketplace)!
 
 ### How to Submit Your MCP Server
 
 1. **Develop your server**: Create an MCP server following the [MCP specification](https://github.com/modelcontextprotocol/)
-2. **Test thoroughly**: Ensure your server works correctly with Kilo Code and handles edge cases gracefully
-3. **Fork the marketplace repository**: Visit [github.com/Kilo-Org/kilo-marketplace](https://github.com/Kilo-Org/kilo-marketplace) and create a fork
+2. **Test thoroughly**: Ensure your server works correctly with Teklrn AI and handles edge cases gracefully
+3. **Fork the marketplace repository**: Visit [github.com/Teklrn-Org/teklrn-marketplace](https://github.com/Teklrn-Org/teklrn-marketplace) and create a fork
 4. **Add your server**: Include your server configuration and documentation following the repository's structure
 5. **Submit a pull request**: Create a PR with a clear description of what your server does and its requirements
 
@@ -41,6 +41,6 @@ Have you created an MCP server that others might find useful? Share it with the 
 - Include example configurations for both STDIO and SSE transports if applicable
 - Specify any required environment variables or API keys
 - Note any platform-specific requirements (Windows, macOS, Linux)
-- Follow the [contribution guidelines](https://github.com/Kilo-Org/kilo-marketplace/blob/main/CONTRIBUTING.md) in the marketplace repository
+- Follow the [contribution guidelines](https://github.com/Teklrn-Org/teklrn-marketplace/blob/main/CONTRIBUTING.md) in the marketplace repository
 
-For more details on contributing to Kilo Code, see the [Contributing Guide](/docs/contributing).
+For more details on contributing to Teklrn AI, see the [Contributing Guide](/docs/contributing).

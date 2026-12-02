@@ -1,8 +1,8 @@
-# Kilo CLI Configuration Reference
+﻿# Teklrn CLI Configuration Reference
 
-All config lives in `kilo.json` (or `kilo.jsonc`). Precedence low-to-high: remote well-known, global (`~/.config/kilo/kilo.json`), env `KILO_CONFIG`, project `./kilo.json`, `.kilo/kilo.json`, `KILO_CONFIG_CONTENT`, managed (see Config File Locations). Deep-merged; later wins.
+All config lives in `kilo.json` (or `kilo.jsonc`). Precedence low-to-high: remote well-known, global (`~/.config/teklrn/kilo.json`), env `KILO_CONFIG`, project `./kilo.json`, `.kilo/kilo.json`, `KILO_CONFIG_CONTENT`, managed (see Config File Locations). Deep-merged; later wins.
 
-This also covers where Kilo looks for config files, commands, agents, and skills across project, global, and legacy paths such as `.kilo/`, `.kilocode/`, and `~/.config/kilo/`, plus Agent Manager setup/run scripts in the VS Code extension.
+This also covers where Teklrn looks for config files, commands, agents, and skills across project, global, and legacy paths such as `.kilo/`, `.kilocode/`, and `~/.config/teklrn/`, plus Agent Manager setup/run scripts in the VS Code extension.
 
 ## Commands (`.kilo/command/*.md`)
 
@@ -26,7 +26,7 @@ Template variables: `$1`-`$N` (positional args), `$ARGUMENTS` (full string), `@f
 
 When asked where `/name` lives, do not search only the repo root. Search these roots explicitly, and use an explicit search `path` for each one:
 
-1. `~/.config/kilo/`
+1. `~/.config/teklrn/`
 2. `~/.kilo/`
 3. `~/.kilocode/`
 4. The `KILO_CONFIG_DIR` directory (if the env var is set)
@@ -68,7 +68,7 @@ Markdown files in `.kilo/workflows/` or `.kilocode/workflows/` (project-level) a
 
 ## Agent Manager Setup And Run Scripts
 
-For the full product guidance, use the canonical [Agent Manager reference](https://kilo.ai/docs/automate/agent-manager) and [Agent Manager Workflows guide](https://kilo.ai/docs/automate/agent-manager-workflows). Prefer these links instead of guessing documentation paths.
+For the full product guidance, use the canonical [Agent Manager reference](https://teklrn.ai/docs/automate/agent-manager) and [Agent Manager Workflows guide](https://teklrn.ai/docs/automate/agent-manager-workflows). Prefer these links instead of guessing documentation paths.
 
 Agent Manager setup/run scripts are project files in the main repository's `.kilo/` directory. They are not `kilo.json` settings and should not be configured inside generated `.kilo/worktrees/<name>/` checkouts.
 
@@ -143,7 +143,7 @@ Scalar form applies to all patterns. Object form maps glob patterns to actions. 
 
 Actions: `"allow"`, `"ask"`, `"deny"`. Set `null` to delete an inherited key.
 
-Tool permissions: `read`, `edit`, `glob`, `grep`, `list`, `bash`, `task`, `webfetch`, `websearch`, `semantic_search`, `kilo_memory_save`, `kilo_memory_recall`, `lsp`, `skill`, `external_directory`, `todowrite`, `todoread`, `question`, `doom_loop`.
+Tool permissions: `read`, `edit`, `glob`, `grep`, `list`, `bash`, `task`, `webfetch`, `websearch`, `semantic_search`, `teklrn_memory_save`, `teklrn_memory_recall`, `lsp`, `skill`, `external_directory`, `todowrite`, `todoread`, `question`, `doom_loop`.
 
 ## MCP Servers
 
@@ -189,7 +189,7 @@ MCP tools use the same permission system as built-in tools. Each MCP tool's perm
 }
 ```
 
-Rules are evaluated top-to-bottom — the **last** matching rule wins. Put broad patterns first, then specific overrides after.
+Rules are evaluated top-to-bottom â€” the **last** matching rule wins. Put broad patterns first, then specific overrides after.
 
 ## Providers
 
@@ -218,21 +218,21 @@ Rules are evaluated top-to-bottom — the **last** matching rule wins. Put broad
 
 Use `disabled_providers` to prevent specific providers from loading. This is useful when you want to exclude providers that are built-in, or auto-detected via environment variables, from appearing in the model picker.
 
-For example, this configuration will hide all models from the built-in Kilo Gateway as well as any from the OpenAI provider which may be enabled automatically through environment variables.
+For example, this configuration will hide all models from the built-in Teklrn Gateway as well as any from the OpenAI provider which may be enabled automatically through environment variables.
 
 ```jsonc
 {
   "$schema": "https://app.kilo.ai/config.json",
-  "disabled_providers": ["kilo", "openai"],
+  "disabled_providers": ["teklrn", "openai"],
 }
 ```
 
-The provider ID is the lowercase name used in the `provider/model` format (e.g., `kilo`, `openai`, `anthropic`, `google`, `groq`).
+The provider ID is the lowercase name used in the `provider/model` format (e.g., `teklrn`, `openai`, `anthropic`, `google`, `groq`).
 
 **Interaction with `enabled_providers`:**
 
 - `disabled_providers` removes specific providers from the auto-loaded set
-- `enabled_providers` is more restrictive — when set, ONLY the listed providers will be enabled, ignoring all others
+- `enabled_providers` is more restrictive â€” when set, ONLY the listed providers will be enabled, ignoring all others
 - If both are set, providers must appear in `enabled_providers` and not appear in `disabled_providers`
 
 To disable all auto-detected providers except one:
@@ -276,7 +276,7 @@ Skills are markdown files at `skills/<name>/SKILL.md` (or `skill/<name>/SKILL.md
 
 ## TUI Settings (Ctrl+P Command Palette)
 
-The CLI TUI has runtime settings accessible via `Ctrl+P` (command palette) or slash commands. **These are user-interactive only — the agent cannot change them programmatically.** When users ask to change these settings, tell them which command palette entry, keybind, or slash command to use.
+The CLI TUI has runtime settings accessible via `Ctrl+P` (command palette) or slash commands. **These are user-interactive only â€” the agent cannot change them programmatically.** When users ask to change these settings, tell them which command palette entry, keybind, or slash command to use.
 
 Leader key default: `ctrl+x`. Keybinds below use `<leader>` prefix (e.g. `<leader>t` = `ctrl+x` then `t`).
 
@@ -284,10 +284,10 @@ Leader key default: `ctrl+x`. Keybinds below use `<leader>` prefix (e.g. `<leade
 
 | Action | Keybind | Slash | Notes |
 |---|---|---|---|
-| Switch theme | `<leader>t` | `/themes` | Pick from 35+ built-in themes (kilo, catppuccin, dracula, github, gruvbox, nord, tokyonight, etc.) |
-| Toggle appearance (dark/light) | — | — | Ctrl+P → "Toggle appearance" |
+| Switch theme | `<leader>t` | `/themes` | Pick from 35+ built-in themes (teklrn, catppuccin, dracula, github, gruvbox, nord, tokyonight, etc.) |
+| Toggle appearance (dark/light) | â€” | â€” | Ctrl+P â†’ "Toggle appearance" |
 
-Custom themes: place JSON files in `~/.config/kilo/themes/` or `.kilo/themes/`.
+Custom themes: place JSON files in `~/.config/teklrn/themes/` or `.kilo/themes/`.
 
 ### Session
 
@@ -295,15 +295,15 @@ Custom themes: place JSON files in `~/.config/kilo/themes/` or `.kilo/themes/`.
 |---|---|---|
 | List sessions | `<leader>l` | `/sessions` |
 | New session | `<leader>n` | `/new`, `/clear` |
-| Share session | — | `/share` |
+| Share session | â€” | `/share` |
 | Rename session | `ctrl+r` | `/rename` |
 | Jump to message | `<leader>g` | `/timeline` |
-| Fork from message | — | `/fork` |
+| Fork from message | â€” | `/fork` |
 | Compact/summarize | `<leader>c` | `/compact`, `/summarize` |
 | Undo message | `<leader>u` | `/undo` |
 | Redo | `<leader>r` | `/redo` |
 | Copy last response | `<leader>y` | `/copy` |
-| Copy transcript | — | `/copy-session` |
+| Copy transcript | â€” | `/copy-session` |
 
 ### Agent & Model
 
@@ -311,8 +311,8 @@ Custom themes: place JSON files in `~/.config/kilo/themes/` or `.kilo/themes/`.
 |---|---|---|
 | Switch model | `<leader>m` | `/models` |
 | Switch agent | `<leader>a` | `/agents` |
-| Toggle MCPs | — | `/mcps` |
-| Cycle agent | `tab` / `shift+tab` | — |
+| Toggle MCPs | â€” | `/mcps` |
+| Cycle agent | `tab` / `shift+tab` | â€” |
 
 ### Display Toggles (via Ctrl+P)
 
@@ -336,8 +336,8 @@ Notification settings are managed through `attention` in `tui.json` / `tui.jsonc
 | Scope | Path |
 |---|---|
 | Project | `./kilo.json`, `./kilo.jsonc`, `./opencode.json` (legacy), `./opencode.jsonc` (legacy) |
-| Global | `~/.config/kilo/kilo.json`, `~/.config/kilo/kilo.jsonc`, `~/.config/kilo/opencode.json` (legacy), `~/.config/kilo/opencode.jsonc` (legacy), `~/.config/kilo/config.json` (legacy) |
-| Managed | Linux: `/etc/kilo/`, macOS: `/Library/Application Support/kilo/`, Windows: `%ProgramData%\kilo\` — loads `kilo.json`, `kilo.jsonc`, `opencode.json`, `opencode.jsonc` (enterprise, highest priority) |
+| Global | `~/.config/teklrn/kilo.json`, `~/.config/teklrn/kilo.jsonc`, `~/.config/teklrn/opencode.json` (legacy), `~/.config/teklrn/opencode.jsonc` (legacy), `~/.config/teklrn/config.json` (legacy) |
+| Managed | Linux: `/etc/teklrn/`, macOS: `/Library/Application Support/teklrn/`, Windows: `%ProgramData%\teklrn\` â€” loads `kilo.json`, `kilo.jsonc`, `opencode.json`, `opencode.jsonc` (enterprise, highest priority) |
 
 Each config directory (`.kilo/` and legacy `.kilocode/`) can also contain `kilo.json`, `kilo.jsonc`, `opencode.json`, or `opencode.jsonc`.
 
@@ -347,7 +347,7 @@ Two directory names are scanned: `.kilo` (canonical) and `.kilocode` (legacy fal
 
 - **Project**: walks up from CWD to the git worktree root, checking both directories at each level
 - **Home**: `~/.kilo/` and `~/.kilocode/`
-- **XDG global**: `~/.config/kilo/` (always loaded, lowest file-based precedence)
+- **XDG global**: `~/.config/teklrn/` (always loaded, lowest file-based precedence)
 
 ### Commands, agents, modes, plugins
 
@@ -360,7 +360,7 @@ Glob patterns run inside every discovered config directory (including legacy):
 | Mode | `{mode,modes}/*.md` |
 | Plugin | `{plugin,plugins}/*.{ts,js}` |
 
-Example: `~/.config/kilo/command/*.md` (global), `~/.kilocode/command/*.md` (legacy home), and `.kilo/commands/*.md` (project) all load commands.
+Example: `~/.config/teklrn/command/*.md` (global), `~/.kilocode/command/*.md` (legacy home), and `.kilo/commands/*.md` (project) all load commands.
 
 ### Skills and instructions
 

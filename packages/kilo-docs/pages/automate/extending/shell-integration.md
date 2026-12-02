@@ -1,11 +1,11 @@
----
+﻿---
 title: "Shell Integration"
-description: "Integrate Kilo Code with your shell environment"
+description: "Integrate Teklrn AI with your shell environment"
 ---
 
 # Terminal Shell Integration
 
-Terminal Shell Integration is a key feature that enables Kilo Code to execute commands in your terminal and intelligently process their output. This bidirectional communication between the AI and your development environment unlocks powerful automation capabilities.
+Terminal Shell Integration is a key feature that enables Teklrn AI to execute commands in your terminal and intelligently process their output. This bidirectional communication between the AI and your development environment unlocks powerful automation capabilities.
 
 ## How Shell Execution Works
 
@@ -13,9 +13,9 @@ The new CLI and extension take a fundamentally different approach to shell execu
 
 This means:
 
-- **No VS Code shell integration required** — the CLI handles shell execution independently
-- **No shell integration setup or troubleshooting** — it works out of the box
-- **Consistent behavior** across environments — the same shell execution logic runs whether you use the CLI directly or through the VS Code extension
+- **No VS Code shell integration required** â€” the CLI handles shell execution independently
+- **No shell integration setup or troubleshooting** â€” it works out of the box
+- **Consistent behavior** across environments â€” the same shell execution logic runs whether you use the CLI directly or through the VS Code extension
 
 {% callout type="warning" title="Interactive terminal removed" %}
 The `interactive_terminal` tool, the in-session terminal controls, the related API endpoints, and the matching SDK types were removed. Run commands that need keyboard input in your own terminal instead, and use the [`bash` tool](#the-bash-tool) for non-interactive commands.
@@ -46,7 +46,7 @@ The CLI automatically detects the appropriate shell for your platform using `She
 
 ## Agent Manager Terminals (VS Code Extension)
 
-When using the Kilo Code VS Code extension with the Agent Manager, each agent session gets its own terminal. Depending on the terminal destination, this is either a dedicated VS Code integrated terminal or an embedded terminal in the Agent Manager panel.
+When using the Teklrn AI VS Code extension with the Agent Manager, each agent session gets its own terminal. Depending on the terminal destination, this is either a dedicated VS Code integrated terminal or an embedded terminal in the Agent Manager panel.
 
 ### Per-Session Terminals
 
@@ -65,9 +65,9 @@ When using the Kilo Code VS Code extension with the Agent Manager, each agent se
 
 Right-click in a VS Code integrated Agent Manager terminal to access these actions:
 
-- **Add Terminal Content to Context** — sends the terminal's visible output to the agent as context
-- **Fix This Command** — asks the agent to diagnose and fix the last failed command
-- **Explain This Command** — asks the agent to explain what a command does
+- **Add Terminal Content to Context** â€” sends the terminal's visible output to the agent as context
+- **Fix This Command** â€” asks the agent to diagnose and fix the last failed command
+- **Explain This Command** â€” asks the agent to explain what a command does
 
 ## Troubleshooting
 
@@ -83,7 +83,7 @@ If commands fail to execute, check the CLI's log output for error details. The C
 
 If you've followed these steps and are still experiencing problems, please:
 
-1. Check the [Kilo Code GitHub Issues](https://github.com/Kilo-Org/kilocode/issues) to see if others have reported similar problems
+1. Check the [Teklrn AI GitHub Issues](https://github.com/Teklrn-Org/kilocode/issues) to see if others have reported similar problems
 2. If not, create a new issue with details about your operating system, VS Code/Cursor version, and the steps you've tried
 
-For additional help, join our [Discord](https://kilo.ai/discord).
+For additional help, join our [Discord](https://teklrn.ai/discord).

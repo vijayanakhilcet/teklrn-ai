@@ -1,4 +1,4 @@
-# V2 Schema Changelog
+﻿# V2 Schema Changelog
 
 ## 2026-06-26: Add Finite Session History
 
@@ -192,7 +192,7 @@ Affected schema:
 
 Change:
 
-- Spill oversized model-facing tool text into globally unique files under Kilo's shared tool-output directory.
+- Spill oversized model-facing tool text into globally unique files under Teklrn's shared tool-output directory.
 - Include the absolute file path in the bounded preview so ordinary `read`, `grep`, and `bash` operations can inspect it.
 
 Reason:

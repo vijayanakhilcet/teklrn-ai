@@ -1,4 +1,4 @@
-# Codebase Indexing & Semantic Search
+﻿# Codebase Indexing & Semantic Search
 
 **Priority:** P2
 
@@ -12,6 +12,6 @@
 
 ## Primary Implementation Anchors (kilocode-legacy)
 
-These exist in the [kilocode-legacy](https://github.com/Kilo-Org/kilocode-legacy) repo, not in this extension:
+These exist in the [kilocode-legacy](https://github.com/Teklrn-Org/kilocode-legacy) repo, not in this extension:
 
 - `src/services/code-index/`

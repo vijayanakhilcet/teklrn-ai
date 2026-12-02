@@ -1,11 +1,11 @@
----
+﻿---
 title: "What you can ask"
-description: "Example prompts for Kilo Desktop, mapped to the capability each one uses."
+description: "Example prompts for Teklrn Desktop, mapped to the capability each one uses."
 ---
 
 # What you can ask
 
-Kilo Desktop's agent works across the tools in your workspace. Describe what you want in plain language, and the agent uses the matching capability. The table below maps common intents to example prompts and the [feature](/docs/desktop/features) they use.
+Teklrn Desktop's agent works across the tools in your workspace. Describe what you want in plain language, and the agent uses the matching capability. The table below maps common intents to example prompts and the [feature](/docs/desktop/features) they use.
 
 | What you want | Example prompt | Capability |
 |---|---|---|
@@ -19,4 +19,4 @@ Kilo Desktop's agent works across the tools in your workspace. Describe what you
 ## Tips
 
 - Reference workspace files directly with `@` in the chat to point the agent at a specific file.
-- Keep each chat scoped to one workspace so the agent's tools operate on the right folders. Choose the **Workspace** on the [New Session page](/docs/desktop/quickstart#start-a-session) when you start a session — the agent's file, terminal, and git tools all run inside that workspace's folders.
+- Keep each chat scoped to one workspace so the agent's tools operate on the right folders. Choose the **Workspace** on the [New Session page](/docs/desktop/quickstart#start-a-session) when you start a session â€” the agent's file, terminal, and git tools all run inside that workspace's folders.

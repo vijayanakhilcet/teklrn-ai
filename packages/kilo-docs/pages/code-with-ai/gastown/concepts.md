@@ -1,22 +1,22 @@
----
+﻿---
 title: "Concepts"
-description: "Understand the building blocks of Gas Town — towns, beads, convoys, rigs, and agents"
+description: "Understand the building blocks of Gas Town â€” towns, beads, convoys, rigs, and agents"
 ---
 
 # {% $markdoc.frontmatter.title %}
 
-Gas Town by Kilo is built around a small set of composable primitives. Understanding these concepts is key to getting the most out of agent orchestration.
+Gas Town by Teklrn is built around a small set of composable primitives. Understanding these concepts is key to getting the most out of agent orchestration.
 
 ## Towns
 
 A **town** is a persistent workspace where agents operate on your code. It maintains:
 
-- **Configuration** — models, merge strategy, review settings, custom instructions
-- **Agent state** — which agents exist, what they're working on, their capabilities
-- **Work history** — every bead that's been created, worked on, reviewed, and closed
-- **Rig connections** — which repositories are connected and how they're configured
+- **Configuration** â€” models, merge strategy, review settings, custom instructions
+- **Agent state** â€” which agents exist, what they're working on, their capabilities
+- **Work history** â€” every bead that's been created, worked on, reviewed, and closed
+- **Rig connections** â€” which repositories are connected and how they're configured
 
-Think of a town as a team's workspace — it accumulates institutional knowledge over time. Agents in your town learn from the history of what's been built, reviewed, and merged.
+Think of a town as a team's workspace â€” it accumulates institutional knowledge over time. Agents in your town learn from the history of what's been built, reviewed, and merged.
 
 A town can be personal (owned by you) or organizational (shared across a team).
 
@@ -38,10 +38,10 @@ A **bead** is the fundamental unit of work. Every task, review, and coordination
 
 | Type | Purpose |
 |---|---|
-| `issue` | A coding task — bug fix, feature, refactor |
+| `issue` | A coding task â€” bug fix, feature, refactor |
 | `merge_request` | A review task for the refinery |
 | `convoy` | A container for multi-step workflows |
-| `escalation` | An issue the agents couldn't resolve — needs human input |
+| `escalation` | An issue the agents couldn't resolve â€” needs human input |
 | `message` | Inter-agent communication |
 
 ## Convoys
@@ -51,15 +51,15 @@ A **convoy** is a multi-bead workflow where tasks can depend on each other. Inst
 {% flowDiagram name="convoy-execution" height="200px" /%}
 
 When you create a convoy, you define:
-- **Tasks** — what needs to be done (each becomes a bead)
-- **Dependencies** — which tasks must complete before others can start
-- **Feature branch** — a shared branch that convoy work lands on
+- **Tasks** â€” what needs to be done (each becomes a bead)
+- **Dependencies** â€” which tasks must complete before others can start
+- **Feature branch** â€” a shared branch that convoy work lands on
 
 The reconciler ensures beads are only dispatched when their dependencies are met. This means agents naturally build on each other's work.
 
 ### Staged Convoys
 
-Convoys can be **staged** — created but not started immediately. This lets you review the plan before agents begin executing. Un-stage when you're ready to go.
+Convoys can be **staged** â€” created but not started immediately. This lets you review the plan before agents begin executing. Un-stage when you're ready to go.
 
 ## Rigs
 
@@ -69,7 +69,7 @@ A **rig** connects a repository to your town. Each rig has:
 - Branch configuration (default branch, merge target)
 - Override settings (model, review mode, merge strategy)
 
-A town can have **multiple rigs** — useful when your project spans several repositories.
+A town can have **multiple rigs** â€” useful when your project spans several repositories.
 
 ## Agents
 
@@ -86,7 +86,7 @@ Polecats do the actual software engineering:
 
 Multiple polecats can work in **parallel** on different beads. The default is 2 per rig, configurable up to 5+.
 
-Each polecat gets its own git worktree — they never conflict with each other or with your local development.
+Each polecat gets its own git worktree â€” they never conflict with each other or with your local development.
 
 ### The Refinery (Review Agent)
 
@@ -97,7 +97,7 @@ The refinery is the quality gate. When a polecat finishes a bead:
 3. Either **approves and merges** or **sends feedback**
 4. If feedback is sent, the polecat revises and resubmits
 
-This creates a **micro-adversarial loop** — one agent writes, another critiques, forcing iterative improvement before code lands.
+This creates a **micro-adversarial loop** â€” one agent writes, another critiques, forcing iterative improvement before code lands.
 
 {% flowDiagram name="adversarial-loop" height="340px" /%}
 
@@ -111,18 +111,18 @@ The mayor is your interface to the town:
 - Manages agent configuration
 - Answers questions about the codebase and work history
 
-The mayor runs persistently — always available for conversation.
+The mayor runs persistently â€” always available for conversation.
 
 ## The Reconciler
 
 The reconciler is the engine that drives the town forward. It runs on every alarm tick (every 5 seconds when work is active) and:
 
-1. **Drains events** — agent completions, status changes, failures
-2. **Evaluates rules** — which beads need agents, which convoys are ready to advance
-3. **Emits actions** — dispatch an agent, create a review, update convoy progress
-4. **Enforces invariants** — no double-dispatch, no orphaned hooks, bounded retries
+1. **Drains events** â€” agent completions, status changes, failures
+2. **Evaluates rules** â€” which beads need agents, which convoys are ready to advance
+3. **Emits actions** â€” dispatch an agent, create a review, update convoy progress
+4. **Enforces invariants** â€” no double-dispatch, no orphaned hooks, bounded retries
 
-You don't interact with the reconciler directly — it's the autonomous engine that keeps the town moving.
+You don't interact with the reconciler directly â€” it's the autonomous engine that keeps the town moving.
 
 ## The Micro-Adversarial Loop
 
@@ -132,16 +132,16 @@ The most powerful concept in Gas Town is the **micro-adversarial loop**. Rather 
 
 This pattern compounds when combined with **convoys**:
 
-1. Bead 1: Explore the codebase → reviewed → merged to convoy branch
-2. Bead 2: Design the schema (builds on bead 1's context) → reviewed → merged
-3. Bead 3: Implement the feature (builds on beads 1+2) → reviewed → merged
+1. Bead 1: Explore the codebase â†’ reviewed â†’ merged to convoy branch
+2. Bead 2: Design the schema (builds on bead 1's context) â†’ reviewed â†’ merged
+3. Bead 3: Implement the feature (builds on beads 1+2) â†’ reviewed â†’ merged
 4. **Landing review**: The full convoy branch is reviewed as a cohesive unit before merging to main
 
-At every stage, work is critiqued and refined. Combined with Kilo's [Code Review](/docs/code-with-ai/gastown/code-review) product, this creates a pipeline where code is reviewed multiple times by different agents with different perspectives before it ever reaches your main branch.
+At every stage, work is critiqued and refined. Combined with Teklrn's [Code Review](/docs/code-with-ai/gastown/code-review) product, this creates a pipeline where code is reviewed multiple times by different agents with different perspectives before it ever reaches your main branch.
 
 ## How It All Fits Together
 
-{% browserFrame url="app.kilo.ai/gastown/town" caption="The complete Gas Town experience — Mayor chat, convoy progress, and agent coordination" %}
+{% browserFrame url="app.kilo.ai/gastown/town" caption="The complete Gas Town experience â€” Mayor chat, convoy progress, and agent coordination" %}
 {% image src="/docs/img/gastown/gt-town-overview.png" alt="Gas Town overview showing the full architecture in action" /%}
 {% /browserFrame %}
 

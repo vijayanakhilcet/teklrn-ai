@@ -1,4 +1,4 @@
----
+﻿---
 title: "For Team Leads"
 description: "AI adoption insights for team leaders"
 ---
@@ -13,10 +13,10 @@ This guide covers how engineering managers and team leads can use the AI Adoptio
 
 Disable the **"Only my usage"** toggle to see aggregated metrics across your entire team. This view shows:
 
-- **Overall AI Adoption Score** — Your single benchmark number
-- **Dimension breakdown** — Frequency, Depth, and Coverage contributions
-- **Week-over-week trends** — Direction and magnitude of change
-- **Historical timeline** — Score progression over days, weeks, or months
+- **Overall AI Adoption Score** â€” Your single benchmark number
+- **Dimension breakdown** â€” Frequency, Depth, and Coverage contributions
+- **Week-over-week trends** â€” Direction and magnitude of change
+- **Historical timeline** â€” Score progression over days, weeks, or months
 
 ### Dimension Detail Panels
 
@@ -45,7 +45,7 @@ Switch between time filters to understand different patterns:
 
 ### Low Coverage Signals
 
-A low Coverage score often indicates adoption gaps—pockets of your team that aren't using AI.
+A low Coverage score often indicates adoption gapsâ€”pockets of your team that aren't using AI.
 
 **Questions to investigate:**
 
@@ -67,7 +67,7 @@ Low Depth indicates that developers may be trying AI but not trusting or shippin
 
 - Are acceptance rates low? (Developers rejecting suggestions)
 - Is AI-generated code being merged?
-- Are developers using AI across multiple stages (plan → build → review)?
+- Are developers using AI across multiple stages (plan â†’ build â†’ review)?
 
 **Actions:**
 
@@ -101,10 +101,10 @@ Use the score tiers as milestones:
 
 | Current Tier | Reasonable Next Goal |
 |---|---|
-| 0–20 (Minimal) | Reach 30–40 within 4–6 weeks |
-| 21–50 (Early) | Reach 55–65 within 4–6 weeks |
-| 51–75 (Growing) | Reach 75–80 within 6–8 weeks |
-| 76–90 (Strong) | Maintain and optimize |
+| 0â€“20 (Minimal) | Reach 30â€“40 within 4â€“6 weeks |
+| 21â€“50 (Early) | Reach 55â€“65 within 4â€“6 weeks |
+| 51â€“75 (Growing) | Reach 75â€“80 within 6â€“8 weeks |
+| 76â€“90 (Strong) | Maintain and optimize |
 
 **Tip:** Focus on one dimension at a time rather than trying to improve everything at once.
 
@@ -112,28 +112,28 @@ Use the score tiers as milestones:
 
 **For Frequency:**
 
-- "Autocomplete Week" — Everyone commits to using autocomplete daily
-- CLI onboarding session — 30-minute walkthrough of terminal AI
-- Daily AI tip in Slack — Share one use case per day
+- "Autocomplete Week" â€” Everyone commits to using autocomplete daily
+- CLI onboarding session â€” 30-minute walkthrough of terminal AI
+- Daily AI tip in Slack â€” Share one use case per day
 
 **For Depth:**
 
-- "Chain Challenge" — Complete one feature using plan → build → review
+- "Chain Challenge" â€” Complete one feature using plan â†’ build â†’ review
 - Codebase Indexing rollout - Enable better context for the whole team
-- Deploy previews — Validate AI output before merging
+- Deploy previews â€” Validate AI output before merging
 
 **For Coverage:**
 
-- New hire onboarding includes Kilo setup
+- New hire onboarding includes Teklrn setup
 - Weekly "AI wins" sharing in stand-ups
 - Pair low-usage developers with enthusiastic adopters
 
 ### Tracking Progress
 
-1. **Set a baseline** — Note your score at the start of an initiative
-2. **Check weekly** — Watch for trend changes, not absolute numbers
-3. **Adjust tactics** — If a dimension isn't moving, try a different approach
-4. **Celebrate wins** — Acknowledge when the team hits a milestone
+1. **Set a baseline** â€” Note your score at the start of an initiative
+2. **Check weekly** â€” Watch for trend changes, not absolute numbers
+3. **Adjust tactics** â€” If a dimension isn't moving, try a different approach
+4. **Celebrate wins** â€” Acknowledge when the team hits a milestone
 
 ---
 
@@ -143,9 +143,9 @@ Use the score tiers as milestones:
 
 Use the score to compare:
 
-- **Teams within your organization** — Which teams are leading adoption?
-- **Before vs. after** — Did a specific initiative move the needle?
-- **This quarter vs. last** — Are you trending up or down?
+- **Teams within your organization** â€” Which teams are leading adoption?
+- **Before vs. after** â€” Did a specific initiative move the needle?
+- **This quarter vs. last** â€” Are you trending up or down?
 
 ### Communicating to Stakeholders
 
@@ -157,12 +157,12 @@ The AI Adoption Score is designed to be quotable:
 
 - Lead with the trend, not just the number
 - Explain the tier and what it means
-- Connect to business outcomes ("Higher adoption → faster development cycles")
+- Connect to business outcomes ("Higher adoption â†’ faster development cycles")
 - Share specific actions you're taking
 
 ### Sample Stakeholder Update
 
-> **AI Adoption Update — January 2025**
+> **AI Adoption Update â€” January 2025**
 >
 > - **Current Score:** 57 (Growing adoption tier)
 > - **Last Month:** 48
@@ -177,7 +177,7 @@ The AI Adoption Score is designed to be quotable:
 > **Next Steps:**
 >
 > - Target 65 by end of February
-> - Focus on Coverage—spread usage across the full week
+> - Focus on Coverageâ€”spread usage across the full week
 
 ---
 
@@ -228,7 +228,7 @@ Additional views for comparing multiple teams within an organization are planned
 |---|---|
 | Overall adoption level | Main score display |
 | Which dimension needs work | Trend indicators (look for negative trends) |
-| Specific improvement actions | Click dimension → detail panel |
+| Specific improvement actions | Click dimension â†’ detail panel |
 | Historical patterns | Timeline chart with time filter |
 | Your personal usage | Toggle "Only my usage" |
 | Week-over-week change | Metric cards at bottom |

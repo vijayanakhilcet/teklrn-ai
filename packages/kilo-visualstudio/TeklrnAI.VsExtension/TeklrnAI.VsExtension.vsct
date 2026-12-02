@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+
+  <Commands package="TeklrnAI.VsExtension">
+    <Menus>
+      <Menu guid="TeklrnAI.VsExtension" id="TopLevelMenu" priority="0x0200" type="Menu">
+        <Parent guid="guidSHLMainMenu" id="IDG_VS_MM_VIEW_45001" />
+        <Strings>
+          <ButtonText>Teklrn AI</ButtonText>
+        </Strings>
+      </Menu>
+    </Menus>
+
+    <Groups>
+      <Group guid="TeklrnAI.VsExtension" id="MenuGroup" priority="0x0000">
+        <Parent guid="TeklrnAI.VsExtension" id="TopLevelMenu" />
+      </Group>
+    </Groups>
+
+    <Buttons>
+      <Button guid="TeklrnAI.VsExtension" id="OpenChatCommand" priority="0x0100" type="Button">
+        <Parent guid="TeklrnAI.VsExtension" id="MenuGroup" />
+        <Strings>
+          <ButtonText>Open Chat</ButtonText>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+
+  <Symbols>
+    <GuidSymbol name="TeklrnAI.VsExtension" value="{4f1c2a9e-7b3d-4c2a-9e1f-2a6b8c0d3e5f}">
+      <IDSymbol name="TopLevelMenu" value="0x0001" />
+      <IDSymbol name="MenuGroup" value="0x0002" />
+      <IDSymbol name="OpenChatCommand" value="0x0100" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

@@ -1,6 +1,6 @@
----
+﻿---
 title: "Deploy & Secure"
-description: "Deploy applications and manage security with Kilo Code"
+description: "Deploy applications and manage security with Teklrn AI"
 ---
 
 # {% $markdoc.frontmatter.title %}
@@ -8,24 +8,24 @@ description: "Deploy applications and manage security with Kilo Code"
 {% partial file="deploy-eol.md" /%}
 
 {% callout type="generic" %}
-Deploy your applications directly from Kilo Code and manage security with AI-powered reviews and scans.
+Deploy your applications directly from Teklrn AI and manage security with AI-powered reviews and scans.
 {% /callout %}
 
 ## Deploy
 
 Ship your applications with one-click deployment:
 
-- [**Deploy**](/docs/deploy-secure/deploy) — Deploy Next.js and static sites
+- [**Deploy**](/docs/deploy-secure/deploy) â€” Deploy Next.js and static sites
 - One-click deployment from the dashboard
 - Automatic rebuilds on GitHub push
 - Deployment history with rollback support
 
 ### Supported Platforms
 
-- **Next.js 14, 15, 16** — Latest versions with partial support for v16
-- **Static Sites** — Pre-built HTML/CSS/JS
-- **Static Site Generators** — Hugo, Jekyll, Eleventy
-- **Package managers** — npm, pnpm, yarn, bun (auto-detected)
+- **Next.js 14, 15, 16** â€” Latest versions with partial support for v16
+- **Static Sites** â€” Pre-built HTML/CSS/JS
+- **Static Site Generators** â€” Hugo, Jekyll, Eleventy
+- **Package managers** â€” npm, pnpm, yarn, bun (auto-detected)
 
 ### Deployment Features
 
@@ -38,17 +38,17 @@ Ship your applications with one-click deployment:
 
 AI-powered dependency vulnerability triage for your codebase:
 
-- [**Security Reviews**](/docs/deploy-secure/security-reviews) — Contextualize Dependabot alerts with AI
+- [**Security Reviews**](/docs/deploy-secure/security-reviews) â€” Contextualize Dependabot alerts with AI
 - Syncs your Dependabot alerts and triages them automatically
 - Deep codebase analysis to determine if CVEs are actually reachable
 - Auto-dismiss non-exploitable findings and sync back to GitHub
 
 ### Security Features
 
-- **Automated triage** — AI classifies each alert as Safe to Dismiss, Needs Analysis, or Needs Review
-- **Deep analysis** — Full codebase search to check if vulnerable code paths are reachable
-- **Auto-dismiss** — Automatically close non-exploitable findings with configurable confidence thresholds
-- **SLA tracking** — Set remediation deadlines per severity and monitor compliance
+- **Automated triage** â€” AI classifies each alert as Safe to Dismiss, Needs Analysis, or Needs Review
+- **Deep analysis** â€” Full codebase search to check if vulnerable code paths are reachable
+- **Auto-dismiss** â€” Automatically close non-exploitable findings with configurable confidence thresholds
+- **SLA tracking** â€” Set remediation deadlines per severity and monitor compliance
 
 ## Get Started
 
@@ -58,8 +58,8 @@ AI-powered dependency vulnerability triage for your codebase:
 
 ## Best Practices
 
-- **Deploy early** — Start with a staging deployment to verify the setup
-- **Use environment variables** — Keep secrets out of your codebase
-- **Enable automatic rebuilds** — Push to GitHub and deploy automatically
-- **Triage Dependabot alerts** — Let the Security Agent determine which CVEs are actually exploitable
-- **Set SLA deadlines** — Track remediation timelines per severity level
+- **Deploy early** â€” Start with a staging deployment to verify the setup
+- **Use environment variables** â€” Keep secrets out of your codebase
+- **Enable automatic rebuilds** â€” Push to GitHub and deploy automatically
+- **Triage Dependabot alerts** â€” Let the Security Agent determine which CVEs are actually exploitable
+- **Set SLA deadlines** â€” Track remediation timelines per severity level

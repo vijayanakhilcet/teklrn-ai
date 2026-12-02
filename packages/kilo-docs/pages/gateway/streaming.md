@@ -1,11 +1,11 @@
----
+﻿---
 title: "Streaming"
-description: "Learn how to implement real-time streaming responses with the Kilo AI Gateway using Server-Sent Events (SSE)."
+description: "Learn how to implement real-time streaming responses with the Teklrn AI Gateway using Server-Sent Events (SSE)."
 ---
 
 # Streaming
 
-The Kilo AI Gateway supports streaming responses from all models using Server-Sent Events (SSE). Streaming allows your application to display tokens as they're generated, providing a more responsive user experience.
+The Teklrn AI Gateway supports streaming responses from all models using Server-Sent Events (SSE). Streaming allows your application to display tokens as they're generated, providing a more responsive user experience.
 
 ## Enabling streaming
 
@@ -31,13 +31,13 @@ The Vercel AI SDK handles SSE parsing and provides a clean streaming interface:
 import { streamText } from "ai"
 import { createOpenAI } from "@ai-sdk/openai"
 
-const kilo = createOpenAI({
+const teklrn = createOpenAI({
   baseURL: "https://ai-gateway.kilo.ai/api/v1",
   apiKey: process.env.KILO_API_KEY,
 })
 
 const result = streamText({
-  model: kilo.chat("anthropic/claude-sonnet-4.5"),
+  model: teklrn.chat("anthropic/claude-sonnet-4.5"),
   prompt: "Write a short story about a robot.",
 })
 

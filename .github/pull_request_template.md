@@ -1,4 +1,4 @@
-<!-- Community PRs are triaged by maintainers. See docs/community-triage.md for what to expect. -->
+﻿<!-- Community PRs are triaged by maintainers. See docs/community-triage.md for what to expect. -->
 
 ## Issue
 
@@ -8,13 +8,13 @@ Fixes #
 
 ## Context
 
-<!-- Brief description of WHAT you’re doing and WHY. -->
+<!-- Brief description of WHAT youâ€™re doing and WHY. -->
 
 ## Implementation
 
 <!--
 
-Some description of HOW you achieved it. Perhaps give a high level description of the program flow. Did you need to refactor something? What tradeoffs did you take? Are there things in here which you’d particularly like people to pay close attention to? Keep this focused on context reviewers cannot infer from the diff; skip file-by-file summaries, placeholders, and other filler.
+Some description of HOW you achieved it. Perhaps give a high level description of the program flow. Did you need to refactor something? What tradeoffs did you take? Are there things in here which youâ€™d particularly like people to pay close attention to? Keep this focused on context reviewers cannot infer from the diff; skip file-by-file summaries, placeholders, and other filler.
 
 -->
 
@@ -60,7 +60,7 @@ If a relevant command could not be completed, name the command, explain the bloc
 <!--
 Every PR marked ready for review must include testing evidence. A bare "Not tested" or "N/A" answer is not sufficient. For each piece of evidence make clear if the test was executed by the agent or by a human
 
-Docs-only, config-only, and similar changes still need concrete evidence. For examples, see [Testing Evidence for Pull Requests](https://kilo.ai/docs/contributing/development-environment#testing-evidence-for-pull-requests). Draft PRs may be incomplete until marked ready for review.
+Docs-only, config-only, and similar changes still need concrete evidence. For examples, see [Testing Evidence for Pull Requests](https://teklrn.ai/docs/contributing/development-environment#testing-evidence-for-pull-requests). Draft PRs may be incomplete until marked ready for review.
 -->
 
 ## Checklist
@@ -73,4 +73,4 @@ Docs-only, config-only, and similar changes still need concrete evidence. For ex
 
 ## Get in Touch
 
-<!-- We'd love to have a way to chat with you about your changes if necessary. If you're in the [Kilo Code Discord](https://kilo.ai/discord), please share your handle here. -->
+<!-- We'd love to have a way to chat with you about your changes if necessary. If you're in the [Teklrn AI Discord](https://teklrn.ai/discord), please share your handle here. -->

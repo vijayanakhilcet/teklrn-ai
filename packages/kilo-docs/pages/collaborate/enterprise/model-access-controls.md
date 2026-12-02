@@ -1,4 +1,4 @@
----
+﻿---
 title: "Model Access Controls"
 description: "Control which AI models your team can access"
 ---
@@ -29,7 +29,7 @@ The page has an **Auto routing** card followed by two tabs.
 
 ### Auto routing Card
 
-Holds your organization's Auto routing settings, including the Efficient model pool that constrains `kilo-auto/efficient` to specific model and thinking-variant pairs. Owners, admins, and billing managers can edit these settings; members see a read-only view. The card saves its own changes. See [Custom Efficient pools](/docs/code-with-ai/agents/auto-model#custom-efficient-pools) for how the pool is benchmarked and routed.
+Holds your organization's Auto routing settings, including the Efficient model pool that constrains `teklrn-auto/efficient` to specific model and thinking-variant pairs. Owners, admins, and billing managers can edit these settings; members see a read-only view. The card saves its own changes. See [Custom Efficient pools](/docs/code-with-ai/agents/auto-model#custom-efficient-pools) for how the pool is benchmarked and routed.
 
 ### Models Tab
 
@@ -78,11 +78,11 @@ Provider controls also decide how a router is routed:
 
 - When your allowed providers include **Virtual**, a router can use the real providers on that same list. If the list has no real provider, the router is denied.
 - With no provider allow list configured, routers are unrestricted, like any other model.
-- **Virtual** is a Kilo-only slug and is never sent upstream; Kilo routes router requests to a real provider.
+- **Virtual** is a Teklrn-only slug and is never sent upstream; Teklrn routes router requests to a real provider.
 
 ## Model pricing
 
-The model and provider detail dialogs show the price Kilo bills for each model in the **In** and **Out** columns. When Kilo bills a model at a custom discounted rate, the dialog shows the discounted price with the original list price struck through above it, so the saving is visible. Models without a discount show the list price only.
+The model and provider detail dialogs show the price Teklrn bills for each model in the **In** and **Out** columns. When Teklrn bills a model at a custom discounted rate, the dialog shows the discounted price with the original list price struck through above it, so the saving is visible. Models without a discount show the list price only.
 
 ## Filtering Options
 

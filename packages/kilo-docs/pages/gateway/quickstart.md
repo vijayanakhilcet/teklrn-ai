@@ -1,15 +1,15 @@
----
+﻿---
 title: "Quickstart"
-description: "Get started with the Kilo AI Gateway in minutes. Make your first AI model request using the Vercel AI SDK, OpenAI SDK, Python, or cURL."
+description: "Get started with the Teklrn AI Gateway in minutes. Make your first AI model request using the Vercel AI SDK, OpenAI SDK, Python, or cURL."
 ---
 
 # Quickstart
 
-This guide walks you through making your first AI model request with the Kilo AI Gateway. While this guide focuses on the [Vercel AI SDK](https://ai-sdk.dev), you can also use the [OpenAI SDK](/docs/gateway/sdks-and-frameworks#openai-sdk), [Python](/docs/gateway/sdks-and-frameworks#python), or [cURL](/docs/gateway/sdks-and-frameworks#curl).
+This guide walks you through making your first AI model request with the Teklrn AI Gateway. While this guide focuses on the [Vercel AI SDK](https://ai-sdk.dev), you can also use the [OpenAI SDK](/docs/gateway/sdks-and-frameworks#openai-sdk), [Python](/docs/gateway/sdks-and-frameworks#python), or [cURL](/docs/gateway/sdks-and-frameworks#curl).
 
 ## Prerequisites
 
-You need a Kilo account with API credits. Sign up at [kilo.ai](https://kilo.ai) and add credits from your account dashboard.
+You need a Teklrn account with API credits. Sign up at [teklrn.ai](https://teklrn.ai) and add credits from your account dashboard.
 
 ## Using the Vercel AI SDK
 
@@ -29,13 +29,13 @@ npm install ai @ai-sdk/openai dotenv
 
 ### 3. Set up your API key
 
-Create a `.env` file and add your Kilo API key:
+Create a `.env` file and add your Teklrn API key:
 
 ```bash
 KILO_API_KEY=your_api_key_here
 ```
 
-For step-by-step instructions on getting an API key, please see the [Kilo Gateway API Key instructions](/docs/getting-started/setup-authentication#kilo-gateway-api-key).
+For step-by-step instructions on getting an API key, please see the [Teklrn Gateway API Key instructions](/docs/getting-started/setup-authentication#teklrn-gateway-api-key).
 
 ### 4. Create and run your script
 
@@ -46,14 +46,14 @@ import { streamText } from "ai"
 import { createOpenAI } from "@ai-sdk/openai"
 import "dotenv/config"
 
-const kilo = createOpenAI({
+const teklrn = createOpenAI({
   baseURL: "https://ai-gateway.kilo.ai/api/v1",
   apiKey: process.env.KILO_API_KEY,
 })
 
 async function main() {
   const result = streamText({
-    model: kilo.chat("anthropic/claude-sonnet-4.5"),
+    model: teklrn.chat("anthropic/claude-sonnet-4.5"),
     prompt: "Invent a new holiday and describe its traditions.",
   })
 
@@ -79,7 +79,7 @@ You should see the model's response streamed to your terminal.
 
 ## Using the OpenAI SDK
 
-The Kilo AI Gateway is fully OpenAI-compatible, so you can use the OpenAI SDK by pointing it to the Kilo base URL.
+The Teklrn AI Gateway is fully OpenAI-compatible, so you can use the OpenAI SDK by pointing it to the Teklrn base URL.
 
 {% tabs %}
 {% tab label="TypeScript" %}
