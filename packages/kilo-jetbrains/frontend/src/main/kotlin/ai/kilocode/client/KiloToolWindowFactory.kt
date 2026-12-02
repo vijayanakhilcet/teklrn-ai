@@ -47,7 +47,7 @@ import java.awt.BorderLayout
 import javax.swing.JPanel
 
 /** Registered id of the Kilo Code tool window (`kilo.jetbrains.frontend.xml`'s `<toolWindow id=...>`). */
-const val KILO_TOOL_WINDOW_ID = "Kilo Code"
+const val KILO_TOOL_WINDOW_ID = "Teklrn AI"
 
 /**
  * Creates the Kilo Code tool window and delegates session content management.

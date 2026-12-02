@@ -483,8 +483,8 @@ class TelemetrySettingsPage(private val ide: KiloIdePage, private val watchdog: 
         val tree = dialog.settingsTree
         tree.expandAll()
         val parts = listOf(
-            listOf("Tools", "Kilo Code", "Advanced"),
-            listOf("Kilo Code", "Advanced"),
+            listOf("Tools", "Teklrn AI", "Advanced"),
+            listOf("Teklrn AI", "Advanced"),
         ).firstOrNull { tree.findExpandedPath(*it.toTypedArray(), fullMatch = true) != null }
             ?: error("Advanced settings path not found; paths: ${tree.collectExpandedPathsAsStrings()}")
         val row = tree.findExpandedPath(*parts.toTypedArray(), fullMatch = true)!!.row

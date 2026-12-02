@@ -1,10 +1,14 @@
 <idea-plugin>
-    <name>Kilo Code</name>
-    <vendor url="https://kilo.ai">Kilo Code</vendor>
+    <name>Teklrn AI</name>
+    <vendor url="https://kilo.ai">Teklrn AI</vendor>
+    <icon>
+        <small>META-INF/pluginIcon.png</small>
+        <large>META-INF/pluginIcon.png</large>
+    </icon>
 
     <description><![CDATA[
         <p>
-            <b>Kilo Code</b> turns your JetBrains IDE into a multi-agent control room: isolated git
+            <b>Teklrn AI</b> turns your JetBrains IDE into a multi-agent control room: isolated git
             worktrees for parallel tasks, native remote-development support, GitHub-aware diffs, and
             600+ models — all in one IDE frame.
         </p>

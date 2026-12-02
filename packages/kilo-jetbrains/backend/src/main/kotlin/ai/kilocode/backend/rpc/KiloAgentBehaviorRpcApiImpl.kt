@@ -119,9 +119,9 @@ class KiloAgentBehaviorRpcApiImpl(private val backend: KiloBackendAppService? = 
         app.requireReady()
         val known = knownSkills(directory)
         val paths = edits.mapNotNull { (location, content) ->
-            val path = writablePath(directory, location, known) ?: return false
-            path to content
+            writablePath(directory, location, known)?.let { path -> path to content }
         }
+        if (paths.size != edits.size) return false
         withContext(Dispatchers.IO) {
             for ((path, content) in paths) Files.writeString(path, content, StandardCharsets.UTF_8)
         }
@@ -175,10 +175,10 @@ class KiloAgentBehaviorRpcApiImpl(private val backend: KiloBackendAppService? = 
         app.requireReady()
         val known = knownCommands(directory)
         val roots = commandRoots(directory)
-        val paths = edits.map { (location, content) ->
-            val path = writableCommandPath(directory, location, known, roots) ?: return false
-            path to content
+        val paths = edits.mapNotNull { (location, content) ->
+            writableCommandPath(directory, location, known, roots)?.let { path -> path to content }
         }
+        if (paths.size != edits.size) return false
         withContext(Dispatchers.IO) {
             for ((path, content) in paths) {
                 Files.createDirectories(path.parent)

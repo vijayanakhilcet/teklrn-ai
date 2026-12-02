@@ -22,9 +22,9 @@
                            bundle="messages.KiloBundle"
                            key="notification.group.kilo"/>
 
-        <toolWindow id="Kilo Code"
+        <toolWindow id="Teklrn AI"
                     anchor="left"
-                    icon="/icons/kilo.svg"
+                    icon="/icons/teklrn.png"
                     factoryClass="ai.kilocode.client.KiloToolWindowFactory"/>
 
         <fileEditorProvider id="KiloVfsEditor" implementation="ai.kilocode.client.vfs.KiloFileEditorProvider"/>
